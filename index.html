@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Miss Milligan" />
   <title>Miss Milligan — The Lost Edwardian Patience</title>
   <style>
     * {
@@ -41,7 +44,10 @@
     .table-app::before {
       content: "";
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       pointer-events: none;
       background-image:
         radial-gradient(rgba(255, 245, 220, 0.03) 1px, transparent 0),
@@ -107,11 +113,10 @@
     .stats-strip {
       display: flex;
       align-items: center;
-      gap: 14px;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(217, 178, 95, 0.25);
       border-radius: 999px;
-      padding: 5px 14px;
+      padding: 5px 12px;
       font-size: 12px;
       color: #e8dbc0;
     }
@@ -119,8 +124,8 @@
     .stat-item {
       display: flex;
       align-items: center;
-      gap: 5px;
       white-space: nowrap;
+      margin: 0 7px;
     }
 
     .stat-label {
@@ -128,6 +133,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      margin-right: 5px;
     }
 
     .stat-val {
@@ -140,7 +146,10 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+    }
+
+    .toolbar .btn {
+      margin: 2px 3px;
     }
 
     .btn {
@@ -201,21 +210,83 @@
       gap: 16px;
     }
 
-    /* Responsive Card Sizing Variables */
+    /* Responsive Card Sizing Variables (iOS 12+ compatible — no clamp()) */
     :root {
-      --card-w: clamp(68px, 10.6vw, 106px);
-      --card-h: calc(var(--card-w) * 1.38);
-      --col-gap: clamp(6px, 1.1vw, 14px);
+      --card-w: 102px;
+      --card-h: 141px;
+      --col-gap: 12px;
+      --found-w: 78px;
+      --found-h: 108px;
+      --stock-w: 88px;
+      --stock-h: 121px;
+      --weave-min-w: 118px;
+      --card-pad: 6px;
+      --rank-sz: 19px;
+      --suit-sz: 17px;
+      --pip-sz: 38px;
+      --court-sz: 31px;
+      --bot-sz: 12px;
     }
 
+    /* Classic 9.7" / 10.2" iPad Landscape (1024px) */
+    @media (max-width: 1060px) {
+      :root {
+        --card-w: 94px;
+        --card-h: 130px;
+        --col-gap: 10px;
+        --found-w: 66px;
+        --found-h: 91px;
+        --stock-w: 78px;
+        --stock-h: 108px;
+        --weave-min-w: 106px;
+        --rank-sz: 17px;
+        --suit-sz: 15px;
+        --pip-sz: 34px;
+        --court-sz: 27px;
+      }
+    }
+
+    /* Classic 9.7" iPad Portrait (768px) */
+    @media (max-width: 860px) {
+      :root {
+        --card-w: 78px;
+        --card-h: 108px;
+        --col-gap: 8px;
+        --found-w: 64px;
+        --found-h: 88px;
+        --stock-w: 74px;
+        --stock-h: 102px;
+        --weave-min-w: 104px;
+        --card-pad: 5px;
+        --rank-sz: 15px;
+        --suit-sz: 14px;
+        --pip-sz: 28px;
+        --court-sz: 24px;
+      }
+    }
+
+    /* Phones & iPad Mini Narrow */
     @media (max-width: 680px) {
       :root {
-        --card-w: clamp(40px, 11.4vw, 66px);
+        --card-w: 11.2vw;
+        --card-h: 15.6vw;
         --col-gap: 4px;
+        --found-w: 10.5vw;
+        --found-h: 14.5vw;
+        --stock-w: 62px;
+        --stock-h: 86px;
+        --weave-min-w: 92px;
+        --card-pad: 3px;
+        --rank-sz: 13px;
+        --suit-sz: 12px;
+        --pip-sz: 22px;
+        --court-sz: 18px;
+        --bot-sz: 10px;
       }
       .topbar { padding: 8px 10px; }
       .board-wrap { padding: 10px 6px 32px; }
-      .stats-strip { padding: 4px 10px; gap: 8px; }
+      .stats-strip { padding: 4px 8px; }
+      .stat-item { margin: 0 4px; }
     }
 
     /* TOP DECK ROW: Stock + 8 Foundations + Weave */
@@ -223,8 +294,10 @@
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: start;
-      gap: clamp(10px, 1.8vw, 22px);
+      grid-gap: 16px;
+      gap: 16px;
       padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid rgba(235, 214, 155, 0.16);
     }
 
@@ -234,6 +307,8 @@
         grid-template-areas:
           "stock weave"
           "foundations foundations";
+        grid-gap: 12px;
+        gap: 12px;
       }
       .stock-section { grid-area: stock; }
       .weave-section { grid-area: weave; justify-self: end; }
@@ -249,18 +324,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
     }
 
     .foundations-grid {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: clamp(4px, 0.8vw, 9px);
+      grid-gap: 7px;
+      gap: 7px;
+    }
+
+    @media (max-width: 680px) {
+      .foundations-grid {
+        grid-gap: 4px;
+        gap: 4px;
+      }
     }
 
     .found-slot {
-      width: clamp(40px, 7.6vw, 84px);
-      height: calc(clamp(40px, 7.6vw, 84px) * 1.38);
+      width: var(--found-w);
+      height: var(--found-h);
       border-radius: 8px;
       border: 1.5px dashed rgba(232, 210, 152, 0.34);
       background: rgba(0, 0, 0, 0.2);
@@ -274,9 +356,12 @@
     }
 
     .found-slot .suit-ghost {
-      font-size: clamp(18px, 2.5vw, 28px);
+      font-size: 24px;
       opacity: 0.34;
       line-height: 1;
+    }
+    @media (max-width: 680px) {
+      .found-slot .suit-ghost { font-size: 17px; }
     }
     .found-slot .suit-ghost.red { color: #f08a8f; }
     .found-slot .ace-hint {
@@ -295,8 +380,8 @@
 
     /* STOCK PILE */
     .stock-pile {
-      width: clamp(58px, 8.2vw, 92px);
-      height: calc(clamp(58px, 8.2vw, 92px) * 1.38);
+      width: var(--stock-w);
+      height: var(--stock-h);
       border-radius: 8px;
       position: relative;
       cursor: pointer;
@@ -363,8 +448,8 @@
 
     /* THE WEAVE POCKET */
     .weave-box {
-      min-width: clamp(92px, 11vw, 126px);
-      min-height: calc(clamp(58px, 8.2vw, 92px) * 1.38);
+      min-width: var(--weave-min-w);
+      min-height: var(--stock-h);
       border-radius: 10px;
       padding: 6px;
       border: 1.5px dashed rgba(232, 210, 152, 0.28);
@@ -415,13 +500,14 @@
 
     .weave-stack {
       position: relative;
-      width: clamp(58px, 8.2vw, 90px);
+      width: var(--stock-w);
     }
 
     /* ============ TABLEAU (8 COLUMNS) ============ */
     .tableau {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-gap: var(--col-gap);
       gap: var(--col-gap);
       align-items: start;
       min-height: 460px;
@@ -450,7 +536,7 @@
     }
 
     .empty-col-slot .king-glyph {
-      font-size: clamp(18px, 2.4vw, 26px);
+      font-size: 22px;
       font-weight: 700;
       line-height: 1;
     }
@@ -482,7 +568,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(3px, 0.55vw, 7px);
+      padding: var(--card-pad);
       touch-action: none;
       transition: box-shadow 130ms ease, transform 130ms ease, border-color 130ms ease;
     }
@@ -534,18 +620,18 @@
     }
 
     .card-rank {
-      font-size: clamp(13px, 1.75vw, 20px);
+      font-size: var(--rank-sz);
       font-weight: 800;
       letter-spacing: -0.04em;
     }
 
     .card-suit-sm {
-      font-size: clamp(12px, 1.6vw, 18px);
+      font-size: var(--suit-sz);
     }
 
     .card-center-pip {
       text-align: center;
-      font-size: clamp(22px, 3.6vw, 42px);
+      font-size: var(--pip-sz);
       line-height: 1;
       opacity: 0.92;
       pointer-events: none;
@@ -554,12 +640,12 @@
 
     .card-center-pip.court {
       font-family: Georgia, serif;
-      font-size: clamp(20px, 3.1vw, 34px);
+      font-size: var(--court-sz);
       font-weight: 700;
       border: 1px solid currentColor;
       border-radius: 5px;
       padding: 2px 0;
-      margin: 0 6px;
+      margin: 0 4px;
       opacity: 0.85;
       background: rgba(217, 178, 95, 0.08);
     }
@@ -568,7 +654,7 @@
       display: flex;
       justify-content: flex-end;
       line-height: 1;
-      font-size: clamp(10px, 1.15vw, 13px);
+      font-size: var(--bot-sz);
       font-weight: 700;
       opacity: 0.65;
       pointer-events: none;
@@ -577,7 +663,10 @@
     /* Cards inside Foundation or Weave override absolute sizing */
     .found-slot .card {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       cursor: default;
@@ -585,7 +674,7 @@
 
     .weave-stack .card {
       width: 100%;
-      height: calc(clamp(58px, 8.2vw, 90px) * 1.38);
+      height: var(--stock-h);
     }
 
     /* Floating Drag Ghost */
@@ -632,9 +721,12 @@
     /* ============ OVERLAY MODALS (STORY INTRO / RULES / VICTORY) ============ */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 100;
-      background: rgba(6, 17, 12, 0.84);
+      background: rgba(6, 17, 12, 0.86);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -642,6 +734,7 @@
       justify-content: center;
       padding: 16px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-backdrop.hidden {
@@ -656,15 +749,22 @@
       border-radius: 16px;
       border: 2px solid #c79f4d;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), inset 0 0 0 6px #fbf6ea, inset 0 0 0 7px rgba(199, 159, 77, 0.45);
-      padding: clamp(20px, 4vw, 34px);
+      padding: 26px;
       position: relative;
       max-height: 92vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
+    @media (max-width: 600px) {
+      .vellum-card { padding: 18px; }
+    }
+
+    /* Bulletproof 16:9 wrapper (works on iOS 12+ without aspect-ratio) */
     .splash-portrait-frame {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 0;
+      padding-bottom: 56.25%;
       border-radius: 10px;
       overflow: hidden;
       border: 2px solid #b88f3d;
@@ -675,6 +775,9 @@
     }
 
     .splash-portrait-frame img {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -707,12 +810,15 @@
     }
 
     .story-title {
-      font-size: clamp(28px, 5vw, 40px);
+      font-size: 34px;
       font-weight: 700;
       text-align: center;
       color: #1f140a;
       margin: 6px 0 4px;
       letter-spacing: 0.02em;
+    }
+    @media (max-width: 600px) {
+      .story-title { font-size: 26px; }
     }
 
     .story-subtitle {
@@ -1777,13 +1883,43 @@
     }
 
     /* =========================================================================
-       INTERACTION: CLICK-TO-MOVE, DOUBLE-CLICK & SMOOTH POINTER DRAG
+       INTERACTION: CLICK-TO-MOVE, DOUBLE-CLICK & POINTER + LEGACY TOUCH DRAG
+       (Supports modern Safari/Chrome PointerEvent AND old iOS 12 Touch/Mouse)
     ========================================================================= */
     let dragState = null;
+    const SUPPORTS_POINTER = typeof window.PointerEvent !== 'undefined';
 
-    function handleCardPointerDown(e, source, col, index) {
+    function getEventCoords(e) {
+      if (e.touches && e.touches.length > 0) {
+        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      }
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function bindCardInput(el, source, col, index, stopProp) {
+      if (SUPPORTS_POINTER) {
+        el.addEventListener('pointerdown', (e) => {
+          if (stopProp) e.stopPropagation();
+          handleCardPointerDown(e, source, col, index, 'pointer');
+        });
+      } else {
+        el.addEventListener('touchstart', (e) => {
+          if (stopProp) e.stopPropagation();
+          handleCardPointerDown(e, source, col, index, 'touch');
+        }, { passive: false });
+        el.addEventListener('mousedown', (e) => {
+          if (stopProp) e.stopPropagation();
+          handleCardPointerDown(e, source, col, index, 'mouse');
+        });
+      }
+    }
+
+    function handleCardPointerDown(e, source, col, index, inputKind) {
       if (autoCompleting || game.won) return;
-      if (e.button !== undefined && e.button !== 0) return;
+      if (inputKind !== 'touch' && e.button !== undefined && e.button !== 0) return;
 
       const cards = source === 'weave'
         ? game.weave.slice()
@@ -1792,6 +1928,7 @@
       if (!isValidSequence(cards)) return;
 
       e.preventDefault();
+      const coords = getEventCoords(e);
       const cardEl = e.currentTarget;
       const rect = cardEl.getBoundingClientRect();
 
@@ -1800,21 +1937,34 @@
         col,
         index,
         cards,
-        startX: e.clientX,
-        startY: e.clientY,
-        offsetX: e.clientX - rect.left,
-        offsetY: e.clientY - rect.top,
+        inputKind: inputKind || 'pointer',
+        startX: coords.x,
+        startY: coords.y,
+        offsetX: coords.x - rect.left,
+        offsetY: coords.y - rect.top,
         dragging: false,
       };
 
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
+      if (dragState.inputKind === 'pointer') {
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+      } else if (dragState.inputKind === 'touch') {
+        window.addEventListener('touchmove', onPointerMove, { passive: false });
+        window.addEventListener('touchend', onPointerUp);
+        window.addEventListener('touchcancel', onPointerUp);
+      } else {
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerUp);
+      }
     }
 
     function onPointerMove(e) {
       if (!dragState) return;
-      const dx = e.clientX - dragState.startX;
-      const dy = e.clientY - dragState.startY;
+      if (dragState.inputKind === 'touch') e.preventDefault();
+      const coords = getEventCoords(e);
+      const dx = coords.x - dragState.startX;
+      const dy = coords.y - dragState.startY;
 
       if (!dragState.dragging && Math.hypot(dx, dy) > 6) {
         dragState.dragging = true;
@@ -1825,8 +1975,8 @@
 
       if (dragState.dragging) {
         const ghost = document.getElementById('drag-ghost');
-        ghost.style.left = (e.clientX - dragState.offsetX) + 'px';
-        ghost.style.top = (e.clientY - dragState.offsetY) + 'px';
+        ghost.style.left = (coords.x - dragState.offsetX) + 'px';
+        ghost.style.top = (coords.y - dragState.offsetY) + 'px';
       }
     }
 
@@ -1845,10 +1995,22 @@
     }
 
     function onPointerUp(e) {
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
       if (!dragState) return;
+      const kind = dragState.inputKind;
+      if (kind === 'pointer') {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+      } else if (kind === 'touch') {
+        window.removeEventListener('touchmove', onPointerMove);
+        window.removeEventListener('touchend', onPointerUp);
+        window.removeEventListener('touchcancel', onPointerUp);
+      } else {
+        window.removeEventListener('mousemove', onPointerMove);
+        window.removeEventListener('mouseup', onPointerUp);
+      }
 
+      const coords = getEventCoords(e);
       const currentDrag = dragState;
       dragState = null;
 
@@ -1857,8 +2019,8 @@
       ghost.innerHTML = '';
 
       if (currentDrag.dragging) {
-        // Find drop target under pointer
-        const elUnder = document.elementFromPoint(e.clientX, e.clientY);
+        // Find drop target under pointer/finger
+        const elUnder = document.elementFromPoint(coords.x, coords.y);
         let moved = false;
 
         if (elUnder) {
@@ -2098,10 +2260,7 @@
           });
           cEl.style.top = (i * wStep) + 'px';
           cEl.style.zIndex = i + 1;
-          cEl.addEventListener('pointerdown', (e) => {
-            e.stopPropagation();
-            handleCardPointerDown(e, 'weave', -1, 0);
-          });
+          bindCardInput(cEl, 'weave', -1, 0, true);
           cEl.addEventListener('click', (e) => e.stopPropagation());
           stackWrap.appendChild(cEl);
         });
@@ -2168,7 +2327,7 @@
             cEl.style.zIndex = idx + 1;
 
             if (isMovable) {
-              cEl.addEventListener('pointerdown', (e) => handleCardPointerDown(e, 'tableau', c, idx));
+              bindCardInput(cEl, 'tableau', c, idx, false);
             } else {
               cEl.addEventListener('click', () => {
                 if (selected) executeMoveToColumn(selected, c);
