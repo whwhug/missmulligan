@@ -24,6 +24,12 @@
       overflow-x: hidden;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    button, .btn, .table-app, .board-wrap, .top-zone, .tableau, .tableau-col,
+    .stock-pile, .found-slot, .weave-box, .empty-col-slot {
+      touch-action: manipulation;
     }
 
     .serif {
@@ -1938,6 +1944,7 @@
         index,
         cards,
         inputKind: inputKind || 'pointer',
+        isTouchLike: inputKind === 'touch' || (e.pointerType && e.pointerType !== 'mouse'),
         startX: coords.x,
         startY: coords.y,
         offsetX: coords.x - rect.left,
@@ -1965,8 +1972,9 @@
       const coords = getEventCoords(e);
       const dx = coords.x - dragState.startX;
       const dy = coords.y - dragState.startY;
+      const dragThreshold = dragState.isTouchLike ? 14 : 6;
 
-      if (!dragState.dragging && Math.hypot(dx, dy) > 6) {
+      if (!dragState.dragging && Math.hypot(dx, dy) > dragThreshold) {
         dragState.dragging = true;
         selected = null;
         hintHighlight = null;
@@ -1997,6 +2005,9 @@
     function onPointerUp(e) {
       if (!dragState) return;
       const kind = dragState.inputKind;
+      if (kind === 'touch' && e.cancelable) {
+        e.preventDefault();
+      }
       if (kind === 'pointer') {
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerup', onPointerUp);
@@ -2050,23 +2061,27 @@
 
     let lastClickInfo = { key: '', time: 0 };
 
+    function trySendTopCardToFoundation(source, col, index) {
+      const isTopTableau = source === 'tableau' && index === game.tableau[col].length - 1;
+      const isSingleWeave = source === 'weave' && game.weave.length === 1;
+      if (!isTopTableau && !isSingleWeave) return false;
+      const card = isSingleWeave ? game.weave[0] : game.tableau[col][index];
+      const fIdx = findBestFoundationForCard(card);
+      if (fIdx === -1) return false;
+      return executeMoveToFoundation({ source, col, index }, fIdx);
+    }
+
     function handleCardClick(source, col, index) {
       const key = `${source}-${col}-${index}`;
       const now = Date.now();
-      const isDoubleClick = (lastClickInfo.key === key && now - lastClickInfo.time < 340);
+      const isDoubleClick = (lastClickInfo.key === key && now - lastClickInfo.time < 550);
       lastClickInfo = { key, time: now };
 
-      // Double-click top card -> send straight to Foundation!
+      // Double-tap / double-click any top card -> zip straight to Foundation!
       if (isDoubleClick) {
-        const isTopTableau = source === 'tableau' && index === game.tableau[col].length - 1;
-        const isSingleWeave = source === 'weave' && game.weave.length === 1;
-        if (isTopTableau || isSingleWeave) {
-          const card = isSingleWeave ? game.weave[0] : game.tableau[col][index];
-          const fIdx = findBestFoundationForCard(card);
-          if (fIdx !== -1) {
-            executeMoveToFoundation({ source, col, index }, fIdx);
-            return;
-          }
+        if (trySendTopCardToFoundation(source, col, index)) {
+          lastClickInfo = { key: '', time: 0 };
+          return;
         }
       }
 
@@ -2074,6 +2089,11 @@
       if (selected) {
         if (source === 'tableau') {
           if (selected.source === 'tableau' && selected.col === col && selected.index === index) {
+            // Even on a slower second tap of the same top card, send it to Foundation if legal!
+            if (trySendTopCardToFoundation(source, col, index)) {
+              lastClickInfo = { key: '', time: 0 };
+              return;
+            }
             selected = null;
             renderAll();
             return;
@@ -2081,6 +2101,10 @@
           if (executeMoveToColumn(selected, col)) return;
         }
         if (source === 'weave' && selected.source === 'weave') {
+          if (trySendTopCardToFoundation(source, col, index)) {
+            lastClickInfo = { key: '', time: 0 };
+            return;
+          }
           selected = null;
           renderAll();
           return;
@@ -2425,6 +2449,11 @@
         showToast('Solved! ' + txt);
       }
     }
+
+    // Prevent Safari double-tap zoom on the playing board
+    document.addEventListener('dblclick', (e) => {
+      if (!e.target.closest('input')) e.preventDefault();
+    }, { passive: false });
 
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
