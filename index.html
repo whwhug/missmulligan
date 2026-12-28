@@ -1227,7 +1227,7 @@
        DECK & SHUFFLE
     ========================================================================= */
     const SUITS = ['♠', '♥', '♣', '♦'];
-    const FOUNDATION_SUITS = ['♠', '♥', '♣', '♦', '♠', '♥', '♣', '♦'];
+    const FOUNDATION_SUITS = ['♥', '♥', '♣', '♣', '♦', '♦', '♠', '♠'];
     const RANKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
     const RANK_LABELS = { 1: 'A', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10', 11: 'J', 12: 'Q', 13: 'K' };
 
@@ -1461,10 +1461,10 @@
       deck.forEach(c => bySuit[c.suit].push(c));
 
       const remaining = [];
-      const cutoffs = [7, 7, 7, 7, 6, 6, 6, 6];
+      const cutoffs = [7, 6, 7, 6, 7, 6, 7, 6];
       for (let f = 0; f < 8; f++) {
         const suit = FOUNDATION_SUITS[f];
-        const copyIdx = f < 4 ? 0 : 1;
+        const copyIdx = f % 2;
         const suitCards = bySuit[suit].filter((_, idx) => (copyIdx === 0 ? idx < 13 : idx >= 13));
         suitCards.sort((a, b) => a.rank - b.rank);
         for (const card of suitCards) {
