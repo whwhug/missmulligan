@@ -11,6 +11,7 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -2450,9 +2451,20 @@
       }
     }
 
-    // Prevent Safari double-tap zoom on the playing board
+    // Prevent Safari double-tap zoom on cards & playing board (all iPadOS versions)
     document.addEventListener('dblclick', (e) => {
       if (!e.target.closest('input')) e.preventDefault();
+    }, { passive: false });
+
+    let lastCardTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      if (e.target && e.target.closest('.card')) {
+        const now = Date.now();
+        if (now - lastCardTouchEnd <= 450 && e.cancelable) {
+          e.preventDefault();
+        }
+        lastCardTouchEnd = now;
+      }
     }, { passive: false });
 
     // Keyboard shortcuts
