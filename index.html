@@ -167,6 +167,7 @@
 
     .home-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       margin-top: 18px;
     }
@@ -175,7 +176,7 @@
       appearance: none;
       background: #f6eedb;
       color: #16120c;
-      border: none;
+      border: 1px solid #f6eedb;
       padding: 13px 38px;
       border-radius: 3px;
       font-size: 14px;
@@ -184,11 +185,12 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
-      transition: background 150ms ease, transform 150ms ease;
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
     }
 
     .btn-play-minimal:hover {
       background: #ffffff;
+      border-color: #ffffff;
       transform: translateY(-1px);
     }
 
@@ -196,7 +198,7 @@
       appearance: none;
       background: none;
       border: none;
-      color: rgba(246, 238, 219, 0.82);
+      color: rgba(246, 238, 219, 0.86);
       font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -210,6 +212,34 @@
     .home-text-link:hover {
       color: #ffffff;
       border-bottom-color: rgba(246, 238, 219, 0.65);
+    }
+
+    .btn-home-outline {
+      appearance: none;
+      background: rgba(16, 37, 28, 0.32);
+      color: #f3dea9;
+      border: 1px solid rgba(235, 208, 142, 0.78);
+      padding: 12px 22px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 24px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-home-outline:hover {
+      background: rgba(235, 208, 142, 0.16);
+      border-color: #f6e4b6;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 720px) {
+      .home-text-link { margin-left: 16px; margin-top: 8px; }
+      .btn-home-outline { margin-left: 0; margin-top: 12px; }
     }
 
     /* =========================================================================
@@ -311,6 +341,19 @@
     .nav-btn:disabled {
       opacity: 0.32;
       cursor: not-allowed;
+    }
+
+    .nav-btn-outline {
+      color: #f3dea9;
+      border-color: rgba(235, 208, 142, 0.58);
+      padding: 5px 12px;
+      margin-left: 6px;
+    }
+
+    .nav-btn-outline:hover:not(:disabled) {
+      color: #ffffff;
+      background: rgba(235, 208, 142, 0.14);
+      border-color: #f3dea9;
     }
 
     /* BOARD LAYOUT */
@@ -432,12 +475,17 @@
     .zone-label {
       font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: rgba(235, 222, 192, 0.56);
       margin-bottom: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      white-space: nowrap;
+    }
+
+    .zone-label > span + span {
+      margin-left: 14px;
     }
 
     .foundations-grid {
@@ -727,7 +775,7 @@
     ========================================================================= */
     .coach-toast-dock {
       position: fixed;
-      bottom: 22px;
+      bottom: 68px;
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       z-index: 65;
@@ -1253,8 +1301,8 @@
       <div class="home-title-block">
         <h1 class="home-title serif">Miss Milligan</h1>
         <div class="home-progress-row">
-          <span class="home-deal-label" id="home-progress-label">Deal 1 of 25</span>
-          <div class="home-hairline-track">
+          <span class="home-deal-label" id="home-progress-label">Free Preview</span>
+          <div class="home-hairline-track" id="home-progress-track" style="display:none;">
             <div class="home-hairline-fill" id="home-progress-fill"></div>
           </div>
         </div>
@@ -1264,7 +1312,7 @@
         <button id="btn-home-play" class="btn-play-minimal" onclick="handleHomePlay()">Play</button>
         <button class="home-text-link" onclick="launchWeavePractice()">Practice Weave</button>
         <button class="home-text-link" onclick="openStoryModal()">About</button>
-        <button class="home-text-link" style="color:#ebd08e;" onclick="openWaitlistModal('hero')">Get the App</button>
+        <button class="btn-home-outline" onclick="openWaitlistModal('hero')">Get the App</button>
       </div>
     </div>
   </section>
@@ -1292,7 +1340,7 @@
         <button class="nav-btn" onclick="restartDeal()">Restart</button>
         <button class="nav-btn" onclick="handleNewDeal()">New Deal</button>
         <button class="nav-btn" onclick="launchWeavePractice()">Practice Weave</button>
-        <button class="nav-btn" style="color:#ebd08e;" onclick="openWaitlistModal('topbar')">Get the App</button>
+        <button class="nav-btn nav-btn-outline" onclick="openWaitlistModal('topbar')">Get the App</button>
         <button class="nav-btn" id="btn-sound" onclick="toggleSound()">Sound On</button>
       </div>
     </header>
@@ -1321,7 +1369,8 @@
 
         <div class="weave-section">
           <div class="zone-label">
-            <span id="weave-status-label">The Weave</span>
+            <span>The Weave</span>
+            <span id="weave-status-label"></span>
           </div>
           <div id="weave-box" class="weave-box" onclick="handleWeaveClick()"></div>
         </div>
@@ -1340,7 +1389,7 @@
         </form>
       </div>
       <div id="table-waitlist-done" style="display:none; color:#ebd08e; letter-spacing:0.04em;">
-        Thanks! We will email you the day the App Store edition launches.
+        Thanks! We'll email you on launch day.
       </div>
     </footer>
   </div>
@@ -1392,19 +1441,19 @@
   <div id="waitlist-modal" class="modal-backdrop hidden">
     <div class="paper-sheet" style="max-width: 470px;">
       <h2 class="sheet-title serif" id="waitlist-title">Full App Coming Soon</h2>
-      <p class="sheet-sub" id="waitlist-sub">Leave your email and we will let you know the day Miss Milligan launches on iPad, iPhone, and Mac (200 curated deals, zero ads).</p>
+      <p class="sheet-sub" id="waitlist-sub">Leave your email and we'll let you know the day Miss Milligan launches on iPad, iPhone, and Mac (200 deals, no ads).</p>
 
       <div id="waitlist-form-wrap">
         <form class="waitlist-form" onsubmit="submitWaitlist(event)">
           <input id="waitlist-email" class="waitlist-input" type="email" required placeholder="you@example.com" autocomplete="email" />
           <button id="waitlist-submit-btn" class="waitlist-submit" type="submit">Notify Me</button>
         </form>
-        <p class="waitlist-note">One quiet email on launch day. No spam.</p>
+        <p class="waitlist-note">We will email you on launch day and we won't send you spam.</p>
       </div>
 
       <div id="waitlist-done-wrap" class="waitlist-success" style="display:none;">
-        <strong>You are on the list.</strong><br/>
-        We will email you first when Miss Milligan arrives on the App Store.
+        <strong>You're on the list.</strong><br/>
+        We'll email you as soon as Miss Milligan arrives on the App Store.
       </div>
 
       <div class="sheet-actions">
@@ -1441,7 +1490,7 @@
 
       <div class="victory-app-box">
         <div class="victory-app-title">Get the Full App (iPad, iPhone &amp; Mac)</div>
-        <p class="victory-app-sub">200 curated deals, Daily Miss Milligan, and zero ads. Leave your email and we will let you know on launch day.</p>
+        <p class="victory-app-sub">200 hand-picked deals, a daily game, and no ads. Leave your email and we'll let you know on launch day.</p>
         <div id="vic-waitlist-form-wrap">
           <form class="waitlist-form" style="margin:0;" onsubmit="submitVictoryWaitlist(event)">
             <input id="vic-waitlist-email" class="waitlist-input" type="email" required placeholder="you@example.com" autocomplete="email" />
@@ -1449,7 +1498,7 @@
           </form>
         </div>
         <div id="vic-waitlist-done-wrap" style="display:none; color:#173e2d; font-size:13px; font-weight:600;">
-          You are on the list! We will email you on launch day.
+          You're on the list! We'll email you on launch day.
         </div>
       </div>
 
@@ -1520,9 +1569,11 @@
       const pct = Math.min(100, Math.round((Math.min(progress.dealsUsed || 0, limit) / limit) * 100));
 
       document.getElementById('home-progress-fill').style.width = pct + '%';
+      const trackEl = document.getElementById('home-progress-track');
+      if (trackEl) trackEl.style.display = progress.vip ? 'block' : 'none';
       document.getElementById('home-progress-label').textContent = progress.vip
         ? `Deal ${shownDeal} of ${TOTAL_DEALS}`
-        : `Free Preview, Deal ${shownDeal} of ${FREE_PREVIEW_DEALS}`;
+        : 'Free Preview';
 
       const playBtn = document.getElementById('btn-home-play');
       playBtn.textContent = (game && game.started && !game.won) ? 'Resume' : 'Play';
@@ -1836,7 +1887,7 @@
         openWaitlistModal(
           'deal_limit_3',
           'Full App Coming Soon',
-          'You have played all 3 preview deals. Leave your email and we will let you know the day Miss Milligan launches on the App Store (200 deals, zero ads).'
+          'You\'ve played all 3 preview deals. Leave your email and we\'ll let you know the day Miss Milligan launches on the App Store.'
         );
         return;
       }
@@ -2552,7 +2603,7 @@
       const weaveEl = document.getElementById('weave-box');
       const unlocked = isWeaveUnlocked();
       const statusLbl = document.getElementById('weave-status-label');
-      statusLbl.textContent = unlocked ? 'The Weave (Open)' : 'The Weave';
+      statusLbl.textContent = unlocked ? 'Open' : '';
       statusLbl.style.color = unlocked ? '#e6c678' : '';
 
       weaveEl.className = 'weave-box' + (unlocked ? ' unlocked' : '');
@@ -2644,7 +2695,7 @@
     function openWaitlistModal(source, customTitle, customSub) {
       waitlistSource = source || 'hero';
       document.getElementById('waitlist-title').textContent = customTitle || 'Full App Coming Soon';
-      document.getElementById('waitlist-sub').textContent = customSub || 'Leave your email and we will let you know the day Miss Milligan launches on iPad, iPhone, and Mac (200 curated deals, zero ads).';
+      document.getElementById('waitlist-sub').textContent = customSub || 'Leave your email and we\'ll let you know the day Miss Milligan launches on iPad, iPhone, and Mac (200 deals, no ads).';
       document.getElementById('waitlist-form-wrap').style.display = progress.waitlistJoined ? 'none' : 'block';
       document.getElementById('waitlist-done-wrap').style.display = progress.waitlistJoined ? 'block' : 'none';
       document.getElementById('waitlist-modal').classList.remove('hidden');
@@ -2720,7 +2771,7 @@
         input.value = '';
         btn.disabled = false;
         btn.textContent = 'Notify Me';
-        showToast('Thanks! We will email you on launch day.');
+        showToast('Thanks! We\'ll email you on launch day.');
       }).catch(() => {
         btn.disabled = false;
         btn.textContent = 'Notify Me';
