@@ -32,6 +32,15 @@
   <meta name="twitter:description" content="Play the classic 1890 British two-deck solitaire game with a 2.5% win rate. Try three free hands online before the full iPad and Mac app launches." />
   <meta name="twitter:image" content="https://missmilligan.com/og-image.jpg" />
   <meta name="twitter:image:alt" content="Painting of Miss Milligan playing solitaire at a green baize card table by oil-lamp light" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1X7R72CCF5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1X7R72CCF5');
+  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -1574,6 +1583,12 @@
     const STORAGE_KEY = 'miss_milligan_preview_v3';
     const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbzxpvRKpdW7S-_9fe9qeHpdwgs6Jx4uAx4UUAWroteytxTaMsbC-0WS6MRnnZP7wZsa/exec';
 
+    function trackEvent(name, params) {
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+      } catch (e) {}
+    }
+
     function defaultProgress() {
       return { currentDeal: 1, dealsUsed: 0, wonDeals: {}, tutorialDone: false, vip: false, waitlistJoined: false };
     }
@@ -1923,10 +1938,12 @@
 
     function handleHomePlay() {
       if (game.started && !game.won) {
+        trackEvent('play_clicked', { action: 'resume' });
         showTabletop();
         renderAll();
         return;
       }
+      trackEvent('play_clicked', { action: 'play' });
       const dealNum = Math.min(progress.currentDeal || 1, getUnlockedLimit());
       const firstAttempt = (dealNum === 1 && !progress.tutorialDone);
       initCampaignDeal(dealNum, firstAttempt);
@@ -1936,6 +1953,7 @@
     function handleNewDeal() {
       const nextDeal = (game.mode === 'campaign' ? game.dealIdx : (progress.currentDeal || 1)) + 1;
       if (!progress.vip && nextDeal > FREE_PREVIEW_DEALS) {
+        trackEvent('deal_limit_reached', { won_count: Object.keys(progress.wonDeals).length });
         openWaitlistModal(
           'deal_limit_3',
           'Full App Coming Soon',
@@ -1979,6 +1997,7 @@
       document.getElementById('victory-modal').classList.add('hidden');
       startTimer();
       renderAll();
+      trackEvent('deal_started', { mode: 'campaign', deal_number: dealIdx });
       if (withGuide) startCoach(0);
       else { coach.active = false; coach.waitingForWeave = false; renderCoach(); }
     }
@@ -2040,6 +2059,8 @@
       showTabletop();
       playWeaveChord();
       startCoach(5);
+      trackEvent('play_clicked', { action: 'practice_weave' });
+      trackEvent('deal_started', { mode: 'weave_practice', deal_number: 0 });
     }
 
     function restartDeal() {
@@ -2159,6 +2180,7 @@
       renderAll();
 
       if (game.stock.length === 0) {
+        trackEvent('weave_opened', { deal_number: game.dealIdx, moves: game.moves });
         setTimeout(() => {
           playWeaveChord();
           onCoachEvent('weave_unlocked');
@@ -2242,6 +2264,15 @@
       launchConfetti();
 
       const purist = game.undosUsed === 0;
+      trackEvent('deal_won', {
+        mode: game.mode,
+        deal_number: game.dealIdx,
+        moves: game.moves,
+        seconds: game.seconds,
+        undos: game.undosUsed,
+        weave_uses: game.weaveUses,
+        purist: purist ? 1 : 0
+      });
       if (game.mode === 'campaign') {
         const key = String(game.dealIdx);
         const prev = progress.wonDeals[key];
@@ -2865,6 +2896,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: payload
       }).then(() => {
+        trackEvent('waitlist_signup', { signup_source: waitlistSource });
         progress.waitlistJoined = true;
         saveProgress();
         document.getElementById('waitlist-form-wrap').style.display = 'none';
@@ -2899,6 +2931,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: payload
       }).then(() => {
+        trackEvent('waitlist_signup', { signup_source: 'table_footer' });
         progress.waitlistJoined = true;
         saveProgress();
         input.value = '';
@@ -2933,6 +2966,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: payload
       }).then(() => {
+        trackEvent('waitlist_signup', { signup_source: 'victory_screen' });
         progress.waitlistJoined = true;
         saveProgress();
         document.getElementById('vic-waitlist-form-wrap').style.display = 'none';
