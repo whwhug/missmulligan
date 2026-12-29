@@ -991,6 +991,84 @@
     }
 
     .autocomplete-bar.visible { display: flex; }
+
+    /* SUBTLE BOTTOM-OF-TABLE EARLY ACCESS STRIP */
+    .table-waitlist-bar {
+      position: relative;
+      z-index: 15;
+      background: #1b140f;
+      border-top: 1px solid rgba(216, 184, 120, 0.22);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      color: rgba(243, 234, 212, 0.85);
+      font-size: 12.5px;
+    }
+
+    .table-waitlist-copy {
+      margin: 4px 14px 4px 0;
+      letter-spacing: 0.02em;
+    }
+
+    .table-waitlist-copy strong {
+      color: #f6ebd1;
+      font-weight: 600;
+    }
+
+    .table-waitlist-form {
+      display: flex;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .table-waitlist-input {
+      appearance: none;
+      background: rgba(255, 250, 238, 0.08);
+      border: 1px solid rgba(216, 184, 120, 0.34);
+      color: #faf3e3;
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 3px;
+      width: 215px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .table-waitlist-input::placeholder {
+      color: rgba(243, 234, 212, 0.45);
+    }
+
+    .table-waitlist-input:focus {
+      border-color: #e6c678;
+      background: rgba(255, 250, 238, 0.12);
+    }
+
+    .table-waitlist-btn {
+      appearance: none;
+      background: #f6eedb;
+      color: #16120c;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-left: 7px;
+      white-space: nowrap;
+      transition: background 140ms;
+    }
+
+    .table-waitlist-btn:hover:not(:disabled) { background: #ffffff; }
+    .table-waitlist-btn:disabled { opacity: 0.5; cursor: default; }
+
+    @media (max-width: 600px) {
+      .table-waitlist-input { width: 175px; }
+    }
   </style>
 </head>
 <body>
@@ -1045,6 +1123,7 @@
         <button class="nav-btn" onclick="restartDeal()">Restart</button>
         <button class="nav-btn" onclick="handleNewDeal()">New Deal</button>
         <button class="nav-btn" onclick="launchWeavePractice()">Practice Weave</button>
+        <button class="nav-btn" style="color:#ebd08e;" onclick="openWaitlistModal('topbar')">Early Access</button>
         <button class="nav-btn" id="btn-sound" onclick="toggleSound()">Sound On</button>
       </div>
     </header>
@@ -1082,6 +1161,20 @@
 
       <section id="tableau" class="tableau"></section>
     </main>
+
+    <!-- QUIET ALWAYS-VISIBLE EARLY ACCESS FOOTER BAR -->
+    <footer class="table-waitlist-bar" id="table-waitlist-bar">
+      <div id="table-waitlist-active" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center;">
+        <span class="table-waitlist-copy"><strong>iPad &amp; Mac App Store Edition</strong> — 200 curated deals, zero ads.</span>
+        <form class="table-waitlist-form" onsubmit="submitInlineWaitlist(event)">
+          <input id="inline-waitlist-email" class="table-waitlist-input" type="email" required placeholder="Email for early access" autocomplete="email" />
+          <button id="inline-waitlist-btn" class="table-waitlist-btn" type="submit">Join</button>
+        </form>
+      </div>
+      <div id="table-waitlist-done" style="display:none; color:#ebd08e; letter-spacing:0.04em;">
+        You’re on the early access list — we’ll email you when the App Store edition launches.
+      </div>
+    </footer>
   </div>
 
   <!-- FLOATING DRAG GHOST -->
@@ -1216,6 +1309,13 @@
 
       const playBtn = document.getElementById('btn-home-play');
       playBtn.textContent = (game && game.started && !game.won) ? 'Resume' : 'Play';
+
+      const inlineActive = document.getElementById('table-waitlist-active');
+      const inlineDone = document.getElementById('table-waitlist-done');
+      if (inlineActive && inlineDone) {
+        inlineActive.style.display = progress.waitlistJoined ? 'none' : 'flex';
+        inlineDone.style.display = progress.waitlistJoined ? 'block' : 'none';
+      }
     }
 
     /* =========================================================================
@@ -2329,6 +2429,40 @@
         document.getElementById('waitlist-done-wrap').style.display = 'block';
         btn.disabled = false;
         btn.textContent = 'Join';
+      }).catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Join';
+        showToast('Could not save just now — please try again.');
+      });
+    }
+
+    function submitInlineWaitlist(e) {
+      e.preventDefault();
+      const input = document.getElementById('inline-waitlist-email');
+      const btn = document.getElementById('inline-waitlist-btn');
+      const email = (input.value || '').trim();
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      const payload = JSON.stringify({
+        email: email,
+        source: 'table_footer (deal:' + (game.dealIdx || 0) + ', moves:' + (game.moves || 0) + ')'
+      });
+
+      fetch(WAITLIST_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      }).then(() => {
+        progress.waitlistJoined = true;
+        saveProgress();
+        input.value = '';
+        btn.disabled = false;
+        btn.textContent = 'Join';
+        showToast('You’re on the early access list.');
       }).catch(() => {
         btn.disabled = false;
         btn.textContent = 'Join';
