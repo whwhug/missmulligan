@@ -1015,7 +1015,6 @@
 
       <div class="home-actions">
         <button id="btn-home-play" class="btn-play-minimal" onclick="handleHomePlay()">Play</button>
-        <button class="home-text-link" onclick="openDealsModal()">Deals</button>
         <button class="home-text-link" onclick="launchWeavePractice()">Practice Weave</button>
         <button class="home-text-link" onclick="openStoryModal()">Story</button>
         <button class="home-text-link" style="color:#ebd08e;" onclick="openWaitlistModal('hero')">Early Access</button>
@@ -1044,7 +1043,7 @@
         <button class="nav-btn" id="btn-undo" onclick="undoMove()">Undo</button>
         <button class="nav-btn" onclick="showHint()">Hint</button>
         <button class="nav-btn" onclick="restartDeal()">Restart</button>
-        <button class="nav-btn" onclick="openDealsModal()">Deals</button>
+        <button class="nav-btn" onclick="handleNewDeal()">New Deal</button>
         <button class="nav-btn" onclick="launchWeavePractice()">Practice Weave</button>
         <button class="nav-btn" id="btn-sound" onclick="toggleSound()">Sound On</button>
       </div>
@@ -1096,19 +1095,6 @@
     <div class="coach-toast-bar">
       <span class="coach-line-text serif" id="coach-line-text"></span>
       <button class="coach-dismiss" onclick="dismissCoach()" aria-label="Dismiss instruction">×</button>
-    </div>
-  </div>
-
-  <!-- 25-DEAL CAMPAIGN SHEET -->
-  <div id="deals-modal" class="modal-backdrop hidden">
-    <div class="paper-sheet">
-      <h2 class="sheet-title serif">The 25 Deals</h2>
-      <p class="sheet-sub" id="deals-sheet-sub">0 of 25 conquered · Revisit any lost hand anytime</p>
-      <div id="deal-grid-25" class="deal-grid-25"></div>
-      <div class="sheet-actions">
-        <button class="sheet-btn-quiet" onclick="launchWeavePractice()">Weave Practice</button>
-        <button class="sheet-btn-quiet" onclick="closeDealsModal()">Close</button>
-      </div>
     </div>
   </div>
 
@@ -1170,22 +1156,21 @@
 
   <script>
     /* =========================================================================
-       CAMPAIGN PROGRESS, 5-DEAL FREE GATE & WAITLIST (Google Sheets)
+       SIMPLE 3-DEAL FREE PREVIEW & GOOGLE SHEETS WAITLIST
     ========================================================================= */
     const TOTAL_DEALS = 25;
-    const FREE_PREVIEW_DEALS = 5;
-    const STORAGE_KEY = 'miss_milligan_25_progress';
+    const FREE_PREVIEW_DEALS = 3;
+    const STORAGE_KEY = 'miss_milligan_preview_v3';
     const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbzxpvRKpdW7S-_9fe9qeHpdwgs6Jx4uAx4UUAWroteytxTaMsbC-0WS6MRnnZP7wZsa/exec';
 
     function defaultProgress() {
-      return { wonDeals: {}, attemptedDeals: {}, tutorialDone: false, vip: false, waitlistJoined: false };
+      return { currentDeal: 1, dealsUsed: 0, wonDeals: {}, tutorialDone: false, vip: false, waitlistJoined: false };
     }
 
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const p = raw ? Object.assign(defaultProgress(), JSON.parse(raw)) : defaultProgress();
-        // Check secret VIP URL parameter (?vip=jules or ?vip=1) so Jules & Hugo keep all 25 deals unlocked
         if (window.location && window.location.search && /[?&]vip=(jules|1|true)/i.test(window.location.search)) {
           p.vip = true;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e2) {}
@@ -1202,22 +1187,15 @@
       return progress.vip ? TOTAL_DEALS : FREE_PREVIEW_DEALS;
     }
 
-    function isDealLocked(dealIdx) {
-      return !progress.vip && dealIdx > FREE_PREVIEW_DEALS;
-    }
-
     function saveProgress() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
       updateHomeUI();
     }
 
-    // 25 mathematically proven winnable Miss Milligan shuffles:
-    // Deal 1 (2348): opens with A♠, J♠->Q♥, K♦ and naturally uses 1 Weave rescue
-    // Deals 2–5 (Free Preview): graded 0–2 Weave hands
-    // Deals 6–25 (App Store / VIP): full graded progression up to 4-Weave grandmaster hands
+    // Proven winnable Miss Milligan shuffles (Deals 1–3 free preview; all 25 for ?vip=jules)
     const PROVEN_DEAL_SEEDS = [
-      2348, 1991, 2205, 1962, 2539,
-      2060, 2250, 1972, 2052, 2535, 1989, 1928, 2126,
+      2348, 1991, 2205,
+      1962, 2539, 2060, 2250, 1972, 2052, 2535, 1989, 1928, 2126,
       2209, 2703, 2290, 2001, 2018, 2343,
       3585, 3021, 4051, 2788, 2359, 3852
     ];
@@ -1226,25 +1204,15 @@
       return PROVEN_DEAL_SEEDS[(dealIdx - 1) % PROVEN_DEAL_SEEDS.length];
     }
 
-    function getNextDeal() {
-      const limit = getUnlockedLimit();
-      for (let d = 1; d <= limit; d++) {
-        if (!progress.wonDeals[String(d)]) return d;
-      }
-      return limit;
-    }
-
     function updateHomeUI() {
       const limit = getUnlockedLimit();
-      let wonCount = 0;
-      for (let d = 1; d <= limit; d++) if (progress.wonDeals[String(d)]) wonCount++;
-      const nextDeal = getNextDeal();
-      const pct = Math.round((wonCount / limit) * 100);
+      const shownDeal = Math.min(progress.currentDeal || 1, limit);
+      const pct = Math.min(100, Math.round((Math.min(progress.dealsUsed || 0, limit) / limit) * 100));
 
       document.getElementById('home-progress-fill').style.width = pct + '%';
-      document.getElementById('home-progress-label').textContent = wonCount === limit
-        ? (progress.vip ? `${TOTAL_DEALS} of ${TOTAL_DEALS} Conquered` : `${FREE_PREVIEW_DEALS} of ${FREE_PREVIEW_DEALS} Preview Conquered`)
-        : (progress.vip ? `Deal ${nextDeal} of ${TOTAL_DEALS}` : `Deal ${nextDeal} of ${FREE_PREVIEW_DEALS} · Preview`);
+      document.getElementById('home-progress-label').textContent = progress.vip
+        ? `Deal ${shownDeal} of ${TOTAL_DEALS}`
+        : `Deal ${shownDeal} of ${FREE_PREVIEW_DEALS}`;
 
       const playBtn = document.getElementById('btn-home-play');
       playBtn.textContent = (game && game.started && !game.won) ? 'Resume' : 'Play';
@@ -1502,8 +1470,8 @@
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         const homeHidden = document.getElementById('home-screen').classList.contains('hidden-view');
-        const dealsHidden = document.getElementById('deals-modal').classList.contains('hidden');
-        if (game.started && !game.won && homeHidden && dealsHidden) {
+        const waitlistHidden = document.getElementById('waitlist-modal').classList.contains('hidden');
+        if (game.started && !game.won && homeHidden && waitlistHidden) {
           game.seconds++;
           updateStatsUI();
         }
@@ -1539,10 +1507,25 @@
         renderAll();
         return;
       }
-      const next = getNextDeal();
-      const firstAttempt = (next === 1 && !progress.tutorialDone);
-      initCampaignDeal(next, firstAttempt);
+      const dealNum = Math.min(progress.currentDeal || 1, getUnlockedLimit());
+      const firstAttempt = (dealNum === 1 && !progress.tutorialDone);
+      initCampaignDeal(dealNum, firstAttempt);
       showTabletop();
+    }
+
+    function handleNewDeal() {
+      const nextDeal = (game.mode === 'campaign' ? game.dealIdx : (progress.currentDeal || 1)) + 1;
+      if (!progress.vip && nextDeal > FREE_PREVIEW_DEALS) {
+        openWaitlistModal(
+          'deal_limit_3',
+          'You’ve Played All 3 Free Deals',
+          'Join early access to be first when the full 200-deal iPad & Mac edition launches.'
+        );
+        return;
+      }
+      const wrapped = nextDeal > TOTAL_DEALS ? 1 : nextDeal;
+      initCampaignDeal(wrapped, false);
+      showToast(`Deal ${wrapped} of ${getUnlockedLimit()}`);
     }
 
     function initCampaignDeal(dealIdx, withGuide) {
@@ -1551,7 +1534,8 @@
       const tableau = [[], [], [], [], [], [], [], []];
       for (let i = 0; i < 8; i++) tableau[i].push(deck.pop());
 
-      progress.attemptedDeals[String(dealIdx)] = true;
+      progress.currentDeal = dealIdx;
+      progress.dealsUsed = Math.max(progress.dealsUsed || 0, dealIdx);
       saveProgress();
 
       game = {
@@ -1580,7 +1564,6 @@
     }
 
     function launchWeavePractice() {
-      closeDealsModal();
       autoCompleting = false;
       const deck = createDoubleDeck();
       const foundations = [[], [], [], [], [], [], [], []];
@@ -2353,64 +2336,12 @@
       });
     }
 
-    function openDealsModal() {
-      const limit = getUnlockedLimit();
-      let wonCount = 0;
-      for (let d = 1; d <= limit; d++) if (progress.wonDeals[String(d)]) wonCount++;
-      document.getElementById('deals-sheet-sub').textContent = progress.vip
-        ? `${wonCount} of ${TOTAL_DEALS} conquered · VIP full access`
-        : `${wonCount} of ${FREE_PREVIEW_DEALS} preview deals conquered · Deals 6–25 in App Store edition`;
-      const nextDeal = getNextDeal();
-      const grid = document.getElementById('deal-grid-25');
-      let html = '';
-      for (let d = 1; d <= TOTAL_DEALS; d++) {
-        const key = String(d);
-        const won = progress.wonDeals[key];
-        const attempted = progress.attemptedDeals[key];
-        const locked = isDealLocked(d);
-        let cls = 'deal-cell';
-        let sub = '';
-        if (locked) { cls += ' locked'; sub = 'App Store'; }
-        else if (won) { cls += ' won'; sub = won.purist ? 'Purist' : 'Won'; }
-        else if (attempted) { cls += ' revisit'; sub = 'Revisit'; }
-        else if (d === nextDeal) { cls += ' next-up'; sub = 'Next'; }
-        html += `<button class="${cls}" onclick="pickDeal(${d})"><span>${d}</span>${sub ? `<span class="deal-cell-sub">${sub}</span>` : ''}</button>`;
-      }
-      grid.innerHTML = html;
-      document.getElementById('deals-modal').classList.remove('hidden');
-    }
-
-    function closeDealsModal() { document.getElementById('deals-modal').classList.add('hidden'); }
-
-    function pickDeal(dealIdx) {
-      closeDealsModal();
-      if (isDealLocked(dealIdx)) {
-        openWaitlistModal(
-          'locked_deal_' + dealIdx,
-          `Deal ${dealIdx} — App Store Edition`,
-          'Deals 1–5 are free in this web preview. Join early access for all 200 curated deals on iPad & Mac.'
-        );
-        return;
-      }
-      const firstAttempt = (dealIdx === 1 && !progress.tutorialDone);
-      initCampaignDeal(dealIdx, firstAttempt);
-      showTabletop();
-    }
-
     function openStoryModal() { document.getElementById('story-modal').classList.remove('hidden'); }
     function closeStoryModal() { document.getElementById('story-modal').classList.add('hidden'); }
 
     function playNextAfterWin() {
       document.getElementById('victory-modal').classList.add('hidden');
-      if (game.mode === 'campaign' && !progress.vip && game.dealIdx >= FREE_PREVIEW_DEALS) {
-        openWaitlistModal(
-          'completed_preview',
-          'You Conquered the Preview',
-          'Join early access to be first when all 200 deals arrive on iPad & Mac.'
-        );
-        return;
-      }
-      initCampaignDeal(Math.min(getUnlockedLimit(), game.dealIdx + 1), false);
+      handleNewDeal();
     }
 
     function goHomeFromVictory() {
