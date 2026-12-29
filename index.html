@@ -382,11 +382,15 @@
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: start;
-      grid-gap: 16px;
-      gap: 16px;
+      grid-gap: 28px;
+      gap: 28px;
       padding-bottom: 16px;
       margin-bottom: 16px;
       border-bottom: 1px solid rgba(235, 218, 178, 0.14);
+    }
+
+    .foundations-section {
+      justify-self: center;
     }
 
     @media (max-width: 860px) {
@@ -415,14 +419,9 @@
     }
 
     .foundations-grid {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      grid-gap: 7px;
-      gap: 7px;
-    }
-
-    @media (max-width: 680px) {
-      .foundations-grid { grid-gap: 4px; gap: 4px; }
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .found-slot {
@@ -436,7 +435,23 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
+      margin-right: 4px;
       transition: border-color 140ms, background 140ms;
+    }
+
+    .found-slot:nth-child(2n) {
+      margin-right: 11px;
+    }
+
+    .found-slot:last-child {
+      margin-right: 0;
+    }
+
+    @media (max-width: 680px) {
+      .found-slot { margin-right: 2px; }
+      .found-slot:nth-child(2n) { margin-right: 6px; }
+      .found-slot:last-child { margin-right: 0; }
     }
 
     .found-slot .suit-ghost { font-size: 22px; opacity: 0.26; line-height: 1; }
@@ -1284,8 +1299,7 @@
 
         <div class="weave-section">
           <div class="zone-label">
-            <span>The Weave</span>
-            <span id="weave-status-label">Locked</span>
+            <span id="weave-status-label">The Weave</span>
           </div>
           <div id="weave-box" class="weave-box" onclick="handleWeaveClick()"></div>
         </div>
@@ -1337,6 +1351,9 @@
 
       <div class="about-divider"></div>
       <h3 class="about-subhead">How to Play</h3>
+      <p class="sheet-prose" style="margin-bottom: 8px;">
+        Just like traditional solitaire, it is very simple to play.
+      </p>
       <ul class="about-rules-list">
         <li><strong>Build down in alternating colours</strong> across the eight columns. Move single cards or full alternating stacks, and use only <strong>Kings</strong> to fill empty spaces.</li>
         <li><strong>Double-tap</strong> any bottom card to send it up to the Foundations (Ace to King by suit). Tap the <strong>Stock</strong> pile to deal one card onto every column.</li>
@@ -2513,7 +2530,7 @@
       const weaveEl = document.getElementById('weave-box');
       const unlocked = isWeaveUnlocked();
       const statusLbl = document.getElementById('weave-status-label');
-      statusLbl.textContent = unlocked ? (game.weave.length > 0 ? 'In Use' : 'Open') : 'Locked';
+      statusLbl.textContent = unlocked ? 'The Weave (Open)' : 'The Weave';
       statusLbl.style.color = unlocked ? '#e6c678' : '';
 
       weaveEl.className = 'weave-box' + (unlocked ? ' unlocked' : '');
