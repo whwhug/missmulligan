@@ -364,94 +364,65 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 18px 16px 76px;
+      padding: 18px 18px 76px;
       flex: 1;
       display: flex;
       flex-direction: column;
+      align-items: center;
     }
 
     :root {
-      --card-w: 102px;
-      --card-h: 141px;
+      --board-w: 852px;
+      --card-w: 96px;
+      --card-h: 134px;
       --col-gap: 12px;
-      --found-w: 78px;
-      --found-h: 108px;
-      --stock-w: 86px;
-      --stock-h: 119px;
-      --weave-min-w: 114px;
+      --found-w: 72px;
+      --found-h: 101px;
+      --stock-w: 76px;
+      --stock-h: 106px;
+      --weave-min-w: 90px;
       --card-pad: 6px;
-      --rank-sz: 19px;
-      --suit-sz: 17px;
-      --pip-sz: 38px;
-      --court-sz: 30px;
+      --rank-sz: 20px;
+      --suit-sz: 18px;
+      --pip-sz: 37px;
+      --court-sz: 28px;
       --bot-sz: 12px;
+      --found-rank-sz: 16px;
+      --found-suit-sz: 14px;
+      --found-pip-sz: 28px;
+      --found-court-sz: 21px;
     }
 
-    @media (max-width: 1060px) {
-      :root {
-        --card-w: 94px;
-        --card-h: 130px;
-        --col-gap: 10px;
-        --found-w: 66px;
-        --found-h: 91px;
-        --stock-w: 76px;
-        --stock-h: 105px;
-        --weave-min-w: 102px;
-        --rank-sz: 17px;
-        --suit-sz: 15px;
-        --pip-sz: 34px;
-        --court-sz: 26px;
-      }
+    @media (max-width: 900px) {
+      .board-wrap { padding: 14px 14px 76px; }
     }
 
-    @media (max-width: 860px) {
-      :root {
-        --card-w: 78px;
-        --card-h: 108px;
-        --col-gap: 8px;
-        --found-w: 64px;
-        --found-h: 88px;
-        --stock-w: 72px;
-        --stock-h: 100px;
-        --weave-min-w: 100px;
-        --card-pad: 5px;
-        --rank-sz: 15px;
-        --suit-sz: 14px;
-        --pip-sz: 28px;
-        --court-sz: 23px;
-      }
-    }
-
-    @media (max-width: 680px) {
-      :root {
-        --card-w: 11.2vw;
-        --card-h: 15.6vw;
-        --col-gap: 4px;
-        --found-w: 10.5vw;
-        --found-h: 14.5vw;
-        --stock-w: 60px;
-        --stock-h: 83px;
-        --weave-min-w: 88px;
-        --card-pad: 3px;
-        --rank-sz: 13px;
-        --suit-sz: 12px;
-        --pip-sz: 22px;
-        --court-sz: 18px;
-        --bot-sz: 10px;
-      }
+    @media (max-width: 720px) {
       .topbar { padding: 8px 10px; }
-      .board-wrap { padding: 12px 6px 76px; }
+      .board-wrap { padding: 12px 10px 76px; }
       .brand-meta { display: none; }
+      .stats-inline { font-size: 11px; }
+      .stats-inline span { margin: 0 6px; }
+      .nav-btn { font-size: 11px; padding: 4px 7px; }
+      .nav-btn-outline { padding: 4px 9px; margin-left: 4px; }
+    }
+
+    @media (max-width: 560px) {
+      .board-wrap { padding: 10px 6px 76px; }
+      .brand-name { font-size: 16px; }
+      .top-zone { padding-bottom: 12px; margin-bottom: 12px; }
     }
 
     .top-zone {
+      width: 100%;
+      max-width: var(--board-w);
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: start;
-      grid-gap: 28px;
-      gap: 28px;
+      grid-gap: 20px;
+      gap: 20px;
       padding-bottom: 16px;
       margin-bottom: 16px;
       border-bottom: 1px solid rgba(235, 218, 178, 0.14);
@@ -470,7 +441,7 @@
         grid-gap: 12px;
         gap: 12px;
       }
-      .stock-section { grid-area: stock; }
+      .stock-section { grid-area: stock; justify-self: start; }
       .weave-section { grid-area: weave; justify-self: end; }
       .foundations-section { grid-area: foundations; justify-self: center; }
     }
@@ -514,21 +485,21 @@
     }
 
     .found-slot:nth-child(2n) {
-      margin-right: 11px;
+      margin-right: 10px;
     }
 
     .found-slot:last-child {
       margin-right: 0;
     }
 
-    @media (max-width: 680px) {
-      .found-slot { margin-right: 2px; }
-      .found-slot:nth-child(2n) { margin-right: 6px; }
+    @media (max-width: 560px) {
+      .found-slot { margin-right: 2px; border-radius: 4px; }
+      .found-slot:nth-child(2n) { margin-right: 5px; }
       .found-slot:last-child { margin-right: 0; }
     }
 
-    .found-slot .suit-ghost { font-size: 22px; opacity: 0.26; line-height: 1; }
-    @media (max-width: 680px) { .found-slot .suit-ghost { font-size: 16px; } }
+    .found-slot .suit-ghost { font-size: 20px; opacity: 0.26; line-height: 1; }
+    @media (max-width: 560px) { .found-slot .suit-ghost { font-size: 14px; } }
     .found-slot .suit-ghost.red { color: #e8969a; }
 
     .found-slot.drop-valid {
@@ -641,16 +612,20 @@
 
     /* TABLEAU */
     .tableau {
+      width: 100%;
+      max-width: var(--board-w);
       display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-columns: repeat(8, var(--card-w));
+      justify-content: center;
       grid-gap: var(--col-gap);
       gap: var(--col-gap);
       align-items: start;
-      min-height: 440px;
+      min-height: 360px;
     }
 
     .tableau-col {
       position: relative;
+      width: var(--card-w);
       min-height: var(--card-h);
       border-radius: 7px;
     }
@@ -760,7 +735,22 @@
       cursor: default;
     }
 
+    .found-slot .card .card-rank { font-size: var(--found-rank-sz); }
+    .found-slot .card .card-suit-sm { font-size: var(--found-suit-sz); }
+    .found-slot .card .card-center-pip { font-size: var(--found-pip-sz); }
+    .found-slot .card .card-center-pip.court { font-size: var(--found-court-sz); margin: 0 3px; }
+
     .weave-stack .card { width: 100%; height: var(--stock-h); }
+    .weave-stack .card .card-rank { font-size: var(--found-rank-sz); }
+    .weave-stack .card .card-suit-sm { font-size: var(--found-suit-sz); }
+    .weave-stack .card .card-center-pip { font-size: var(--found-pip-sz); }
+    .weave-stack .card .card-center-pip.court { font-size: var(--found-court-sz); margin: 0 3px; }
+
+    html.compact-cards .card { border-radius: 4px; }
+    html.compact-cards .empty-col-slot { border-radius: 4px; }
+    html.compact-cards .card-bot-row { display: none; }
+    html.compact-cards .card-center-pip.court { margin: 0 1px; padding: 1px 0; border-radius: 2px; }
+    html.compact-cards .found-slot .card-bot-row { display: none; }
 
     #drag-ghost {
       position: fixed;
@@ -2561,6 +2551,84 @@
       return el;
     }
 
+    /* =========================================================================
+       STANDARDISED 1:1.40 PLAYING-CARD METRICS ACROSS ALL VIEWPORTS
+    ========================================================================= */
+    let cardMetrics = { cardW: 96, cardH: 134, stockW: 76, stockH: 106, foundW: 72, foundH: 101 };
+
+    function syncCardMetrics() {
+      const vw = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 1024);
+      const CARD_RATIO = 1.40;
+      let padX = 18;
+      let colGap = 12;
+      if (vw <= 560) { padX = 6; colGap = 3; }
+      else if (vw <= 720) { padX = 10; colGap = 6; }
+      else if (vw <= 900) { padX = 14; colGap = 8; }
+
+      const availW = Math.min(1040, vw) - padX * 2;
+      const cardW = Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap) / 8)));
+      const cardH = Math.round(cardW * CARD_RATIO);
+      const boardW = cardW * 8 + colGap * 7;
+
+      let stockW, stockH, weaveMinW, foundW, foundH;
+      if (vw > 860) {
+        stockW = Math.min(76, Math.round(cardW * 0.80));
+        stockH = Math.round(stockW * CARD_RATIO);
+        weaveMinW = stockW + 14;
+        const foundGaps = 4 * 4 + 3 * 10; // 4 intra-pair (4px) + 3 inter-pair (10px)
+        const sideGaps = 44; // 20px grid gaps on both sides of Foundations
+        foundW = Math.max(54, Math.min(72, Math.floor((boardW - stockW - weaveMinW - foundGaps - sideGaps) / 8)));
+        foundH = Math.round(foundW * CARD_RATIO);
+      } else {
+        const pairInner = vw <= 560 ? 2 : 4;
+        const pairOuter = vw <= 560 ? 5 : 10;
+        const foundGaps = 4 * pairInner + 3 * pairOuter;
+        foundW = Math.max(35, Math.min(cardW, Math.floor((boardW - foundGaps) / 8)));
+        foundH = Math.round(foundW * CARD_RATIO);
+        stockW = Math.max(54, Math.min(82, cardW));
+        stockH = Math.round(stockW * CARD_RATIO);
+        weaveMinW = stockW + 14;
+      }
+
+      const cardPad = cardW <= 54 ? 3 : (cardW <= 76 ? 4 : 6);
+      const rankSz = Math.max(11, Math.round(cardW * 0.205));
+      const suitSz = Math.max(10, Math.round(cardW * 0.185));
+      const pipSz = Math.max(16, Math.round(cardW * 0.39));
+      const courtSz = Math.max(12, Math.round(cardW * 0.29));
+      const botSz = Math.max(9, Math.round(cardW * 0.125));
+
+      const fRankSz = Math.max(10, Math.round(foundW * 0.215));
+      const fSuitSz = Math.max(9, Math.round(foundW * 0.195));
+      const fPipSz = Math.max(15, Math.round(foundW * 0.39));
+      const fCourtSz = Math.max(11, Math.round(foundW * 0.29));
+
+      const root = document.documentElement;
+      root.style.setProperty('--board-w', boardW + 'px');
+      root.style.setProperty('--card-w', cardW + 'px');
+      root.style.setProperty('--card-h', cardH + 'px');
+      root.style.setProperty('--col-gap', colGap + 'px');
+      root.style.setProperty('--found-w', foundW + 'px');
+      root.style.setProperty('--found-h', foundH + 'px');
+      root.style.setProperty('--stock-w', stockW + 'px');
+      root.style.setProperty('--stock-h', stockH + 'px');
+      root.style.setProperty('--weave-min-w', weaveMinW + 'px');
+      root.style.setProperty('--card-pad', cardPad + 'px');
+      root.style.setProperty('--rank-sz', rankSz + 'px');
+      root.style.setProperty('--suit-sz', suitSz + 'px');
+      root.style.setProperty('--pip-sz', pipSz + 'px');
+      root.style.setProperty('--court-sz', courtSz + 'px');
+      root.style.setProperty('--bot-sz', botSz + 'px');
+      root.style.setProperty('--found-rank-sz', fRankSz + 'px');
+      root.style.setProperty('--found-suit-sz', fSuitSz + 'px');
+      root.style.setProperty('--found-pip-sz', fPipSz + 'px');
+      root.style.setProperty('--found-court-sz', fCourtSz + 'px');
+
+      if (cardW <= 54) root.classList.add('compact-cards');
+      else root.classList.remove('compact-cards');
+
+      cardMetrics = { cardW, cardH, stockW, stockH, foundW, foundH };
+    }
+
     function updateStatsUI() {
       document.getElementById('stat-moves').textContent = game.moves;
       document.getElementById('stat-found').textContent = `${game.foundations.reduce((s, f) => s + f.length, 0)}/104`;
@@ -2621,9 +2689,10 @@
       } else {
         const stackWrap = document.createElement('div');
         stackWrap.className = 'weave-stack';
-        const wStep = game.weave.length > 5 ? 16 : 20;
-        const cardH = Math.max(80, Math.min(86, window.innerWidth * 0.082)) * 1.38;
-        stackWrap.style.height = (cardH + (game.weave.length - 1) * wStep) + 'px';
+        const wStep = game.weave.length > 5
+          ? Math.max(12, Math.round(cardMetrics.stockH * 0.16))
+          : Math.max(15, Math.round(cardMetrics.stockH * 0.21));
+        stackWrap.style.height = (cardMetrics.stockH + (game.weave.length - 1) * wStep) + 'px';
         const isSel = selected && selected.source === 'weave';
         const isDrg = dragState && dragState.dragging && dragState.source === 'weave';
         const isHnt = hintHighlight && hintHighlight.type === 'weave';
@@ -2661,9 +2730,11 @@
         } else {
           let movableStart = col.length - 1;
           while (movableStart > 0 && isValidSequence(col.slice(movableStart - 1))) movableStart--;
-          const step = isNarrow
-            ? Math.max(14, Math.min(21, Math.floor(270 / Math.max(1, col.length))))
-            : Math.max(18, Math.min(29, Math.floor(380 / Math.max(1, col.length))));
+          const isCompact = cardMetrics.cardW <= 54;
+          const maxStep = isCompact ? Math.max(19, Math.round(cardMetrics.cardH * 0.31)) : Math.max(20, Math.round(cardMetrics.cardH * 0.24));
+          const minStep = isCompact ? 16 : Math.max(15, Math.round(cardMetrics.cardH * 0.17));
+          const targetSpan = Math.round(cardMetrics.cardH * (isCompact ? 3.8 : 2.8));
+          const step = Math.max(minStep, Math.min(maxStep, Math.floor(targetSpan / Math.max(1, col.length))));
           let y = 0;
           col.forEach((card, idx) => {
             const isMovable = idx >= movableStart;
@@ -2680,9 +2751,9 @@
             if (isMovable) bindCardInput(cEl, 'tableau', c, idx, false);
             else cEl.addEventListener('click', () => { if (selected) executeMoveToColumn(selected, c); });
             colWrap.appendChild(cEl);
-            y += isMovable ? step : Math.max(14, step - 4);
+            y += isMovable ? step : Math.max(minStep, step - 2);
           });
-          colWrap.style.minHeight = (y + 150) + 'px';
+          colWrap.style.minHeight = (y + cardMetrics.cardH + 18) + 'px';
         }
         tableauEl.appendChild(colWrap);
       }
@@ -2858,8 +2929,10 @@
       else if (e.key === 'Escape') { selected = null; hintHighlight = null; renderAll(); }
     });
 
-    window.addEventListener('resize', () => renderAll());
+    window.addEventListener('resize', () => { syncCardMetrics(); renderAll(); });
+    window.addEventListener('orientationchange', () => { setTimeout(() => { syncCardMetrics(); renderAll(); }, 80); });
 
+    syncCardMetrics();
     updateHomeUI();
   </script>
 </body>
