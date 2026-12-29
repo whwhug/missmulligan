@@ -1069,6 +1069,138 @@
     @media (max-width: 600px) {
       .table-waitlist-input { width: 175px; }
     }
+
+    /* ABOUT MODAL HOW TO PLAY BLOCK */
+    .about-divider {
+      height: 1px;
+      background: rgba(130, 108, 72, 0.28);
+      margin: 18px 0 14px;
+    }
+
+    .about-subhead {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #173e2d;
+      margin: 0 0 8px;
+    }
+
+    .about-rules-list {
+      margin: 0 0 6px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #2f251b;
+    }
+
+    .about-rules-list li {
+      margin-bottom: 5px;
+    }
+
+    /* CELEBRATION SCREEN POLISH */
+    .victory-sheet {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .victory-crest {
+      font-size: 28px;
+      letter-spacing: 10px;
+      color: #9e7830;
+      margin-bottom: 8px;
+      padding-left: 10px;
+    }
+
+    .victory-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 8px;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .victory-stat {
+      background: #fffdf8;
+      border: 1px solid rgba(130, 108, 72, 0.28);
+      border-radius: 4px;
+      padding: 10px 6px;
+    }
+
+    .victory-stat-val {
+      font-size: 18px;
+      font-weight: 600;
+      color: #163a2a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .victory-stat-lbl {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b5b45;
+      margin-top: 2px;
+    }
+
+    .victory-purist-badge {
+      display: inline-block;
+      background: #f3e7c6;
+      border: 1px solid #c9a24c;
+      color: #6c4f13;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+
+    .victory-app-box {
+      background: #efe8d8;
+      border: 1px solid rgba(130, 108, 72, 0.35);
+      border-radius: 5px;
+      padding: 14px 16px;
+      margin: 12px 0 6px;
+      text-align: left;
+    }
+
+    .victory-app-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #173e2d;
+      margin: 0 0 3px;
+    }
+
+    .victory-app-sub {
+      font-size: 12.5px;
+      color: #4f4232;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .confetti-layer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      pointer-events: none;
+      z-index: 110;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -24px;
+      font-size: 16px;
+      opacity: 0;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { opacity: 0.95; transform: translateY(0) rotate(0deg); }
+      80%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(96vh) rotate(320deg); }
+    }
   </style>
 </head>
 <body>
@@ -1094,8 +1226,8 @@
       <div class="home-actions">
         <button id="btn-home-play" class="btn-play-minimal" onclick="handleHomePlay()">Play</button>
         <button class="home-text-link" onclick="launchWeavePractice()">Practice Weave</button>
-        <button class="home-text-link" onclick="openStoryModal()">Story</button>
-        <button class="home-text-link" style="color:#ebd08e;" onclick="openWaitlistModal('hero')">Early Access</button>
+        <button class="home-text-link" onclick="openStoryModal()">About</button>
+        <button class="home-text-link" style="color:#ebd08e;" onclick="openWaitlistModal('hero')">Get the App</button>
       </div>
     </div>
   </section>
@@ -1123,7 +1255,7 @@
         <button class="nav-btn" onclick="restartDeal()">Restart</button>
         <button class="nav-btn" onclick="handleNewDeal()">New Deal</button>
         <button class="nav-btn" onclick="launchWeavePractice()">Practice Weave</button>
-        <button class="nav-btn" style="color:#ebd08e;" onclick="openWaitlistModal('topbar')">Early Access</button>
+        <button class="nav-btn" style="color:#ebd08e;" onclick="openWaitlistModal('topbar')">Get the App</button>
         <button class="nav-btn" id="btn-sound" onclick="toggleSound()">Sound On</button>
       </div>
     </header>
@@ -1162,17 +1294,17 @@
       <section id="tableau" class="tableau"></section>
     </main>
 
-    <!-- QUIET ALWAYS-VISIBLE EARLY ACCESS FOOTER BAR -->
+    <!-- QUIET ALWAYS-VISIBLE FOOTER BAR -->
     <footer class="table-waitlist-bar" id="table-waitlist-bar">
       <div id="table-waitlist-active" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center;">
-        <span class="table-waitlist-copy"><strong>iPad &amp; Mac App Store Edition</strong> — 200 curated deals, zero ads.</span>
+        <span class="table-waitlist-copy"><strong>Free 3-deal preview.</strong> Full iPad and Mac app coming soon.</span>
         <form class="table-waitlist-form" onsubmit="submitInlineWaitlist(event)">
-          <input id="inline-waitlist-email" class="table-waitlist-input" type="email" required placeholder="Email for early access" autocomplete="email" />
-          <button id="inline-waitlist-btn" class="table-waitlist-btn" type="submit">Join</button>
+          <input id="inline-waitlist-email" class="table-waitlist-input" type="email" required placeholder="Your email" autocomplete="email" />
+          <button id="inline-waitlist-btn" class="table-waitlist-btn" type="submit">Notify Me</button>
         </form>
       </div>
       <div id="table-waitlist-done" style="display:none; color:#ebd08e; letter-spacing:0.04em;">
-        You’re on the early access list — we’ll email you when the App Store edition launches.
+        Thanks! We will email you the day the App Store edition launches.
       </div>
     </footer>
   </div>
@@ -1191,40 +1323,49 @@
     </div>
   </div>
 
-  <!-- 1890 STORY SHEET -->
+  <!-- ABOUT & HOW TO PLAY SHEET -->
   <div id="story-modal" class="modal-backdrop hidden">
     <div class="paper-sheet">
-      <h2 class="sheet-title serif">London, 1890</h2>
-      <p class="sheet-sub">First published by Mary Whitmore Jones</p>
+      <h2 class="sheet-title serif">About Miss Milligan</h2>
+      <p class="sheet-sub">First published in London, 1890</p>
       <p class="sheet-prose">
-        <em>Miss Milligan</em> first appeared in print in 1890 in Mary Whitmore Jones’s <em>Games of Patience</em>. Named after a woman history never recorded, it has endured for more than a century as one of the fiercest two-deck solitaire games ever devised—carrying a tracked win rate of just 2.5%.
+        <em>Miss Milligan</em> first appeared in print in 1890 in Mary Whitmore Jones's <em>Games of Patience</em>. Named after a woman history never recorded, it has endured for more than a century as one of the fiercest two-deck solitaire games ever devised, with a real-world win rate of just 2.5%.
       </p>
       <p class="sheet-prose">
-        Build down in alternating colours across eight columns, fill empty spaces only with Kings, and survive twelve deals from the Stock. When the Stock runs dry, <strong>The Weave</strong> opens—allowing a patient player to lift a card or ordered sequence aside and thread victory out of apparent ruin.
+        In 1901, the London card writer known as Tarbart formalised its signature endgame rule, <strong>The Weave</strong>, giving patient strategists a way to pull victory out of deadlocked boards.
       </p>
+
+      <div class="about-divider"></div>
+      <h3 class="about-subhead">How to Play</h3>
+      <ul class="about-rules-list">
+        <li><strong>Build down in alternating colours</strong> across the eight columns. Move single cards or full alternating stacks, and use only <strong>Kings</strong> to fill empty spaces.</li>
+        <li><strong>Double-tap</strong> any bottom card to send it up to the Foundations (Ace to King by suit). Tap the <strong>Stock</strong> pile to deal one card onto every column.</li>
+        <li><strong>The Weave:</strong> Once all 12 Stock deals are spent, the top-right Weave box opens. Park one card or one ordered stack there to uncover cards beneath, then move the whole stack back onto a legal column.</li>
+      </ul>
+
       <div class="sheet-actions">
         <button class="sheet-btn-primary" onclick="closeStoryModal()">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- EARLY ACCESS WAITLIST SHEET -->
+  <!-- GET THE APP SHEET -->
   <div id="waitlist-modal" class="modal-backdrop hidden">
     <div class="paper-sheet" style="max-width: 470px;">
-      <h2 class="sheet-title serif" id="waitlist-title">Coming to iPad &amp; Mac</h2>
-      <p class="sheet-sub" id="waitlist-sub">Join early access for all 200 curated deals, Daily Miss Milligan &amp; zero ads.</p>
+      <h2 class="sheet-title serif" id="waitlist-title">Full App Coming Soon</h2>
+      <p class="sheet-sub" id="waitlist-sub">Leave your email and we will let you know the day Miss Milligan launches on iPad, iPhone, and Mac (200 curated deals, zero ads).</p>
 
       <div id="waitlist-form-wrap">
         <form class="waitlist-form" onsubmit="submitWaitlist(event)">
           <input id="waitlist-email" class="waitlist-input" type="email" required placeholder="you@example.com" autocomplete="email" />
-          <button id="waitlist-submit-btn" class="waitlist-submit" type="submit">Join</button>
+          <button id="waitlist-submit-btn" class="waitlist-submit" type="submit">Notify Me</button>
         </form>
-        <p class="waitlist-note">One quiet email when the App Store edition launches. No spam.</p>
+        <p class="waitlist-note">One quiet email on launch day. No spam.</p>
       </div>
 
       <div id="waitlist-done-wrap" class="waitlist-success" style="display:none;">
-        <strong>You’re on the list.</strong><br/>
-        We’ll email you first when Miss Milligan arrives on the App Store.
+        <strong>You are on the list.</strong><br/>
+        We will email you first when Miss Milligan arrives on the App Store.
       </div>
 
       <div class="sheet-actions">
@@ -1233,19 +1374,56 @@
     </div>
   </div>
 
-  <!-- VICTORY SHEET -->
+  <!-- VICTORY CELEBRATION SHEET -->
   <div id="victory-modal" class="modal-backdrop hidden">
-    <div class="paper-sheet" style="text-align:center;">
-      <h2 class="sheet-title serif">Conquered</h2>
-      <p class="sheet-sub" id="victory-sub">Deal 1 of 25</p>
-      <div id="victory-summary" style="font-size:14px; line-height:1.8; color:#2b2116; margin-bottom:16px;"></div>
+    <div class="paper-sheet victory-sheet" style="max-width: 500px;">
+      <div class="victory-crest" aria-hidden="true">♠ ♥ ♦ ♣</div>
+      <h2 class="sheet-title serif" style="font-size: 32px;">Splendid Victory</h2>
+      <p class="sheet-sub" id="victory-sub">Deal 1 of 3</p>
+
+      <div id="victory-purist-wrap" style="display:none;">
+        <span class="victory-purist-badge">Purist Win · Zero Undos</span>
+      </div>
+
+      <div class="victory-stats-grid">
+        <div class="victory-stat">
+          <div class="victory-stat-val" id="vic-moves">0</div>
+          <div class="victory-stat-lbl">Moves</div>
+        </div>
+        <div class="victory-stat">
+          <div class="victory-stat-val" id="vic-time">00:00</div>
+          <div class="victory-stat-lbl">Time</div>
+        </div>
+        <div class="victory-stat">
+          <div class="victory-stat-val" id="vic-weave">0</div>
+          <div class="victory-stat-lbl">Weave Used</div>
+        </div>
+      </div>
+
+      <div class="victory-app-box">
+        <div class="victory-app-title">Get the Full App (iPad, iPhone &amp; Mac)</div>
+        <p class="victory-app-sub">200 curated deals, Daily Miss Milligan, and zero ads. Leave your email and we will let you know on launch day.</p>
+        <div id="vic-waitlist-form-wrap">
+          <form class="waitlist-form" style="margin:0;" onsubmit="submitVictoryWaitlist(event)">
+            <input id="vic-waitlist-email" class="waitlist-input" type="email" required placeholder="you@example.com" autocomplete="email" />
+            <button id="vic-waitlist-btn" class="waitlist-submit" type="submit">Notify Me</button>
+          </form>
+        </div>
+        <div id="vic-waitlist-done-wrap" style="display:none; color:#173e2d; font-size:13px; font-weight:600;">
+          You are on the list! We will email you on launch day.
+        </div>
+      </div>
+
       <div class="sheet-actions">
         <button class="sheet-btn-primary" id="btn-next-win" onclick="playNextAfterWin()">Next Deal</button>
-        <button class="sheet-btn-quiet" onclick="copyShareResult()">Share</button>
+        <button class="sheet-btn-quiet" onclick="copyShareResult()">Share Result</button>
         <button class="sheet-btn-quiet" onclick="goHomeFromVictory()">Home</button>
       </div>
     </div>
   </div>
+
+  <!-- CONFETTI CONTAINER -->
+  <div id="confetti-layer" class="confetti-layer"></div>
 
   <script>
     /* =========================================================================
@@ -1285,7 +1463,7 @@
       updateHomeUI();
     }
 
-    // Proven winnable Miss Milligan shuffles (Deals 1–3 free preview; all 25 for ?vip=jules)
+    // Proven winnable Miss Milligan shuffles (Deals 1 to 3 free preview; all 25 for ?vip=jules)
     const PROVEN_DEAL_SEEDS = [
       2348, 1991, 2205,
       1962, 2539, 2060, 2250, 1972, 2052, 2535, 1989, 1928, 2126,
@@ -1305,7 +1483,7 @@
       document.getElementById('home-progress-fill').style.width = pct + '%';
       document.getElementById('home-progress-label').textContent = progress.vip
         ? `Deal ${shownDeal} of ${TOTAL_DEALS}`
-        : `Deal ${shownDeal} of ${FREE_PREVIEW_DEALS}`;
+        : `Free Preview, Deal ${shownDeal} of ${FREE_PREVIEW_DEALS}`;
 
       const playBtn = document.getElementById('btn-home-play');
       playBtn.textContent = (game && game.started && !game.won) ? 'Resume' : 'Play';
@@ -1322,12 +1500,12 @@
        SINGLE-LINE INTERACTIVE TOAST TUTORIAL (FIRST ATTEMPT)
     ========================================================================= */
     const COACH_LINES = [
-      { text: 'Build down in alternating colours — drag or tap a card onto an opposite colour one rank higher.', focus: null },
+      { text: 'Build down in alternating colours. Drag or tap a card onto an opposite colour one rank higher.', focus: null },
       { text: 'Double-tap any bottom Ace or matching card to send it straight up to the Foundations.', focus: null },
-      { text: 'Move full alternating stacks together — only Kings can fill an empty column.', focus: null },
+      { text: 'Move full alternating stacks together. Only Kings can fill an empty column.', focus: null },
       { text: 'Tap the Stock pile in the top-left to deal one new card onto every column.', focus: 'stock' },
       { text: 'When all 12 Stock deals are spent, The Weave opens in the top-right corner.', focus: 'weave' },
-      { text: 'The Weave is open — park any single card or ordered stack there to uncover cards beneath.', focus: 'weave' },
+      { text: 'The Weave is open. Park any single card or ordered stack there to uncover cards beneath.', focus: 'weave' },
       { text: 'Now play your uncovered cards, then move the whole Weave stack back onto a legal column.', focus: 'weave' },
     ];
 
@@ -1618,8 +1796,8 @@
       if (!progress.vip && nextDeal > FREE_PREVIEW_DEALS) {
         openWaitlistModal(
           'deal_limit_3',
-          'You’ve Played All 3 Free Deals',
-          'Join early access to be first when the full 200-deal iPad & Mac edition launches.'
+          'Full App Coming Soon',
+          'You have played all 3 preview deals. Leave your email and we will let you know the day Miss Milligan launches on the App Store (200 deals, zero ads).'
         );
         return;
       }
@@ -1828,7 +2006,7 @@
     function dealFromStock() {
       if (autoCompleting || game.won) return;
       if (game.stock.length === 0) {
-        showToast('The Stock is empty — use The Weave.');
+        showToast('The Stock is empty. Use The Weave.');
         return;
       }
       pushHistory();
@@ -1877,12 +2055,49 @@
       return true;
     }
 
+    function playVictoryFanfare() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [392.0, 493.88, 587.33, 783.99, 987.77].forEach((freq, i) => {
+        const now = ctx.currentTime + i * 0.085;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.62);
+      });
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const glyphs = ['♠', '♥', '♦', '♣'];
+      const colors = ['#e5c473', '#f6eedb', '#b8323c', '#d4ae58'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-piece';
+        el.textContent = glyphs[i % 4];
+        el.style.left = (Math.random() * 96 + 2) + '%';
+        el.style.color = colors[i % colors.length];
+        el.style.fontSize = (13 + Math.random() * 11) + 'px';
+        el.style.animationDelay = (Math.random() * 0.65) + 's';
+        el.style.animationDuration = (1.9 + Math.random() * 1.1) + 's';
+        layer.appendChild(el);
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 3600);
+    }
+
     function recordVictory() {
       game.won = true;
       autoCompleting = false;
       coach.active = false;
       renderCoach();
-      playWeaveChord();
+      playVictoryFanfare();
+      launchConfetti();
 
       const purist = game.undosUsed === 0;
       if (game.mode === 'campaign') {
@@ -1896,16 +2111,20 @@
         progress.tutorialDone = true;
         saveProgress();
       }
+
       document.getElementById('victory-sub').textContent = game.mode === 'campaign'
-        ? `Deal ${game.dealIdx} of ${getUnlockedLimit()}`
-        : 'Weave Practice';
-      document.getElementById('victory-summary').innerHTML = `
-        ${game.moves} moves · ${formatTime(game.seconds)} · Weave ${game.weaveUses}×
-        ${purist ? '<div style="margin-top:4px; color:#8a6825; font-weight:600;">Purist Win (0 Undos)</div>' : ''}
-      `;
+        ? `Deal ${game.dealIdx} of ${getUnlockedLimit()} Conquered`
+        : 'Weave Practice Conquered';
+      document.getElementById('vic-moves').textContent = String(game.moves);
+      document.getElementById('vic-time').textContent = formatTime(game.seconds);
+      document.getElementById('vic-weave').textContent = String(game.weaveUses);
+      document.getElementById('victory-purist-wrap').style.display = purist ? 'block' : 'none';
+      document.getElementById('vic-waitlist-form-wrap').style.display = progress.waitlistJoined ? 'none' : 'block';
+      document.getElementById('vic-waitlist-done-wrap').style.display = progress.waitlistJoined ? 'block' : 'none';
+
       const nextBtn = document.getElementById('btn-next-win');
       if (game.mode === 'campaign' && !progress.vip && game.dealIdx >= FREE_PREVIEW_DEALS) {
-        nextBtn.textContent = 'Unlock 200 Deals';
+        nextBtn.textContent = 'Get the App';
         nextBtn.style.display = 'inline-block';
       } else if (game.mode === 'campaign' && game.dealIdx < getUnlockedLimit()) {
         nextBtn.textContent = 'Next Deal';
@@ -2023,7 +2242,7 @@
         showToast('Lift a blocking card or sequence into The Weave to expose cards beneath.');
         return;
       }
-      showToast('No obvious moves — try Undo or Restart.');
+      showToast('No obvious moves found. Try Undo or Restart.');
     }
 
     /* =========================================================================
@@ -2385,8 +2604,8 @@
 
     function openWaitlistModal(source, customTitle, customSub) {
       waitlistSource = source || 'hero';
-      document.getElementById('waitlist-title').textContent = customTitle || 'Coming to iPad & Mac';
-      document.getElementById('waitlist-sub').textContent = customSub || 'Join early access for all 200 curated deals, Daily Miss Milligan & zero ads.';
+      document.getElementById('waitlist-title').textContent = customTitle || 'Full App Coming Soon';
+      document.getElementById('waitlist-sub').textContent = customSub || 'Leave your email and we will let you know the day Miss Milligan launches on iPad, iPhone, and Mac (200 curated deals, zero ads).';
       document.getElementById('waitlist-form-wrap').style.display = progress.waitlistJoined ? 'none' : 'block';
       document.getElementById('waitlist-done-wrap').style.display = progress.waitlistJoined ? 'block' : 'none';
       document.getElementById('waitlist-modal').classList.remove('hidden');
@@ -2410,7 +2629,7 @@
       if (!email) return;
 
       btn.disabled = true;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Saving...';
 
       const payload = JSON.stringify({
         email: email,
@@ -2428,11 +2647,11 @@
         document.getElementById('waitlist-form-wrap').style.display = 'none';
         document.getElementById('waitlist-done-wrap').style.display = 'block';
         btn.disabled = false;
-        btn.textContent = 'Join';
+        btn.textContent = 'Notify Me';
       }).catch(() => {
         btn.disabled = false;
-        btn.textContent = 'Join';
-        showToast('Could not save just now — please try again.');
+        btn.textContent = 'Notify Me';
+        showToast('Could not save just now. Please try again.');
       });
     }
 
@@ -2444,7 +2663,7 @@
       if (!email) return;
 
       btn.disabled = true;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Saving...';
 
       const payload = JSON.stringify({
         email: email,
@@ -2461,12 +2680,46 @@
         saveProgress();
         input.value = '';
         btn.disabled = false;
-        btn.textContent = 'Join';
-        showToast('You’re on the early access list.');
+        btn.textContent = 'Notify Me';
+        showToast('Thanks! We will email you on launch day.');
       }).catch(() => {
         btn.disabled = false;
-        btn.textContent = 'Join';
-        showToast('Could not save just now — please try again.');
+        btn.textContent = 'Notify Me';
+        showToast('Could not save just now. Please try again.');
+      });
+    }
+
+    function submitVictoryWaitlist(e) {
+      e.preventDefault();
+      const input = document.getElementById('vic-waitlist-email');
+      const btn = document.getElementById('vic-waitlist-btn');
+      const email = (input.value || '').trim();
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      const payload = JSON.stringify({
+        email: email,
+        source: 'victory_screen (deal:' + (game.dealIdx || 0) + ', moves:' + (game.moves || 0) + ')'
+      });
+
+      fetch(WAITLIST_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      }).then(() => {
+        progress.waitlistJoined = true;
+        saveProgress();
+        document.getElementById('vic-waitlist-form-wrap').style.display = 'none';
+        document.getElementById('vic-waitlist-done-wrap').style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Notify Me';
+      }).catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Notify Me';
+        showToast('Could not save just now. Please try again.');
       });
     }
 
@@ -2484,8 +2737,8 @@
     }
 
     function copyShareResult() {
-      const lbl = game.mode === 'campaign' ? `Deal ${game.dealIdx}/${TOTAL_DEALS}` : 'Weave Practice';
-      const txt = `Miss Milligan (${lbl}) — ${game.moves} moves · ${formatTime(game.seconds)}`;
+      const lbl = game.mode === 'campaign' ? `Deal ${game.dealIdx}/${getUnlockedLimit()}` : 'Weave Practice';
+      const txt = `Miss Milligan (${lbl}): ${game.moves} moves, ${formatTime(game.seconds)} (missmilligan.com)`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard.'));
       }
