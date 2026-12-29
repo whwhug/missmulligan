@@ -2801,6 +2801,11 @@
       const tableauEl = document.getElementById('tableau');
       tableauEl.innerHTML = '';
       const isNarrow = window.innerWidth <= 680;
+      const activeSrc = (dragState && dragState.dragging) ? dragState : selected;
+      const isDraggingNow = !!(dragState && dragState.dragging);
+      const isBaseTableauCard = !!(activeSrc && activeSrc.source === 'tableau' && activeSrc.index === 0);
+      const canGoFoundationNow = !!(activeMoving && activeMoving.length === 1 && findBestFoundationForCard(activeMoving[0]) !== -1);
+      const suppressEmptyHighlight = isBaseTableauCard || (canGoFoundationNow && !isDraggingNow);
       for (let c = 0; c < 8; c++) {
         const col = game.tableau[c];
         const colWrap = document.createElement('div');
@@ -2808,7 +2813,7 @@
         colWrap.setAttribute('data-col-idx', c);
         const isFromThisCol = (dragState && dragState.dragging && dragState.source === 'tableau' && dragState.col === c)
           || (selected && selected.source === 'tableau' && selected.col === c);
-        const canDropHere = activeMoving && !isFromThisCol && canPlaceOnColumn(activeMoving, c);
+        const canDropHere = activeMoving && !isFromThisCol && canPlaceOnColumn(activeMoving, c) && !(col.length === 0 && suppressEmptyHighlight);
         if (canDropHere) colWrap.classList.add('drop-valid');
 
         if (col.length === 0) {
