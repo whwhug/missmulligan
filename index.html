@@ -849,6 +849,87 @@
     .deal-cell.won { background: #184230; color: #f6eedc; border-color: #184230; }
     .deal-cell.revisit { border-color: #a8202a; color: #8c1a22; background: #fcf4f4; }
     .deal-cell.next-up { border: 1.5px solid #9e7830; background: #fbf4e0; }
+    .deal-cell.locked {
+      background: rgba(235, 226, 206, 0.55);
+      border-color: rgba(130, 108, 72, 0.22);
+      color: rgba(45, 36, 24, 0.45);
+    }
+    .deal-cell.locked:hover {
+      border-color: #9e7830;
+      color: #231a12;
+      background: #fbf4e0;
+    }
+
+    .waitlist-form {
+      display: flex;
+      align-items: stretch;
+      margin: 18px 0 8px;
+    }
+
+    @media (max-width: 480px) {
+      .waitlist-form { flex-direction: column; }
+    }
+
+    .waitlist-input {
+      flex: 1;
+      appearance: none;
+      border: 1px solid rgba(130, 108, 72, 0.5);
+      background: #ffffff;
+      color: #1f170f;
+      font-size: 15px;
+      padding: 11px 14px;
+      border-radius: 3px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .waitlist-input:focus {
+      border-color: #173e2d;
+    }
+
+    .waitlist-submit {
+      appearance: none;
+      background: #173e2d;
+      color: #f6eedb;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-left: 8px;
+      white-space: nowrap;
+      transition: background 140ms;
+    }
+
+    .waitlist-submit:hover:not(:disabled) { background: #1e523c; }
+    .waitlist-submit:disabled { opacity: 0.55; cursor: default; }
+
+    @media (max-width: 480px) {
+      .waitlist-submit { margin-left: 0; margin-top: 8px; }
+    }
+
+    .waitlist-note {
+      font-size: 12px;
+      color: #6b5b45;
+      text-align: center;
+      margin: 6px 0 0;
+    }
+
+    .waitlist-success {
+      background: #e8f1ec;
+      border: 1px solid #184230;
+      color: #143627;
+      border-radius: 4px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 16px 0 6px;
+    }
 
     .deal-cell-sub {
       font-size: 9.5px;
@@ -937,6 +1018,7 @@
         <button class="home-text-link" onclick="openDealsModal()">Deals</button>
         <button class="home-text-link" onclick="launchWeavePractice()">Practice Weave</button>
         <button class="home-text-link" onclick="openStoryModal()">Story</button>
+        <button class="home-text-link" style="color:#ebd08e;" onclick="openWaitlistModal('hero')">Early Access</button>
       </div>
     </div>
   </section>
@@ -1047,6 +1129,31 @@
     </div>
   </div>
 
+  <!-- EARLY ACCESS WAITLIST SHEET -->
+  <div id="waitlist-modal" class="modal-backdrop hidden">
+    <div class="paper-sheet" style="max-width: 470px;">
+      <h2 class="sheet-title serif" id="waitlist-title">Coming to iPad &amp; Mac</h2>
+      <p class="sheet-sub" id="waitlist-sub">Join early access for all 200 curated deals, Daily Miss Milligan &amp; zero ads.</p>
+
+      <div id="waitlist-form-wrap">
+        <form class="waitlist-form" onsubmit="submitWaitlist(event)">
+          <input id="waitlist-email" class="waitlist-input" type="email" required placeholder="you@example.com" autocomplete="email" />
+          <button id="waitlist-submit-btn" class="waitlist-submit" type="submit">Join</button>
+        </form>
+        <p class="waitlist-note">One quiet email when the App Store edition launches. No spam.</p>
+      </div>
+
+      <div id="waitlist-done-wrap" class="waitlist-success" style="display:none;">
+        <strong>You’re on the list.</strong><br/>
+        We’ll email you first when Miss Milligan arrives on the App Store.
+      </div>
+
+      <div class="sheet-actions">
+        <button class="sheet-btn-quiet" onclick="closeWaitlistModal()">Back</button>
+      </div>
+    </div>
+  </div>
+
   <!-- VICTORY SHEET -->
   <div id="victory-modal" class="modal-backdrop hidden">
     <div class="paper-sheet" style="text-align:center;">
@@ -1063,19 +1170,27 @@
 
   <script>
     /* =========================================================================
-       25-DEAL CAMPAIGN PROGRESS (localStorage)
+       CAMPAIGN PROGRESS, 5-DEAL FREE GATE & WAITLIST (Google Sheets)
     ========================================================================= */
     const TOTAL_DEALS = 25;
+    const FREE_PREVIEW_DEALS = 5;
     const STORAGE_KEY = 'miss_milligan_25_progress';
+    const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbzxpvRKpdW7S-_9fe9qeHpdwgs6Jx4uAx4UUAWroteytxTaMsbC-0WS6MRnnZP7wZsa/exec';
 
     function defaultProgress() {
-      return { wonDeals: {}, attemptedDeals: {}, tutorialDone: false };
+      return { wonDeals: {}, attemptedDeals: {}, tutorialDone: false, vip: false, waitlistJoined: false };
     }
 
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? Object.assign(defaultProgress(), JSON.parse(raw)) : defaultProgress();
+        const p = raw ? Object.assign(defaultProgress(), JSON.parse(raw)) : defaultProgress();
+        // Check secret VIP URL parameter (?vip=jules or ?vip=1) so Jules & Hugo keep all 25 deals unlocked
+        if (window.location && window.location.search && /[?&]vip=(jules|1|true)/i.test(window.location.search)) {
+          p.vip = true;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e2) {}
+        }
+        return p;
       } catch (e) {
         return defaultProgress();
       }
@@ -1083,20 +1198,26 @@
 
     let progress = loadProgress();
 
+    function getUnlockedLimit() {
+      return progress.vip ? TOTAL_DEALS : FREE_PREVIEW_DEALS;
+    }
+
+    function isDealLocked(dealIdx) {
+      return !progress.vip && dealIdx > FREE_PREVIEW_DEALS;
+    }
+
     function saveProgress() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
       updateHomeUI();
     }
 
-    // 25 mathematically proven winnable Miss Milligan shuffles, graded by difficulty:
-    // Deals 1–5: smooth openings (0 Weave rescues needed; Deal 1 opens with Ace + pair)
-    // Deals 6–12: strategic (1 Weave rescue required)
-    // Deals 13–19: deep two-deck (2 Weave rescues required)
-    // Deals 20–25: master / diabolical (3–4 Weave rescues required)
+    // 25 mathematically proven winnable Miss Milligan shuffles:
+    // Deals 1–5 (Free Preview): 2 smooth openings + 2 one-Weave hands + 1 two-Weave finale
+    // Deals 6–25 (App Store / VIP): full graded progression up to 4-Weave grandmaster hands
     const PROVEN_DEAL_SEEDS = [
-      1991, 2060, 2250, 1972, 2052,
-      2205, 1962, 2348, 2535, 1989, 1928, 2126,
-      2539, 2209, 2703, 2290, 2001, 2018, 2343,
+      1991, 2060, 2205, 1962, 2539,
+      2250, 1972, 2052, 2348, 2535, 1989, 1928, 2126,
+      2209, 2703, 2290, 2001, 2018, 2343,
       3585, 3021, 4051, 2788, 2359, 3852
     ];
 
@@ -1105,21 +1226,24 @@
     }
 
     function getNextDeal() {
-      for (let d = 1; d <= TOTAL_DEALS; d++) {
+      const limit = getUnlockedLimit();
+      for (let d = 1; d <= limit; d++) {
         if (!progress.wonDeals[String(d)]) return d;
       }
-      return TOTAL_DEALS;
+      return limit;
     }
 
     function updateHomeUI() {
-      const wonCount = Object.keys(progress.wonDeals).length;
+      const limit = getUnlockedLimit();
+      let wonCount = 0;
+      for (let d = 1; d <= limit; d++) if (progress.wonDeals[String(d)]) wonCount++;
       const nextDeal = getNextDeal();
-      const pct = Math.round((wonCount / TOTAL_DEALS) * 100);
+      const pct = Math.round((wonCount / limit) * 100);
 
       document.getElementById('home-progress-fill').style.width = pct + '%';
-      document.getElementById('home-progress-label').textContent = wonCount === TOTAL_DEALS
-        ? '25 of 25 Conquered'
-        : `Deal ${nextDeal} of ${TOTAL_DEALS}`;
+      document.getElementById('home-progress-label').textContent = wonCount === limit
+        ? (progress.vip ? `${TOTAL_DEALS} of ${TOTAL_DEALS} Conquered` : `${FREE_PREVIEW_DEALS} of ${FREE_PREVIEW_DEALS} Preview Conquered`)
+        : (progress.vip ? `Deal ${nextDeal} of ${TOTAL_DEALS}` : `Deal ${nextDeal} of ${FREE_PREVIEW_DEALS} · Preview`);
 
       const playBtn = document.getElementById('btn-home-play');
       playBtn.textContent = (game && game.started && !game.won) ? 'Resume' : 'Play';
@@ -1446,7 +1570,7 @@
       };
       selected = null;
       hintHighlight = null;
-      document.getElementById('header-deal-label').textContent = `Deal ${dealIdx} of ${TOTAL_DEALS}`;
+      document.getElementById('header-deal-label').textContent = `Deal ${dealIdx} of ${getUnlockedLimit()}`;
       document.getElementById('victory-modal').classList.add('hidden');
       startTimer();
       renderAll();
@@ -1689,13 +1813,22 @@
         saveProgress();
       }
       document.getElementById('victory-sub').textContent = game.mode === 'campaign'
-        ? `Deal ${game.dealIdx} of ${TOTAL_DEALS}`
+        ? `Deal ${game.dealIdx} of ${getUnlockedLimit()}`
         : 'Weave Practice';
       document.getElementById('victory-summary').innerHTML = `
         ${game.moves} moves · ${formatTime(game.seconds)} · Weave ${game.weaveUses}×
         ${purist ? '<div style="margin-top:4px; color:#8a6825; font-weight:600;">Purist Win (0 Undos)</div>' : ''}
       `;
-      document.getElementById('btn-next-win').style.display = (game.mode === 'campaign' && game.dealIdx < TOTAL_DEALS) ? 'inline-block' : 'none';
+      const nextBtn = document.getElementById('btn-next-win');
+      if (game.mode === 'campaign' && !progress.vip && game.dealIdx >= FREE_PREVIEW_DEALS) {
+        nextBtn.textContent = 'Unlock 200 Deals';
+        nextBtn.style.display = 'inline-block';
+      } else if (game.mode === 'campaign' && game.dealIdx < getUnlockedLimit()) {
+        nextBtn.textContent = 'Next Deal';
+        nextBtn.style.display = 'inline-block';
+      } else {
+        nextBtn.style.display = 'none';
+      }
       document.getElementById('victory-modal').classList.remove('hidden');
     }
 
@@ -2162,11 +2295,70 @@
     }
 
     /* =========================================================================
-       25-DEAL SHEET & STORY MODALS
+       25-DEAL SHEET, WAITLIST & STORY MODALS
     ========================================================================= */
+    let waitlistSource = 'hero';
+
+    function openWaitlistModal(source, customTitle, customSub) {
+      waitlistSource = source || 'hero';
+      document.getElementById('waitlist-title').textContent = customTitle || 'Coming to iPad & Mac';
+      document.getElementById('waitlist-sub').textContent = customSub || 'Join early access for all 200 curated deals, Daily Miss Milligan & zero ads.';
+      document.getElementById('waitlist-form-wrap').style.display = progress.waitlistJoined ? 'none' : 'block';
+      document.getElementById('waitlist-done-wrap').style.display = progress.waitlistJoined ? 'block' : 'none';
+      document.getElementById('waitlist-modal').classList.remove('hidden');
+      if (!progress.waitlistJoined) {
+        setTimeout(() => {
+          const inp = document.getElementById('waitlist-email');
+          if (inp) inp.focus();
+        }, 80);
+      }
+    }
+
+    function closeWaitlistModal() {
+      document.getElementById('waitlist-modal').classList.add('hidden');
+    }
+
+    function submitWaitlist(e) {
+      e.preventDefault();
+      const input = document.getElementById('waitlist-email');
+      const btn = document.getElementById('waitlist-submit-btn');
+      const email = (input.value || '').trim();
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      const payload = JSON.stringify({
+        email: email,
+        source: waitlistSource + ' (won:' + Object.keys(progress.wonDeals).length + ')'
+      });
+
+      fetch(WAITLIST_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: payload
+      }).then(() => {
+        progress.waitlistJoined = true;
+        saveProgress();
+        document.getElementById('waitlist-form-wrap').style.display = 'none';
+        document.getElementById('waitlist-done-wrap').style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Join';
+      }).catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Join';
+        showToast('Could not save just now — please try again.');
+      });
+    }
+
     function openDealsModal() {
-      const wonCount = Object.keys(progress.wonDeals).length;
-      document.getElementById('deals-sheet-sub').textContent = `${wonCount} of ${TOTAL_DEALS} conquered · Revisit any lost hand anytime`;
+      const limit = getUnlockedLimit();
+      let wonCount = 0;
+      for (let d = 1; d <= limit; d++) if (progress.wonDeals[String(d)]) wonCount++;
+      document.getElementById('deals-sheet-sub').textContent = progress.vip
+        ? `${wonCount} of ${TOTAL_DEALS} conquered · VIP full access`
+        : `${wonCount} of ${FREE_PREVIEW_DEALS} preview deals conquered · Deals 6–25 in App Store edition`;
       const nextDeal = getNextDeal();
       const grid = document.getElementById('deal-grid-25');
       let html = '';
@@ -2174,9 +2366,11 @@
         const key = String(d);
         const won = progress.wonDeals[key];
         const attempted = progress.attemptedDeals[key];
+        const locked = isDealLocked(d);
         let cls = 'deal-cell';
         let sub = '';
-        if (won) { cls += ' won'; sub = won.purist ? 'Purist' : 'Won'; }
+        if (locked) { cls += ' locked'; sub = 'App Store'; }
+        else if (won) { cls += ' won'; sub = won.purist ? 'Purist' : 'Won'; }
         else if (attempted) { cls += ' revisit'; sub = 'Revisit'; }
         else if (d === nextDeal) { cls += ' next-up'; sub = 'Next'; }
         html += `<button class="${cls}" onclick="pickDeal(${d})"><span>${d}</span>${sub ? `<span class="deal-cell-sub">${sub}</span>` : ''}</button>`;
@@ -2189,6 +2383,14 @@
 
     function pickDeal(dealIdx) {
       closeDealsModal();
+      if (isDealLocked(dealIdx)) {
+        openWaitlistModal(
+          'locked_deal_' + dealIdx,
+          `Deal ${dealIdx} — App Store Edition`,
+          'Deals 1–5 are free in this web preview. Join early access for all 200 curated deals on iPad & Mac.'
+        );
+        return;
+      }
       const firstAttempt = (dealIdx === 1 && !progress.tutorialDone);
       initCampaignDeal(dealIdx, firstAttempt);
       showTabletop();
@@ -2199,7 +2401,15 @@
 
     function playNextAfterWin() {
       document.getElementById('victory-modal').classList.add('hidden');
-      initCampaignDeal(Math.min(TOTAL_DEALS, game.dealIdx + 1), false);
+      if (game.mode === 'campaign' && !progress.vip && game.dealIdx >= FREE_PREVIEW_DEALS) {
+        openWaitlistModal(
+          'completed_preview',
+          'You Conquered the Preview',
+          'Join early access to be first when all 200 deals arrive on iPad & Mac.'
+        );
+        return;
+      }
+      initCampaignDeal(Math.min(getUnlockedLimit(), game.dealIdx + 1), false);
     }
 
     function goHomeFromVictory() {
