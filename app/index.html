@@ -2011,6 +2011,224 @@
       border-radius: 3px;
       padding: 3px 8px;
     }
+
+    /* LOGOTYPE DISPLAY & DISCREET FOUNDER LOGO SWITCHER */
+    .home-logo-wrap {
+      margin: 0 0 10px -4px;
+      min-height: 92px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .home-logo-img {
+      display: block;
+      height: 114px;
+      width: auto;
+      max-width: 88vw;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 16px rgba(0, 0, 0, 0.72));
+      transition: opacity 160ms ease;
+    }
+
+    .home-logo-img.tall {
+      height: 146px;
+    }
+
+    .topbar-logo-img {
+      display: block;
+      height: 25px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+    }
+
+    .topbar-logo-img.has-crest {
+      height: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .home-logo-img { height: 84px; }
+      .home-logo-img.tall { height: 112px; }
+      .topbar-logo-img { height: 21px; max-width: 150px; }
+      .topbar-logo-img.has-crest { height: 24px; }
+    }
+
+    /* Subtle crest watermark on stock card back when a crest logo is active */
+    .table-app[data-crest="mm"] .stock-pile .card-back-art,
+    .table-app[data-crest="filigree"] .stock-pile .card-back-art {
+      position: relative;
+    }
+
+    .table-app[data-crest="mm"] .stock-pile .card-back-art::after,
+    .table-app[data-crest="filigree"] .stock-pile .card-back-art::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58%;
+      height: 58%;
+      transform: translate(-50%, -50%);
+      opacity: 0.42;
+      pointer-events: none;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .table-app[data-crest="mm"] .stock-pile .card-back-art::after {
+      background-image: url("logos/crest_mm.png");
+    }
+
+    .table-app[data-crest="filigree"] .stock-pile .card-back-art::after {
+      background-image: url("logos/crest_filigree.png");
+    }
+
+    .table-app[data-crest="mm"] .stock-count-pill,
+    .table-app[data-crest="filigree"] .stock-count-pill {
+      background: rgba(16, 26, 20, 0.72);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .proto-badge-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .proto-badge-btn {
+      appearance: none;
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: background 140ms, border-color 140ms;
+    }
+
+    .proto-badge-btn:hover {
+      background: rgba(16, 37, 28, 0.78);
+      border-color: rgba(235, 208, 142, 0.8);
+    }
+
+    .hero-logo-menu {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 264px;
+      background: rgba(18, 14, 10, 0.96);
+      border: 1px solid rgba(216, 184, 120, 0.42);
+      border-radius: 6px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.76);
+      padding: 8px;
+      z-index: 60;
+      text-align: left;
+    }
+
+    .hero-logo-menu.hidden { display: none; }
+
+    .hero-logo-menu-hdr {
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(235, 208, 142, 0.78);
+      padding: 2px 6px 6px;
+      border-bottom: 1px solid rgba(216, 184, 120, 0.16);
+      margin-bottom: 5px;
+    }
+
+    .hero-logo-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 3px;
+      color: rgba(243, 234, 212, 0.86);
+      font-size: 11.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms, border-color 120ms;
+    }
+
+    .hero-logo-opt:hover { background: rgba(235, 208, 142, 0.1); }
+    .hero-logo-opt.active {
+      background: rgba(29, 77, 56, 0.55);
+      border-color: rgba(235, 208, 142, 0.6);
+      color: #f4ebd6;
+      font-weight: 600;
+    }
+
+    .hero-logo-opt small {
+      font-size: 9.5px;
+      color: rgba(243, 234, 212, 0.54);
+      font-weight: 400;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .founder-logo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(216, 184, 120, 0.14);
+      font-size: 10.5px;
+      color: rgba(243, 234, 212, 0.65);
+    }
+
+    .logo-num-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-num-pill {
+      appearance: none;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 3px;
+      border: 1px solid rgba(216, 184, 120, 0.28);
+      background: rgba(255, 248, 232, 0.04);
+      color: rgba(243, 234, 212, 0.8);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .logo-num-pill.active {
+      background: #ebd08e;
+      border-color: #ebd08e;
+      color: #16100a;
+    }
+
+    .founder-logo-modal-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(110, 92, 66, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #5b4d3b;
+    }
+
+    .founder-logo-modal-row .logo-num-pill {
+      border-color: rgba(110, 92, 66, 0.35);
+      background: #efe8d8;
+      color: #3d3124;
+    }
+
+    .founder-logo-modal-row .logo-num-pill.active {
+      background: #183d2c;
+      border-color: #183d2c;
+      color: #f4ebd6;
+    }
   </style>
 </head>
 <body>
@@ -2024,8 +2242,16 @@
 
     <div class="home-content">
       <div class="home-title-block">
-        <div class="proto-badge">Private App Prototype</div>
-        <h1 class="home-title serif">Miss Milligan</h1>
+        <div class="proto-badge-wrap">
+          <button type="button" class="proto-badge proto-badge-btn" id="btn-hero-logo-picker" onclick="toggleHeroLogoMenu(event)" title="Switch logotype studies">Prototype · Logo 1/6 ▾</button>
+          <div class="hero-logo-menu hidden" id="hero-logo-menu" onclick="event.stopPropagation()">
+            <div class="hero-logo-menu-hdr">Founder Logo Studies (Tap to Preview)</div>
+            <div id="hero-logo-list"></div>
+          </div>
+        </div>
+        <div class="home-logo-wrap">
+          <img id="hero-logo-img" class="home-logo-img" src="logos/opt1_splash.png" alt="Miss Milligan" />
+        </div>
         <div class="home-progress-row">
           <span class="home-deal-label" id="home-progress-label">Free Edition · Deal 1 of 5</span>
           <div class="home-hairline-track" id="home-progress-track">
@@ -2052,7 +2278,7 @@
     <header class="topbar">
       <div style="display:flex; align-items:center;">
         <button class="brand-link" onclick="goHome()" title="Return to Title Screen">
-          <span class="brand-name serif">Miss Milligan</span>
+          <img id="topbar-logo-img" class="topbar-logo-img" src="logos/opt1_bar.png" alt="Miss Milligan" />
         </button>
         <button class="brand-deal-pill" id="header-deal-label" onclick="openDealBook()" title="Open Deal Book">Deal 1</button>
       </div>
@@ -2105,6 +2331,10 @@
             <div class="audio-sfx-row">
               <span>Card Sounds (Snaps &amp; Chimes)</span>
               <button id="btn-sfx-toggle" class="audio-sfx-toggle on" onclick="toggleSound()">On</button>
+            </div>
+            <div class="founder-logo-bar">
+              <span id="audio-logo-lbl">Logo: Bookplate</span>
+              <div class="logo-num-pills" id="audio-logo-pills"></div>
             </div>
             <p class="audio-footnote">Slide Room Sound to 0% to keep any table graphic in silence. Final App Store build uses studio recordings.</p>
           </div>
@@ -2319,6 +2549,10 @@
           <button id="founder-pill-paid" class="founder-pill" onclick="setFounderUnlock(true)">Unlocked (£9.99)</button>
         </div>
       </div>
+      <div class="founder-logo-modal-row">
+        <span><strong>Logo Study:</strong> <span id="modal-logo-name">1. 1890 Bookplate</span></span>
+        <div class="logo-num-pills" id="modal-logo-pills"></div>
+      </div>
     </div>
   </div>
 
@@ -2419,6 +2653,7 @@
         bonusCreditsGranted: false,
         solveCredits: 3,
         activeRoom: 'card_room',
+        logoStyle: 'opt1',
         musicTrack: 'off',
         roomVol: 0,
         musicVol: 45
@@ -4531,8 +4766,90 @@
     window.addEventListener('resize', () => { syncCardMetrics(); renderAll(); });
     window.addEventListener('orientationchange', () => { setTimeout(() => { syncCardMetrics(); renderAll(); }, 80); });
 
+    const LOGO_STUDIES = [
+      { id: 'opt1',  num: 1, short: 'Bookplate',          name: '1. The 1890 Bookplate',           sub: 'Tall Chiswick serif, spade & 1890',          splash: 'logos/opt1_splash.png',  bar: 'logos/opt1_bar.png',  tall: false, crest: '' },
+      { id: 'opt2',  num: 2, short: 'De La Rue',          name: '2. De La Rue Tuck Box',           sub: 'Copperplate Miss over gold MILLIGAN',        splash: 'logos/opt2_splash.png',  bar: 'logos/opt2_bar.png',  tall: false, crest: '' },
+      { id: 'opt3',  num: 3, short: 'Weave Crest',        name: '3. The Weave Monogram',           sub: 'Intertwined MM diamond + flared serif',      splash: 'logos/opt3_splash.png',  bar: 'logos/opt3_bar.png',  tall: true,  crest: 'mm' },
+      { id: 'hyb13', num: 4, short: 'Bookplate + Crest',  name: '4. Bookplate + Weave Crest',      sub: 'Option 1 serif crowned by MM diamond',       splash: 'logos/hyb13_splash.png', bar: 'logos/hyb13_bar.png', tall: true,  crest: 'mm' },
+      { id: 'hyb23', num: 5, short: 'Filigree + Crest',   name: '5. De La Rue Filigree + Seal',    sub: 'Ornate MM seal + inline engraved gold',      splash: 'logos/hyb23_splash.png', bar: 'logos/hyb23_bar.png', tall: true,  crest: 'filigree' },
+      { id: 'hyb12', num: 6, short: 'De La Rue + 1890',   name: '6. De La Rue + Bookplate 1890',   sub: 'Option 2 lockup + Option 1 spade & 1890',    splash: 'logos/hyb12_splash.png', bar: 'logos/hyb12_bar.png', tall: true,  crest: '' }
+    ];
+
+    function applyLogoStyle(logoId, announce) {
+      const cfg = LOGO_STUDIES.find(l => l.id === logoId) || LOGO_STUDIES[0];
+      progress.logoStyle = cfg.id;
+      saveProgress();
+
+      const heroImg = document.getElementById('hero-logo-img');
+      if (heroImg) {
+        heroImg.src = cfg.splash;
+        heroImg.classList.toggle('tall', !!cfg.tall);
+      }
+      const barImg = document.getElementById('topbar-logo-img');
+      if (barImg) {
+        barImg.src = cfg.bar;
+        barImg.classList.toggle('has-crest', !!cfg.crest);
+      }
+      const appEl = document.getElementById('table-app');
+      if (appEl) {
+        if (cfg.crest) appEl.setAttribute('data-crest', cfg.crest);
+        else appEl.removeAttribute('data-crest');
+      }
+
+      const heroBtn = document.getElementById('btn-hero-logo-picker');
+      if (heroBtn) heroBtn.textContent = `Prototype · Logo ${cfg.num}/6: ${cfg.short} ▾`;
+
+      const audioLbl = document.getElementById('audio-logo-lbl');
+      if (audioLbl) audioLbl.textContent = `Logo: ${cfg.short}`;
+
+      const modalLbl = document.getElementById('modal-logo-name');
+      if (modalLbl) modalLbl.textContent = cfg.name;
+
+      renderLogoPickers();
+      if (announce) showToast(`Logo: ${cfg.name}`);
+    }
+
+    function renderLogoPickers() {
+      const cur = progress.logoStyle || 'opt1';
+      const heroList = document.getElementById('hero-logo-list');
+      if (heroList) {
+        heroList.innerHTML = LOGO_STUDIES.map(l => `
+          <button type="button" class="hero-logo-opt ${l.id === cur ? 'active' : ''}" onclick="selectLogoStyle('${l.id}')">
+            <span>${l.name}<small>${l.sub}</small></span>
+            <span>${l.id === cur ? '✓' : ''}</span>
+          </button>
+        `).join('');
+      }
+      const pillsHtml = LOGO_STUDIES.map(l =>
+        `<button type="button" class="logo-num-pill ${l.id === cur ? 'active' : ''}" onclick="selectLogoStyle('${l.id}')" title="${l.name}">${l.num}</button>`
+      ).join('');
+      const aPills = document.getElementById('audio-logo-pills');
+      if (aPills) aPills.innerHTML = pillsHtml;
+      const mPills = document.getElementById('modal-logo-pills');
+      if (mPills) mPills.innerHTML = pillsHtml;
+    }
+
+    function selectLogoStyle(logoId) {
+      applyLogoStyle(logoId, true);
+      closeHeroLogoMenu();
+    }
+
+    function toggleHeroLogoMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('hero-logo-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeHeroLogoMenu() {
+      const menu = document.getElementById('hero-logo-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', () => closeHeroLogoMenu());
+
     syncCardMetrics();
     applyRoomVisual(progress.activeRoom || 'card_room');
+    applyLogoStyle(progress.logoStyle || 'opt1', false);
     updateHomeUI();
     renderAudioDropdown();
   </script>
