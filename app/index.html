@@ -2531,6 +2531,10 @@
       renderCoach();
     }
 
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
     function saveActiveBoardSnapshot() {
       if (!game || !game.started || game.won || game.mode !== 'campaign' || !game.dealIdx) return;
       if (game.moves === 0 && game.seconds < 5) return;
@@ -3864,6 +3868,7 @@
         moves: game.moves,
         count
       };
+      game.started = false;
       clearSavedBoard(game.dealIdx);
       saveProgress();
 
