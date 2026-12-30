@@ -1320,7 +1320,7 @@
     }
 
     /* =========================================================================
-       PRIVATE APP PROTOTYPE: AUDIO DROPDOWN, DEAL BOOK, RESIGN & UPGRADE UI
+       PRIVATE APP PROTOTYPE: 5 BESPOKE ROOMS, DAILY HAND, DEAL BOOK & £9.99 UI
     ========================================================================= */
     .board-wrap {
       padding-bottom: 28px;
@@ -1328,6 +1328,75 @@
 
     .coach-toast-dock {
       bottom: 22px;
+    }
+
+    /* 5 HANDCRAFTED EDWARDIAN ROOM TABLETOPS */
+    .table-app {
+      background-color: #10251c;
+      background-image: linear-gradient(rgba(8, 16, 12, 0.22), rgba(8, 16, 12, 0.30)), url("rooms/card_room.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: background-image 320ms ease;
+    }
+
+    .table-app[data-room="card_room"] {
+      background-color: #10251c;
+      background-image: linear-gradient(rgba(6, 14, 10, 0.16), rgba(6, 14, 10, 0.26)), url("rooms/card_room.jpg");
+    }
+
+    .table-app[data-room="kitchen"] {
+      background-color: #241911;
+      background-image: linear-gradient(rgba(16, 10, 6, 0.22), rgba(16, 10, 6, 0.34)), url("rooms/kitchen.jpg");
+    }
+
+    .table-app[data-room="conservatory"] {
+      background-color: #15252b;
+      background-image: linear-gradient(rgba(8, 16, 20, 0.18), rgba(8, 16, 20, 0.30)), url("rooms/conservatory.jpg");
+    }
+
+    .table-app[data-room="library"] {
+      background-color: #2b1014;
+      background-image: linear-gradient(rgba(16, 6, 8, 0.18), rgba(16, 6, 8, 0.30)), url("rooms/library.jpg");
+    }
+
+    .table-app[data-room="express"] {
+      background-color: #0e192a;
+      background-image: linear-gradient(rgba(6, 11, 20, 0.18), rgba(6, 11, 20, 0.30)), url("rooms/express.jpg");
+    }
+
+    /* Matching topbar accent tint per room */
+    .table-app[data-room="kitchen"] .topbar { background: #1f160e; border-bottom-color: rgba(214, 178, 124, 0.25); }
+    .table-app[data-room="conservatory"] .topbar { background: #121c21; border-bottom-color: rgba(164, 198, 206, 0.24); }
+    .table-app[data-room="library"] .topbar { background: #211012; border-bottom-color: rgba(220, 180, 112, 0.28); }
+    .table-app[data-room="express"] .topbar { background: #101724; border-bottom-color: rgba(222, 188, 116, 0.32); }
+
+    /* Matching bespoke card back design per room */
+    .table-app[data-room="kitchen"] .card-back-art {
+      background:
+        repeating-linear-gradient(45deg, rgba(236, 224, 196, 0.14) 0px, rgba(236, 224, 196, 0.14) 2px, transparent 2px, transparent 7px),
+        repeating-linear-gradient(-45deg, rgba(236, 224, 196, 0.14) 0px, rgba(236, 224, 196, 0.14) 2px, transparent 2px, transparent 7px),
+        linear-gradient(155deg, #213754 0%, #122136 100%);
+    }
+
+    .table-app[data-room="conservatory"] .card-back-art {
+      background:
+        repeating-linear-gradient(60deg, rgba(198, 224, 228, 0.14) 0px, rgba(198, 224, 228, 0.14) 1.5px, transparent 1.5px, transparent 7px),
+        repeating-linear-gradient(-60deg, rgba(198, 224, 228, 0.14) 0px, rgba(198, 224, 228, 0.14) 1.5px, transparent 1.5px, transparent 7px),
+        linear-gradient(155deg, #21454d 0%, #132a30 100%);
+    }
+
+    .table-app[data-room="library"] .card-back-art {
+      background:
+        repeating-linear-gradient(45deg, rgba(232, 196, 118, 0.18) 0px, rgba(232, 196, 118, 0.18) 1.5px, transparent 1.5px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(232, 196, 118, 0.18) 0px, rgba(232, 196, 118, 0.18) 1.5px, transparent 1.5px, transparent 6px),
+        linear-gradient(155deg, #56161f 0%, #2d090f 100%);
+    }
+
+    .table-app[data-room="express"] .card-back-art {
+      background:
+        repeating-linear-gradient(90deg, rgba(232, 198, 120, 0.15) 0px, rgba(232, 198, 120, 0.15) 2px, transparent 2px, transparent 8px),
+        linear-gradient(155deg, #172a49 0%, #0b1629 100%);
     }
 
     .brand-deal-pill {
@@ -1353,7 +1422,7 @@
       .brand-deal-pill { margin-left: 8px; font-size: 10px; padding: 2px 6px; }
     }
 
-    /* TOP-RIGHT AUDIO DROPDOWN (COFFITIVITY ROOMS + EDWARDIAN MUSIC) */
+    /* TOP-RIGHT ROOMS & AUDIO DROPDOWN */
     .audio-menu-wrap {
       position: relative;
       display: inline-flex;
@@ -1383,7 +1452,7 @@
       border-radius: 50%;
       background: #77c68c;
       margin-right: 6px;
-      opacity: 0.3;
+      opacity: 0.32;
     }
 
     .audio-live-dot.playing {
@@ -1395,17 +1464,17 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 340px;
-      max-width: 92vw;
-      background: #1a140f;
-      border: 1px solid rgba(216, 184, 120, 0.38);
+      width: 368px;
+      max-width: 94vw;
+      background: #19130e;
+      border: 1px solid rgba(216, 184, 120, 0.4);
       border-radius: 6px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
-      padding: 14px 16px 12px;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.76);
+      padding: 11px 13px 10px;
       z-index: 95;
       color: #f3ead4;
       text-align: left;
-      max-height: 78vh;
+      max-height: 88vh;
       overflow-y: auto;
     }
 
@@ -1439,10 +1508,23 @@
       color: #ebd08e;
     }
 
+    .audio-vol-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .audio-vol-lbl {
+      font-size: 10px;
+      color: rgba(243, 234, 212, 0.56);
+      margin-right: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
     .audio-slider-wrap {
       display: flex;
       align-items: center;
-      width: 118px;
+      width: 96px;
     }
 
     .audio-slider {
@@ -1453,7 +1535,7 @@
     }
 
     .audio-list {
-      margin: 0 0 12px;
+      margin: 0 0 11px;
       padding: 0;
       list-style: none;
     }
@@ -1466,9 +1548,9 @@
       appearance: none;
       background: rgba(255, 248, 232, 0.03);
       border: 1px solid rgba(216, 184, 120, 0.14);
-      border-radius: 4px;
-      padding: 8px 10px;
-      margin-bottom: 5px;
+      border-radius: 5px;
+      padding: 6px 8px;
+      margin-bottom: 4px;
       cursor: pointer;
       text-align: left;
       color: #f3ead4;
@@ -1486,13 +1568,32 @@
     }
 
     .audio-item.locked {
-      opacity: 0.78;
+      opacity: 0.82;
+    }
+
+    .audio-item-left {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      padding-right: 8px;
+    }
+
+    .room-swatch {
+      width: 44px;
+      height: 29px;
+      border-radius: 3px;
+      border: 1px solid rgba(235, 208, 142, 0.42);
+      background-size: cover;
+      background-position: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
     }
 
     .audio-item-main {
       display: flex;
       flex-direction: column;
-      padding-right: 8px;
+      min-width: 0;
     }
 
     .audio-item-name {
@@ -1574,10 +1675,10 @@
     }
 
     .audio-footnote {
-      margin: 9px 0 0;
+      margin: 8px 0 0;
       font-size: 10.5px;
       line-height: 1.4;
-      color: rgba(243, 234, 212, 0.45);
+      color: rgba(243, 234, 212, 0.46);
     }
 
     .nav-btn-resign {
@@ -1590,7 +1691,7 @@
       background: rgba(180, 62, 52, 0.18);
     }
 
-    /* DEAL BOOK MODAL */
+    /* DEAL BOOK & DAILY MISS MILLIGAN BANNER */
     .deal-book-sheet {
       max-width: 660px;
       max-height: 86vh;
@@ -1602,14 +1703,64 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .deal-book-stats {
       font-size: 12px;
       color: #6b5b45;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
+
+    .daily-card {
+      background: linear-gradient(135deg, #173e2d 0%, #102a1f 100%);
+      border: 1px solid rgba(216, 184, 120, 0.55);
+      border-radius: 5px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      color: #f6eedb;
+    }
+
+    .daily-card-kicker {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ebd08e;
+      font-weight: 700;
+    }
+
+    .daily-card-title {
+      font-size: 17px;
+      font-weight: 400;
+      margin: 2px 0;
+      color: #faf4e6;
+    }
+
+    .daily-card-sub {
+      font-size: 11.5px;
+      color: rgba(246, 238, 219, 0.72);
+    }
+
+    .daily-play-btn {
+      appearance: none;
+      background: #f6eedb;
+      color: #16120c;
+      border: none;
+      border-radius: 3px;
+      padding: 9px 15px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .daily-play-btn:hover { background: #ffffff; }
 
     .deal-tabs {
       display: flex;
@@ -1736,6 +1887,7 @@
       justify-content: space-between;
       font-size: 12.5px;
       color: #4a3f30;
+      margin-bottom: 8px;
     }
 
     .chapter-banner strong { color: #173e2d; }
@@ -1766,18 +1918,48 @@
       margin-bottom: 12px;
     }
 
-    .upgrade-list {
-      margin: 10px 0 16px;
-      padding-left: 18px;
-      color: #2f281f;
-      font-size: 13.5px;
-      line-height: 1.65;
+    .upgrade-room-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-gap: 6px;
+      gap: 6px;
+      margin: 12px 0 14px;
     }
 
-    .upgrade-list li { margin-bottom: 5px; }
+    .upgrade-room-thumb {
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid rgba(130, 108, 72, 0.45);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upgrade-room-thumb span {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(12, 10, 8, 0.68);
+      color: #f6eedb;
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 2px 2px;
+    }
+
+    .upgrade-list {
+      margin: 8px 0 14px;
+      padding-left: 18px;
+      color: #2f281f;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .upgrade-list li { margin-bottom: 4px; }
 
     .founder-toggle-bar {
-      margin-top: 16px;
+      margin-top: 14px;
       padding-top: 12px;
       border-top: 1px dashed rgba(130, 108, 72, 0.38);
       display: flex;
@@ -1820,6 +2002,15 @@
       border-radius: 3px;
       margin-bottom: 10px;
     }
+
+    .credits-chip {
+      font-size: 11px;
+      color: #6b5b45;
+      background: #efe8d8;
+      border: 1px solid rgba(130, 108, 72, 0.35);
+      border-radius: 3px;
+      padding: 3px 8px;
+    }
   </style>
 </head>
 <body>
@@ -1836,7 +2027,7 @@
         <div class="proto-badge">Private App Prototype</div>
         <h1 class="home-title serif">Miss Milligan</h1>
         <div class="home-progress-row">
-          <span class="home-deal-label" id="home-progress-label">Deal 1 of 200</span>
+          <span class="home-deal-label" id="home-progress-label">Free Edition · Deal 1 of 5</span>
           <div class="home-hairline-track" id="home-progress-track">
             <div class="home-hairline-fill" id="home-progress-fill"></div>
           </div>
@@ -1845,6 +2036,7 @@
 
       <div class="home-actions">
         <button id="btn-home-play" class="btn-play-minimal" onclick="handleHomePlay()">Play</button>
+        <button id="btn-home-daily" class="home-text-link" onclick="launchDailyHand()">Daily Hand</button>
         <button class="home-text-link" onclick="openDealBook()">Deal Book</button>
         <button class="home-text-link" onclick="launchWeavePractice()">Practice Weave</button>
         <button class="home-text-link" onclick="openStoryModal()">About</button>
@@ -1856,7 +2048,7 @@
   <!-- =========================================================================
        TABLETOP
   ========================================================================= -->
-  <div class="table-app">
+  <div class="table-app" id="table-app" data-room="card_room">
     <header class="topbar">
       <div style="display:flex; align-items:center;">
         <button class="brand-link" onclick="goHome()" title="Return to Title Screen">
@@ -1881,26 +2073,32 @@
         <div class="audio-menu-wrap" id="audio-menu-wrap">
           <button class="nav-btn nav-btn-audio" id="btn-audio-menu" onclick="toggleAudioDropdown(event)">
             <span class="audio-live-dot" id="audio-live-dot"></span>
-            <span id="audio-btn-label">Audio ▾</span>
+            <span id="audio-btn-label">Rooms &amp; Audio ▾</span>
           </button>
           <div class="audio-dropdown hidden" id="audio-dropdown" onclick="event.stopPropagation()">
             <div class="audio-sec-head">
-              <span class="audio-sec-title">Music</span>
-              <div class="audio-slider-wrap">
-                <input id="music-vol-slider" class="audio-slider" type="range" min="0" max="100" value="45" oninput="setMusicVolume(this.value)" aria-label="Music volume" />
+              <span class="audio-sec-title">Rooms (Table &amp; Ambience)</span>
+              <div class="audio-vol-group">
+                <span class="audio-vol-lbl">Sound</span>
+                <div class="audio-slider-wrap">
+                  <input id="room-vol-slider" class="audio-slider" type="range" min="0" max="100" value="55" oninput="setRoomVolume(this.value)" aria-label="Room ambience volume" />
+                </div>
               </div>
             </div>
-            <div class="audio-list" id="music-track-list"></div>
+            <div class="audio-list" id="room-track-list"></div>
 
             <div class="audio-divider"></div>
 
             <div class="audio-sec-head">
-              <span class="audio-sec-title">Room Ambience</span>
-              <div class="audio-slider-wrap">
-                <input id="room-vol-slider" class="audio-slider" type="range" min="0" max="100" value="55" oninput="setRoomVolume(this.value)" aria-label="Room ambience volume" />
+              <span class="audio-sec-title">1890s Music</span>
+              <div class="audio-vol-group">
+                <span class="audio-vol-lbl">Vol</span>
+                <div class="audio-slider-wrap">
+                  <input id="music-vol-slider" class="audio-slider" type="range" min="0" max="100" value="45" oninput="setMusicVolume(this.value)" aria-label="Music volume" />
+                </div>
               </div>
             </div>
-            <div class="audio-list" id="room-track-list"></div>
+            <div class="audio-list" id="music-track-list"></div>
 
             <div class="audio-divider"></div>
 
@@ -1908,7 +2106,7 @@
               <span>Card Sounds (Snaps &amp; Chimes)</span>
               <button id="btn-sfx-toggle" class="audio-sfx-toggle on" onclick="toggleSound()">On</button>
             </div>
-            <p class="audio-footnote">Prototype synth preview for layout &amp; blend testing. Final App Store build uses studio recordings.</p>
+            <p class="audio-footnote">Slide Room Sound to 0% to keep any table graphic in silence. Final App Store build uses studio recordings.</p>
           </div>
         </div>
       </div>
@@ -1999,9 +2197,21 @@
     <div class="paper-sheet deal-book-sheet">
       <div class="deal-book-header">
         <h2 class="sheet-title serif" style="margin-bottom:2px;">The Deal Book</h2>
-        <button class="sheet-btn-quiet" style="padding:5px 12px;" onclick="openUpgradeModal('deal_book')" id="deal-book-tier-btn">Free Edition (10 Deals)</button>
+        <div style="display:flex; align-items:center;">
+          <span class="credits-chip" id="deal-book-credits" style="margin-right:8px;">3 Solve Credits</span>
+          <button class="sheet-btn-quiet" style="padding:5px 12px;" onclick="openUpgradeModal('deal_book')" id="deal-book-tier-btn">Free Edition (5 Deals)</button>
+        </div>
       </div>
-      <div class="deal-book-stats" id="deal-book-stats">0 Won · 0 Unfinished · 200 Hand-Verified Deals</div>
+      <div class="deal-book-stats" id="deal-book-stats">0 Won · 0 Unfinished · 5 Free Deals (200 in Full Edition)</div>
+
+      <div class="daily-card">
+        <div>
+          <div class="daily-card-kicker" id="daily-kicker">Daily Miss Milligan · Today</div>
+          <div class="daily-card-title serif" id="daily-title">Today's Shared Hand</div>
+          <div class="daily-card-sub" id="daily-sub">Everyone plays the exact same deal today · Apple Game Center Leaderboard</div>
+        </div>
+        <button class="daily-play-btn" id="daily-play-btn" onclick="launchDailyHandFromBook()">Play Today's Hand</button>
+      </div>
 
       <div class="deal-tabs">
         <button class="deal-tab active" data-filter="all" onclick="setDealFilter('all')">All (1 to 25)</button>
@@ -2011,12 +2221,20 @@
 
       <div class="deal-grid" id="deal-grid"></div>
 
-      <div class="chapter-banner">
+      <div class="chapter-banner" id="vol1-banner">
         <div>
-          <strong>Chapters II to VIII (Deals 26 to 200)</strong><br/>
+          <strong>Volume I: Deals 26 to 200</strong><br/>
           <span>175 more hand-verified deals included in the £9.99 Full Edition.</span>
         </div>
         <button class="sheet-btn-primary" style="margin-top:6px; padding:8px 14px; font-size:11.5px;" onclick="openUpgradeModal('chapters')" id="deal-book-unlock-btn">Unlock All 200 (£9.99)</button>
+      </div>
+
+      <div class="chapter-banner" id="vol2-banner" style="display:none; background:#e7efe9; border-color:#88b094;">
+        <div>
+          <strong>Volume II Expansion (Deals 201 to 400)</strong><br/>
+          <span>Optional £9.99 expansion pack for players who conquer Volume I.</span>
+        </div>
+        <button class="sheet-btn-quiet" style="margin-top:6px; padding:7px 13px; font-size:11.5px;" onclick="showToast('Volume II (£9.99 · Deals 201 to 400) coming post-launch.')">Preview (£9.99)</button>
       </div>
 
       <div class="sheet-actions">
@@ -2056,11 +2274,11 @@
       <div id="resign-done-actions" style="display:none;">
         <div class="sheet-actions" style="justify-content:center; margin-bottom:10px;">
           <button class="sheet-btn-primary" onclick="retryAfterResign()">Retry Deal</button>
-          <button class="sheet-btn-quiet" onclick="nextAfterResign()">Next Deal</button>
+          <button class="sheet-btn-quiet" id="btn-resign-next" onclick="nextAfterResign()">Next Deal</button>
           <button class="sheet-btn-quiet" onclick="openDealBookFromResign()">Deal Book</button>
         </div>
         <button id="btn-how-to-solve" class="sheet-btn-quiet" style="width:100%; border-color:#c89b44; color:#6c4f13; background:#fbf3df;" onclick="useHowToSolve()">
-          How to Solve (3 Free Hints Left)
+          How to Solve (3 Credits Left)
         </button>
       </div>
     </div>
@@ -2068,16 +2286,25 @@
 
   <!-- FULL EDITION (£9.99) UPGRADE SHEET -->
   <div id="upgrade-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUpgradeModal()">
-    <div class="paper-sheet" style="max-width: 490px;">
+    <div class="paper-sheet" style="max-width: 510px;">
       <div class="upgrade-price-badge">One-Time Purchase · £9.99</div>
       <h2 class="sheet-title serif" id="upgrade-title">Miss Milligan: Full Edition</h2>
-      <p class="sheet-sub" id="upgrade-sub">Pay once, keep forever. Zero ads and no subscription.</p>
+      <p class="sheet-sub" id="upgrade-sub">Pay once, keep forever. Zero ads, unlimited free Undos, no subscription.</p>
+
+      <div class="upgrade-room-strip">
+        <div class="upgrade-room-thumb" style="background-image:url('rooms/card_room.jpg');"><span>Card Room</span></div>
+        <div class="upgrade-room-thumb" style="background-image:url('rooms/kitchen.jpg');"><span>Kitchen</span></div>
+        <div class="upgrade-room-thumb" style="background-image:url('rooms/conservatory.jpg');"><span>Rain</span></div>
+        <div class="upgrade-room-thumb" style="background-image:url('rooms/library.jpg');"><span>Library</span></div>
+        <div class="upgrade-room-thumb" style="background-image:url('rooms/express.jpg');"><span>Express</span></div>
+      </div>
 
       <ul class="upgrade-list">
         <li><strong>200 Hand-Verified Deals:</strong> Every hand mathematically proven winnable, with Resign &amp; Revisit history.</li>
-        <li><strong>All 5 Rooms of the House:</strong> Edwardian Kitchen (Below Stairs), Conservatory Rain, Library Hearth, 1898 Night Express, and The Card Room.</li>
-        <li><strong>Complete 1890s Soundtrack:</strong> Elgar (<em>Salut d'Amour</em> &amp; <em>Enigma: Nimrod</em>), Debussy (<em>Clair de lune</em>), and Rachmaninoff (<em>Adagio</em>).</li>
-        <li><strong>Universal Apple App:</strong> Play seamlessly across iPad, iPhone, and Mac.</li>
+        <li><strong>All 5 Edwardian Rooms:</strong> Each changes the card table artwork, matching card backs, and room ambience.</li>
+        <li><strong>Daily Miss Milligan &amp; Leaderboards:</strong> One shared hand every morning synced with Apple Game Center.</li>
+        <li><strong>Complete 1890s Soundtrack:</strong> Elgar (<em>Salut d'Amour</em> &amp; <em>Nimrod</em>), Debussy (<em>Clair de lune</em>), and Rachmaninoff (<em>Adagio</em>).</li>
+        <li><strong>10 Solve Credits Included:</strong> Step-by-step rescue paths whenever a hand defeats you (plus iCloud sync across iPad, iPhone &amp; Mac).</li>
       </ul>
 
       <div class="sheet-actions">
@@ -2088,9 +2315,22 @@
       <div class="founder-toggle-bar">
         <span><strong>Founder Preview Mode</strong> (Hugo &amp; Jules):</span>
         <div class="founder-pill-group">
-          <button id="founder-pill-free" class="founder-pill active" onclick="setFounderUnlock(false)">Free Mode</button>
+          <button id="founder-pill-free" class="founder-pill active" onclick="setFounderUnlock(false)">Free (5 Deals)</button>
           <button id="founder-pill-paid" class="founder-pill" onclick="setFounderUnlock(true)">Unlocked (£9.99)</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLVE CREDITS TOP-UP MOCKUP SHEET -->
+  <div id="credits-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCreditsModal()">
+    <div class="paper-sheet" style="max-width: 440px;">
+      <h2 class="sheet-title serif">Solve Credits</h2>
+      <p class="sheet-sub">Need a rescue on a stubborn hand? Optional top-up packs with zero ads or timers.</p>
+      <div class="sheet-actions" style="flex-direction:column; align-items:stretch;">
+        <button class="sheet-btn-primary" style="margin-bottom:8px;" onclick="simulateBuyCredits(10)">10 Solve Credits · £2.99</button>
+        <button class="sheet-btn-quiet" style="margin-bottom:8px; border-color:#c89b44; color:#6c4f13;" onclick="simulateBuyCredits(30)">30 Solve Credits · £5.99 (Best Value)</button>
+        <button class="sheet-btn-quiet" onclick="closeCreditsModal()">Close</button>
       </div>
     </div>
   </div>
@@ -2135,14 +2375,37 @@
 
   <script>
     /* =========================================================================
-       APP PROTOTYPE PROGRESS, RESIGN JOURNAL, SAVED BOARDS & FOUNDER TOGGLE
+       APP PROTOTYPE PROGRESS, 5 FREE DEALS, DAILY HAND & FOUNDER TOGGLE
     ========================================================================= */
     const TOTAL_DEALS = 25;
     const CAMPAIGN_DISPLAY_TOTAL = 200;
-    const FREE_DEALS = 10;
-    const STORAGE_KEY = 'miss_milligan_app_proto_v1';
+    const FREE_DEALS = 5;
+    const STORAGE_KEY = 'miss_milligan_app_proto_v2';
 
     function trackEvent() {}
+
+    function getTodayDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayPrettyLabel() {
+      try {
+        return new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      } catch (e) {
+        return getTodayDateKey();
+      }
+    }
+
+    function getTodayDailySeed() {
+      const key = getTodayDateKey();
+      let h = 0;
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+      return PROVEN_DEAL_SEEDS[h % PROVEN_DEAL_SEEDS.length];
+    }
 
     function defaultProgress() {
       return {
@@ -2150,13 +2413,15 @@
         wonDeals: {},
         attempts: {},
         savedBoards: {},
+        dailyResults: {},
         tutorialDone: false,
         fullUnlocked: false,
-        freeHintsLeft: 3,
+        bonusCreditsGranted: false,
+        solveCredits: 3,
+        activeRoom: 'card_room',
         musicTrack: 'off',
-        roomTrack: 'off',
-        musicVol: 45,
-        roomVol: 55
+        roomVol: 0,
+        musicVol: 45
       };
     }
 
@@ -2180,11 +2445,11 @@
       updateHomeUI();
     }
 
-    // 25 mathematically proven solvable Miss Milligan shuffles (Deals 1 to 10 Free, 11 to 25 Full Edition)
+    // 25 mathematically proven solvable Miss Milligan shuffles (Deals 1 to 5 Free, 6 to 25 Full Edition)
     const PROVEN_DEAL_SEEDS = [
-      2348, 1991, 2205, 1962, 2539, 2060, 2250, 1972, 2052, 2535,
-      1989, 1928, 2126, 2209, 2703, 2290, 2001, 2018, 2343, 3585,
-      3021, 4051, 2788, 2359, 3852
+      2348, 1991, 2205, 1962, 2539,
+      2060, 2250, 1972, 2052, 2535, 1989, 1928, 2126, 2209, 2703,
+      2290, 2001, 2018, 2343, 3585, 3021, 4051, 2788, 2359, 3852
     ];
 
     function getDealSeed(dealIdx) {
@@ -2213,6 +2478,13 @@
       if (playBtn) {
         const hasSaved = progress.savedBoards && progress.savedBoards[String(shownDeal)];
         playBtn.textContent = ((game && game.started && !game.won) || hasSaved) ? 'Resume' : 'Play';
+      }
+
+      const dailyHomeBtn = document.getElementById('btn-home-daily');
+      if (dailyHomeBtn) {
+        const todayDone = progress.dailyResults && progress.dailyResults[getTodayDateKey()] && progress.dailyResults[getTodayDateKey()].won;
+        if (!progress.fullUnlocked) dailyHomeBtn.textContent = 'Daily Hand 🔒';
+        else dailyHomeBtn.textContent = todayDone ? 'Daily Hand ★' : 'Daily Hand';
       }
 
       const upgBtn = document.getElementById('btn-home-upgrade');
@@ -2507,7 +2779,8 @@
         const dealBookHidden = document.getElementById('deal-book-modal').classList.contains('hidden');
         const resignHidden = document.getElementById('resign-modal').classList.contains('hidden');
         const upgradeHidden = document.getElementById('upgrade-modal').classList.contains('hidden');
-        if (game.started && !game.won && homeHidden && dealBookHidden && resignHidden && upgradeHidden) {
+        const creditsHidden = document.getElementById('credits-modal').classList.contains('hidden');
+        if (game.started && !game.won && homeHidden && dealBookHidden && resignHidden && upgradeHidden && creditsHidden) {
           game.seconds++;
           updateStatsUI();
         }
@@ -2583,11 +2856,59 @@
       showTabletop();
     }
 
+    function launchDailyHand() {
+      if (!progress.fullUnlocked) {
+        openUpgradeModal(
+          'daily_hand',
+          'Unlock Daily Miss Milligan',
+          `Today's shared hand (${getTodayPrettyLabel()}) and Apple Game Center leaderboards are included in the £9.99 Full Edition, alongside 200 deals, all 5 Edwardian Rooms, and 10 Solve Credits.`
+        );
+        return;
+      }
+      saveActiveBoardSnapshot();
+      autoCompleting = false;
+      const deck = shuffleDeck(createDoubleDeck(), getTodayDailySeed());
+      const tableau = [[], [], [], [], [], [], [], []];
+      for (let i = 0; i < 8; i++) tableau[i].push(deck.pop());
+
+      game = {
+        mode: 'daily',
+        dealIdx: 0,
+        dailyKey: getTodayDateKey(),
+        stock: deck,
+        foundations: [[], [], [], [], [], [], [], []],
+        tableau,
+        weave: [],
+        moves: 0,
+        undosUsed: 0,
+        weaveUses: 0,
+        seconds: 0,
+        won: false,
+        started: true,
+        history: [],
+      };
+      selected = null;
+      hintHighlight = null;
+      document.getElementById('header-deal-label').textContent = `Daily · ${getTodayPrettyLabel()}`;
+      document.getElementById('btn-resign').disabled = false;
+      document.getElementById('victory-modal').classList.add('hidden');
+      startTimer();
+      renderAll();
+      showTabletop();
+      coach.active = false; coach.waitingForWeave = false; renderCoach();
+      showToast(`Daily Miss Milligan: ${getTodayPrettyLabel()}`);
+    }
+
+    function launchDailyHandFromBook() {
+      closeDealBook();
+      launchDailyHand();
+    }
+
     function handleNewDeal() {
       saveActiveBoardSnapshot();
       const nextDeal = (game.mode === 'campaign' ? game.dealIdx : (progress.currentDeal || 1)) + 1;
       if (!progress.fullUnlocked && nextDeal > FREE_DEALS) {
-        openUpgradeModal('deal_limit', 'Unlock Deals 11 to 200', 'You have reached the end of the 10 free deals. Unlock the Full Edition (£9.99) for all 200 hand-verified deals, Rooms, and music.');
+        openUpgradeModal('deal_limit', 'Unlock Deals 6 to 200', 'You have reached the end of the 5 free deals. Unlock the Full Edition (£9.99) for all 200 hand-verified deals, Daily Miss Milligan, all 5 Rooms, and 10 Solve Credits.');
         return;
       }
       const wrapped = nextDeal > TOTAL_DEALS ? 1 : nextDeal;
@@ -2726,7 +3047,10 @@
 
     function restartDeal() {
       if (game.mode === 'weave') launchWeavePractice();
-      else {
+      else if (game.mode === 'daily') {
+        launchDailyHand();
+        showToast('Restarted Daily Miss Milligan');
+      } else {
         initCampaignDeal(game.dealIdx, coach.active);
         showToast(`Restarted Deal ${game.dealIdx}`);
       }
@@ -2939,11 +3263,21 @@
         clearSavedBoard(game.dealIdx);
         progress.tutorialDone = true;
         saveProgress();
+      } else if (game.mode === 'daily') {
+        progress.dailyResults = progress.dailyResults || {};
+        progress.dailyResults[game.dailyKey || getTodayDateKey()] = {
+          won: true,
+          purist,
+          moves: game.moves,
+          seconds: game.seconds,
+          cards: 104
+        };
+        saveProgress();
       }
 
       document.getElementById('victory-sub').textContent = game.mode === 'campaign'
         ? `Deal ${game.dealIdx} Conquered`
-        : 'Weave Practice Conquered';
+        : (game.mode === 'daily' ? `Daily Hand (${getTodayPrettyLabel()}) Conquered` : 'Weave Practice Conquered');
       document.getElementById('vic-moves').textContent = String(game.moves);
       document.getElementById('vic-time').textContent = formatTime(game.seconds);
       document.getElementById('vic-weave').textContent = String(game.weaveUses);
@@ -2951,7 +3285,7 @@
 
       const nextBtn = document.getElementById('btn-next-win');
       if (game.mode === 'campaign') {
-        nextBtn.textContent = (!progress.fullUnlocked && game.dealIdx >= FREE_DEALS) ? 'Unlock Deals 11 to 200' : 'Next Deal';
+        nextBtn.textContent = (!progress.fullUnlocked && game.dealIdx >= FREE_DEALS) ? 'Unlock Deals 6 to 200' : 'Next Deal';
         nextBtn.style.display = 'inline-block';
       } else {
         nextBtn.style.display = 'none';
@@ -3508,8 +3842,16 @@
     }
 
     /* =========================================================================
-       AUDIO STUDIO (COFFITIVITY ROOMS + EDWARDIAN MUSIC PROTOTYPE)
+       UNIFIED ROOMS (BESPOKE TABLE GRAPHICS + AMBIENCE) & 1890s MUSIC
     ========================================================================= */
+    const ROOM_OPTIONS = [
+      { id: 'card_room', name: 'The Card Room', sub: 'Green wool baize, walnut & distant clock', img: 'rooms/card_room.jpg', free: true },
+      { id: 'kitchen', name: 'Below Stairs: Edwardian Kitchen', sub: 'Weathered oak, muffled kettle & china', img: 'rooms/kitchen.jpg', free: false },
+      { id: 'conservatory', name: 'Conservatory Rain', sub: 'Slate linen, cast iron & Oxfordshire rain', img: 'rooms/conservatory.jpg', free: false },
+      { id: 'library', name: 'The Library Hearth', sub: 'Oxblood tooled leather & coal fire', img: 'rooms/library.jpg', free: false },
+      { id: 'express', name: '1898 Night Express', sub: 'Pullman midnight-navy & sleeper carriage', img: 'rooms/express.jpg', free: false }
+    ];
+
     const MUSIC_TRACKS = [
       { id: 'off', name: 'Music Off', sub: 'Silence or Room Ambience only', free: true },
       { id: 'elgar_salut', name: 'Edwardian Parlour', sub: "Elgar: Salut d'Amour (1888)", free: true },
@@ -3518,30 +3860,28 @@
       { id: 'rach_adagio', name: 'Concerto No. 2: Adagio', sub: 'Rachmaninoff (1901)', free: false }
     ];
 
-    const ROOM_TRACKS = [
-      { id: 'off', name: 'Room Ambience Off', sub: 'Quiet tabletop', free: true },
-      { id: 'card_room', name: 'The Card Room', sub: 'Warm oil lamp & distant clock tick', free: true },
-      { id: 'kitchen', name: 'Below Stairs: Edwardian Kitchen', sub: 'Muffled kettle, china & low murmur', free: false },
-      { id: 'rain', name: 'Conservatory Rain', sub: 'Oxfordshire rain on glass panes', free: false },
-      { id: 'hearth', name: 'The Library Hearth', sub: 'Coal fire crackle & grandfather clock', free: false },
-      { id: 'express', name: '1898 Night Express', sub: 'Soft rhythm of a sleeper carriage', free: false }
-    ];
-
     const audioEngine = {
       roomGain: null,
       roomSource: null,
       roomExtrasTimer: null,
-      musicGain: null,
       musicTimer: null,
       musicStep: 0
     };
+
+    function getRawAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
 
     function createNoiseBuffer(ctx, kind) {
       const len = ctx.sampleRate * 4;
       const buf = ctx.createBuffer(1, len, ctx.sampleRate);
       const out = buf.getChannelData(0);
-      let lastOut = 0;
-      let b0 = 0, b1 = 0, b2 = 0;
+      let lastOut = 0, b0 = 0, b1 = 0, b2 = 0;
       for (let i = 0; i < len; i++) {
         const white = Math.random() * 2 - 1;
         if (kind === 'brown') {
@@ -3561,20 +3901,12 @@
     function stopRoomAudio() {
       if (audioEngine.roomExtrasTimer) { clearInterval(audioEngine.roomExtrasTimer); audioEngine.roomExtrasTimer = null; }
       if (audioEngine.roomSource) { try { audioEngine.roomSource.stop(); } catch (e) {} audioEngine.roomSource = null; }
-    }
-
-    function getRawAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
+      audioEngine.roomGain = null;
     }
 
     function startRoomAudio(roomId) {
       stopRoomAudio();
-      if (!roomId || roomId === 'off') { updateAudioIndicators(); return; }
+      if (!roomId || (progress.roomVol || 0) <= 0) { updateAudioIndicators(); return; }
       const ctx = getRawAudioCtx();
       if (!ctx) return;
 
@@ -3584,14 +3916,14 @@
       audioEngine.roomGain = master;
 
       const src = ctx.createBufferSource();
-      src.buffer = createNoiseBuffer(ctx, roomId === 'rain' ? 'pink' : 'brown');
+      src.buffer = createNoiseBuffer(ctx, roomId === 'conservatory' ? 'pink' : 'brown');
       src.loop = true;
 
       const filter = ctx.createBiquadFilter();
       if (roomId === 'card_room') { filter.type = 'lowpass'; filter.frequency.value = 260; }
       else if (roomId === 'kitchen') { filter.type = 'bandpass'; filter.frequency.value = 420; filter.Q.value = 0.6; }
-      else if (roomId === 'rain') { filter.type = 'bandpass'; filter.frequency.value = 1150; filter.Q.value = 0.55; }
-      else if (roomId === 'hearth') { filter.type = 'lowpass'; filter.frequency.value = 340; }
+      else if (roomId === 'conservatory') { filter.type = 'bandpass'; filter.frequency.value = 1150; filter.Q.value = 0.55; }
+      else if (roomId === 'library') { filter.type = 'lowpass'; filter.frequency.value = 340; }
       else if (roomId === 'express') { filter.type = 'lowpass'; filter.frequency.value = 210; }
 
       src.connect(filter);
@@ -3599,13 +3931,11 @@
       src.start();
       audioEngine.roomSource = src;
 
-      // Subtle periodic organic details so rooms feel alive
-      if (roomId === 'card_room' || roomId === 'hearth') {
+      if (roomId === 'card_room' || roomId === 'library') {
         let tickParity = 0;
         audioEngine.roomExtrasTimer = setInterval(() => {
-          if (!audioEngine.roomGain) return;
+          if (!audioEngine.roomGain || progress.roomVol <= 0) return;
           const now = ctx.currentTime;
-          // Soft distant clock tick
           const o = ctx.createOscillator();
           const g = ctx.createGain();
           o.type = 'triangle';
@@ -3618,9 +3948,8 @@
         }, 1000);
       } else if (roomId === 'kitchen') {
         audioEngine.roomExtrasTimer = setInterval(() => {
-          if (!audioEngine.roomGain || Math.random() > 0.45) return;
+          if (!audioEngine.roomGain || progress.roomVol <= 0 || Math.random() > 0.45) return;
           const now = ctx.currentTime;
-          // Distant muffled porcelain teacup clink
           const o = ctx.createOscillator();
           const g = ctx.createGain();
           o.type = 'sine';
@@ -3633,7 +3962,7 @@
       } else if (roomId === 'express') {
         let beat = 0;
         audioEngine.roomExtrasTimer = setInterval(() => {
-          if (!audioEngine.roomGain) return;
+          if (!audioEngine.roomGain || progress.roomVol <= 0) return;
           const pattern = [1, 0.7, 0, 1, 0.7, 0, 0, 0];
           const hit = pattern[beat % pattern.length];
           beat++;
@@ -3699,16 +4028,47 @@
       updateAudioIndicators();
     }
 
-    function setMusicVolume(val) {
-      progress.musicVol = parseInt(val, 10) || 0;
+    function applyRoomVisual(roomId) {
+      const appEl = document.getElementById('table-app');
+      if (appEl) appEl.setAttribute('data-room', roomId || 'card_room');
+    }
+
+    function selectRoom(roomId) {
+      const item = ROOM_OPTIONS.find(r => r.id === roomId);
+      if (!item) return;
+      if (!item.free && !progress.fullUnlocked) {
+        closeAudioDropdown();
+        openUpgradeModal(
+          'room_' + roomId,
+          `Unlock ${item.name}`,
+          `${item.name} transforms your card table, card backs, and room ambience. Included in the £9.99 Full Edition alongside 200 deals, Daily Miss Milligan, and the 1890s soundtrack.`
+        );
+        return;
+      }
+      progress.activeRoom = roomId;
+      if ((progress.roomVol || 0) === 0) progress.roomVol = 55;
       saveProgress();
+      applyRoomVisual(roomId);
+      startRoomAudio(roomId);
+      renderAudioDropdown();
+      showToast(`Room: ${item.name}`);
     }
 
     function setRoomVolume(val) {
       progress.roomVol = parseInt(val, 10) || 0;
-      if (audioEngine.roomGain && audioCtx) {
+      if (progress.roomVol <= 0) {
+        stopRoomAudio();
+      } else if (!audioEngine.roomSource) {
+        startRoomAudio(progress.activeRoom || 'card_room');
+      } else if (audioEngine.roomGain && audioCtx) {
         audioEngine.roomGain.gain.setTargetAtTime((progress.roomVol / 100) * 0.24, audioCtx.currentTime, 0.05);
       }
+      saveProgress();
+      updateAudioIndicators();
+    }
+
+    function setMusicVolume(val) {
+      progress.musicVol = parseInt(val, 10) || 0;
       saveProgress();
     }
 
@@ -3717,7 +4077,11 @@
       if (!item) return;
       if (!item.free && !progress.fullUnlocked) {
         closeAudioDropdown();
-        openUpgradeModal('music_' + trackId, `Unlock ${item.name}`, `${item.name} (${item.sub}) is part of the £9.99 Full Edition, alongside all 5 Rooms of the House and 200 deals.`);
+        openUpgradeModal(
+          'music_' + trackId,
+          `Unlock ${item.name}`,
+          `${item.name} (${item.sub}) is included in the £9.99 Full Edition alongside all 5 Edwardian Rooms, 200 deals, and Daily Miss Milligan.`
+        );
         return;
       }
       progress.musicTrack = trackId;
@@ -3726,33 +4090,37 @@
       renderAudioDropdown();
     }
 
-    function selectRoomTrack(roomId) {
-      const item = ROOM_TRACKS.find(r => r.id === roomId);
-      if (!item) return;
-      if (!item.free && !progress.fullUnlocked) {
-        closeAudioDropdown();
-        openUpgradeModal('room_' + roomId, `Unlock ${item.name}`, `${item.name} (${item.sub}) is included in the £9.99 Full Edition, along with all 5 Rooms, the complete 1890s soundtrack, and 200 deals.`);
-        return;
-      }
-      progress.roomTrack = roomId;
-      saveProgress();
-      startRoomAudio(roomId);
-      renderAudioDropdown();
-    }
-
     function updateAudioIndicators() {
-      const active = (progress.musicTrack && progress.musicTrack !== 'off') || (progress.roomTrack && progress.roomTrack !== 'off');
+      const active = (progress.musicTrack && progress.musicTrack !== 'off') || ((progress.roomVol || 0) > 0 && !!audioEngine.roomSource);
       const dot = document.getElementById('audio-live-dot');
       if (dot) dot.classList.toggle('playing', !!active);
     }
 
     function renderAudioDropdown() {
-      const mList = document.getElementById('music-track-list');
       const rList = document.getElementById('room-track-list');
-      if (!mList || !rList) return;
+      const mList = document.getElementById('music-track-list');
+      if (!rList || !mList) return;
 
-      document.getElementById('music-vol-slider').value = progress.musicVol;
-      document.getElementById('room-vol-slider').value = progress.roomVol;
+      document.getElementById('room-vol-slider').value = progress.roomVol || 0;
+      document.getElementById('music-vol-slider').value = progress.musicVol || 45;
+
+      rList.innerHTML = ROOM_OPTIONS.map(r => {
+        const locked = !r.free && !progress.fullUnlocked;
+        const active = (progress.activeRoom || 'card_room') === r.id;
+        let badge = '';
+        if (active) badge = '<span class="audio-badge playing">Active</span>';
+        else if (locked) badge = '<span class="audio-badge lock">🔒 £9.99</span>';
+        else if (r.free && !progress.fullUnlocked) badge = '<span class="audio-badge free">Free</span>';
+        return `<button class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectRoom('${r.id}')">
+          <span class="audio-item-left">
+            <span class="room-swatch" style="background-image:url('${r.img}');"></span>
+            <span class="audio-item-main">
+              <span class="audio-item-name">${r.name}</span>
+              <span class="audio-item-sub">${r.sub}</span>
+            </span>
+          </span>${badge}
+        </button>`;
+      }).join('');
 
       mList.innerHTML = MUSIC_TRACKS.map(t => {
         const locked = !t.free && !progress.fullUnlocked;
@@ -3760,26 +4128,11 @@
         let badge = '';
         if (active && t.id !== 'off') badge = '<span class="audio-badge playing">Playing</span>';
         else if (locked) badge = '<span class="audio-badge lock">🔒 £9.99</span>';
-        else if (t.id !== 'off') badge = '<span class="audio-badge free">Free</span>';
+        else if (t.free && t.id !== 'off' && !progress.fullUnlocked) badge = '<span class="audio-badge free">Free</span>';
         return `<button class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectMusicTrack('${t.id}')">
           <span class="audio-item-main">
             <span class="audio-item-name">${t.name}</span>
             <span class="audio-item-sub">${t.sub}</span>
-          </span>${badge}
-        </button>`;
-      }).join('');
-
-      rList.innerHTML = ROOM_TRACKS.map(r => {
-        const locked = !r.free && !progress.fullUnlocked;
-        const active = progress.roomTrack === r.id;
-        let badge = '';
-        if (active && r.id !== 'off') badge = '<span class="audio-badge playing">Active</span>';
-        else if (locked) badge = '<span class="audio-badge lock">🔒 £9.99</span>';
-        else if (r.id !== 'off') badge = '<span class="audio-badge free">Free</span>';
-        return `<button class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectRoomTrack('${r.id}')">
-          <span class="audio-item-main">
-            <span class="audio-item-name">${r.name}</span>
-            <span class="audio-item-sub">${r.sub}</span>
           </span>${badge}
         </button>`;
       }).join('');
@@ -3814,22 +4167,21 @@
     });
 
     /* =========================================================================
-       RESIGN DEAL & REVISIT JOURNAL
+       RESIGN DEAL & SOLVE CREDITS
     ========================================================================= */
-    let resignCommitted = false;
-
     function openResignModal() {
       if (!game || !game.started || game.won) return;
-      if (game.mode !== 'campaign') {
-        showToast('Resign saves progress on Campaign deals.');
+      if (game.mode === 'weave') {
+        showToast('Resign saves progress on Campaign and Daily deals.');
         return;
       }
-      resignCommitted = false;
       const cardsCleared = game.foundations.reduce((s, f) => s + f.length, 0);
+      const isDaily = game.mode === 'daily';
+      const label = isDaily ? `Today's Daily Hand` : `Deal ${game.dealIdx}`;
       const key = String(game.dealIdx);
-      const prev = progress.attempts && progress.attempts[key];
+      const prev = !isDaily && progress.attempts && progress.attempts[key];
 
-      document.getElementById('resign-title').textContent = `Resign Deal ${game.dealIdx}?`;
+      document.getElementById('resign-title').textContent = `Resign ${label}?`;
       document.getElementById('resign-sub').textContent = 'This hand will be saved in your Deal Book as Unfinished so you can come back and beat it later.';
       document.getElementById('resign-cards').textContent = `${cardsCleared}/104`;
       document.getElementById('resign-time').textContent = formatTime(game.seconds);
@@ -3839,11 +4191,12 @@
       if (prev) {
         noteEl.innerHTML = `<strong>Previous record on Deal ${game.dealIdx}:</strong> ${prev.bestCards}/104 cards across ${prev.count} attempt${prev.count === 1 ? '' : 's'}.`;
       } else {
-        noteEl.innerHTML = `<strong>First attempt on Deal ${game.dealIdx}.</strong> Remember, every deal in Miss Milligan is proven solvable.`;
+        noteEl.innerHTML = `<strong>Every hand in Miss Milligan is proven solvable.</strong> You can come back to ${label} anytime.`;
       }
 
       document.getElementById('resign-confirm-actions').style.display = 'flex';
       document.getElementById('resign-done-actions').style.display = 'none';
+      document.getElementById('btn-resign-next').style.display = isDaily ? 'none' : 'inline-block';
       document.getElementById('resign-modal').classList.remove('hidden');
     }
 
@@ -3852,29 +4205,45 @@
     }
 
     function confirmResignDeal() {
-      resignCommitted = true;
       const cardsCleared = game.foundations.reduce((s, f) => s + f.length, 0);
-      const key = String(game.dealIdx);
-      progress.attempts = progress.attempts || {};
-      const prev = progress.attempts[key];
-      const bestCards = prev ? Math.max(prev.bestCards, cardsCleared) : cardsCleared;
-      const count = (prev ? prev.count : 0) + 1;
+      if (game.mode === 'daily') {
+        const dKey = game.dailyKey || getTodayDateKey();
+        progress.dailyResults = progress.dailyResults || {};
+        const prev = progress.dailyResults[dKey];
+        progress.dailyResults[dKey] = {
+          won: (prev && prev.won) || false,
+          cards: prev ? Math.max(prev.cards || 0, cardsCleared) : cardsCleared,
+          seconds: game.seconds,
+          moves: game.moves
+        };
+        game.started = false;
+        saveProgress();
+        document.getElementById('resign-title').textContent = 'Daily Hand Saved';
+        document.getElementById('resign-sub').textContent = "You can retry today's shared hand anytime before midnight.";
+        document.getElementById('resign-best-note').innerHTML = `<strong>Saved:</strong> Best ${progress.dailyResults[dKey].cards}/104 cards · ${formatTime(game.seconds)}.`;
+      } else {
+        const key = String(game.dealIdx);
+        progress.attempts = progress.attempts || {};
+        const prev = progress.attempts[key];
+        const bestCards = prev ? Math.max(prev.bestCards, cardsCleared) : cardsCleared;
+        const count = (prev ? prev.count : 0) + 1;
 
-      progress.attempts[key] = {
-        bestCards,
-        lastCards: cardsCleared,
-        lastTime: game.seconds,
-        totalSeconds: (prev ? prev.totalSeconds : 0) + game.seconds,
-        moves: game.moves,
-        count
-      };
-      game.started = false;
-      clearSavedBoard(game.dealIdx);
-      saveProgress();
+        progress.attempts[key] = {
+          bestCards,
+          lastCards: cardsCleared,
+          lastTime: game.seconds,
+          totalSeconds: (prev ? prev.totalSeconds : 0) + game.seconds,
+          moves: game.moves,
+          count
+        };
+        game.started = false;
+        clearSavedBoard(game.dealIdx);
+        saveProgress();
 
-      document.getElementById('resign-title').textContent = `Deal ${game.dealIdx} Saved to Book`;
-      document.getElementById('resign-sub').textContent = 'Marked as Unfinished. You can revisit it anytime from your Deal Book.';
-      document.getElementById('resign-best-note').innerHTML = `<strong>Saved in Deal Book:</strong> Best ${bestCards}/104 cards · ${formatTime(game.seconds)} · Attempt #${count}.`;
+        document.getElementById('resign-title').textContent = `Deal ${game.dealIdx} Saved to Book`;
+        document.getElementById('resign-sub').textContent = 'Marked as Unfinished. You can revisit it anytime from your Deal Book.';
+        document.getElementById('resign-best-note').innerHTML = `<strong>Saved in Deal Book:</strong> Best ${bestCards}/104 cards · ${formatTime(game.seconds)} · Attempt #${count}.`;
+      }
       document.getElementById('resign-confirm-actions').style.display = 'none';
       document.getElementById('resign-done-actions').style.display = 'block';
       updateSolveBtnLabel();
@@ -3883,30 +4252,42 @@
     function updateSolveBtnLabel() {
       const btn = document.getElementById('btn-how-to-solve');
       if (!btn) return;
-      const left = progress.freeHintsLeft || 0;
+      const left = progress.solveCredits || 0;
       btn.textContent = left > 0
-        ? `How to Solve (${left} Free Walkthrough${left === 1 ? '' : 's'} Left)`
-        : 'How to Solve (Unlock Hint Pack · £2.99)';
+        ? `How to Solve (Use 1 Credit · ${left} Left)`
+        : 'Get More Solve Credits (£2.99 for 10)';
     }
 
     function useHowToSolve() {
-      if ((progress.freeHintsLeft || 0) <= 0) {
+      if ((progress.solveCredits || 0) <= 0) {
         closeResignModal();
-        showToast('Hint Pack (£2.99 for 10 Walkthroughs) mockup triggered.');
+        openCreditsModal();
         return;
       }
-      progress.freeHintsLeft--;
+      progress.solveCredits--;
       saveProgress();
       updateSolveBtnLabel();
       closeResignModal();
-      initCampaignDeal(game.dealIdx, false);
+      if (game.mode === 'daily') launchDailyHand();
+      else initCampaignDeal(game.dealIdx, false);
       showHint();
-      showToast('Walkthrough preview: highlighting your strongest opening move.');
+      showToast(`1 Solve Credit used (${progress.solveCredits} remaining). Highlighting opening path.`);
+    }
+
+    function openCreditsModal() { document.getElementById('credits-modal').classList.remove('hidden'); }
+    function closeCreditsModal() { document.getElementById('credits-modal').classList.add('hidden'); }
+
+    function simulateBuyCredits(amount) {
+      progress.solveCredits = (progress.solveCredits || 0) + amount;
+      saveProgress();
+      closeCreditsModal();
+      showToast(`Added ${amount} Solve Credits in prototype (${progress.solveCredits} total).`);
     }
 
     function retryAfterResign() {
       closeResignModal();
-      initCampaignDeal(game.dealIdx, false);
+      if (game.mode === 'daily') launchDailyHand();
+      else initCampaignDeal(game.dealIdx, false);
     }
 
     function nextAfterResign() {
@@ -3920,7 +4301,7 @@
     }
 
     /* =========================================================================
-       THE DEAL BOOK (200-DEAL CAMPAIGN + REVISIT BADGES)
+       THE DEAL BOOK (5 FREE / 200 FULL + DAILY HAND + VOLUME II)
     ========================================================================= */
     let currentDealFilter = 'all';
 
@@ -3948,13 +4329,39 @@
       const pausedKeys = Object.keys(progress.savedBoards || {});
       const unfinishedSet = new Set([...attKeys, ...pausedKeys].filter(k => !progress.wonDeals[k]));
 
+      document.getElementById('deal-book-credits').textContent = `${progress.solveCredits || 0} Solve Credits`;
       document.getElementById('deal-book-stats').textContent =
-        `${wonKeys.length} Won · ${unfinishedSet.size} Unfinished · ${progress.fullUnlocked ? '200 Deals Unlocked' : '10 Free Deals (200 in Full Edition)'}`;
+        `${wonKeys.length} Won · ${unfinishedSet.size} Unfinished · ${progress.fullUnlocked ? '200 Deals Unlocked' : '5 Free Deals (200 in Full Edition)'}`;
 
       document.getElementById('deal-book-tier-btn').textContent =
-        progress.fullUnlocked ? 'Full Edition ✓' : 'Free Edition (10 Deals)';
+        progress.fullUnlocked ? 'Full Edition ✓' : 'Free Edition (5 Deals)';
       document.getElementById('deal-book-unlock-btn').textContent =
         progress.fullUnlocked ? 'Full Edition Active ✓' : 'Unlock All 200 (£9.99)';
+
+      // Daily Miss Milligan card inside Deal Book
+      const todayKey = getTodayDateKey();
+      const todayRec = progress.dailyResults && progress.dailyResults[todayKey];
+      document.getElementById('daily-kicker').textContent = `Daily Miss Milligan · ${getTodayPrettyLabel()}`;
+      if (!progress.fullUnlocked) {
+        document.getElementById('daily-title').textContent = "Today's Shared Hand (Full Edition)";
+        document.getElementById('daily-sub').textContent = 'One shared hand every morning · Apple Game Center Leaderboard';
+        document.getElementById('daily-play-btn').textContent = '🔒 Unlock £9.99';
+      } else if (todayRec && todayRec.won) {
+        document.getElementById('daily-title').textContent = `Conquered Today (${todayRec.moves} moves · ${formatTime(todayRec.seconds)})`;
+        document.getElementById('daily-sub').textContent = todayRec.purist ? '★ Purist Daily Win · Posted to Game Center' : 'Completed · Replay anytime to beat your move count';
+        document.getElementById('daily-play-btn').textContent = 'Replay Today';
+      } else if (todayRec) {
+        document.getElementById('daily-title').textContent = `Revisit Today's Hand (${todayRec.cards}/104 cards)`;
+        document.getElementById('daily-sub').textContent = 'Everyone plays the exact same deal today · Apple Game Center Leaderboard';
+        document.getElementById('daily-play-btn').textContent = 'Retry Today';
+      } else {
+        document.getElementById('daily-title').textContent = "Today's Shared Hand";
+        document.getElementById('daily-sub').textContent = 'Everyone plays the exact same deal today · Apple Game Center Leaderboard';
+        document.getElementById('daily-play-btn').textContent = 'Play Today';
+      }
+
+      document.getElementById('vol1-banner').style.display = progress.fullUnlocked ? 'none' : 'flex';
+      document.getElementById('vol2-banner').style.display = progress.fullUnlocked ? 'flex' : 'none';
 
       const grid = document.getElementById('deal-grid');
       grid.innerHTML = '';
@@ -3968,7 +4375,7 @@
         const locked = !progress.fullUnlocked && d > FREE_DEALS;
 
         if (currentDealFilter === 'won' && !won) continue;
-        if (currentDealFilter === 'unfinished' && !(att || paused) ) continue;
+        if (currentDealFilter === 'unfinished' && !(att || paused)) continue;
         if (currentDealFilter === 'unfinished' && won) continue;
 
         rendered++;
@@ -4015,7 +4422,7 @@
     function selectDealFromBook(dealIdx, locked) {
       if (locked) {
         closeDealBook();
-        openUpgradeModal('deal_' + dealIdx, `Unlock Deal ${dealIdx} & Full Campaign`, 'Deals 11 to 200 are included in the £9.99 Full Edition, alongside all 5 Rooms of the House and the 1890s soundtrack.');
+        openUpgradeModal('deal_' + dealIdx, `Unlock Deal ${dealIdx} & Full Edition`, 'Deals 6 to 200, Daily Miss Milligan, all 5 Edwardian Rooms, the 1890s soundtrack, and 10 Solve Credits are included in the single £9.99 Full Edition.');
         return;
       }
       closeDealBook();
@@ -4032,7 +4439,7 @@
     ========================================================================= */
     function openUpgradeModal(source, customTitle, customSub) {
       document.getElementById('upgrade-title').textContent = customTitle || 'Miss Milligan: Full Edition';
-      document.getElementById('upgrade-sub').textContent = customSub || 'Pay once, keep forever. Zero ads and no subscription.';
+      document.getElementById('upgrade-sub').textContent = customSub || 'Pay once, keep forever. Zero ads, unlimited free Undos, no subscription.';
       updateHomeUI();
       document.getElementById('upgrade-modal').classList.remove('hidden');
     }
@@ -4044,16 +4451,24 @@
     function simulatePurchaseUpgrade() {
       setFounderUnlock(true);
       closeUpgradeModal();
-      showToast('Full Edition (£9.99) unlocked in prototype.');
+      showToast('Full Edition (£9.99) unlocked + 10 Solve Credits added!');
     }
 
     function setFounderUnlock(isUnlocked) {
       progress.fullUnlocked = !!isUnlocked;
+      if (progress.fullUnlocked && !progress.bonusCreditsGranted) {
+        progress.solveCredits = (progress.solveCredits || 0) + 10;
+        progress.bonusCreditsGranted = true;
+      }
       if (!progress.fullUnlocked) {
         const mItem = MUSIC_TRACKS.find(t => t.id === progress.musicTrack);
         if (mItem && !mItem.free) { progress.musicTrack = 'off'; stopMusicAudio(); }
-        const rItem = ROOM_TRACKS.find(r => r.id === progress.roomTrack);
-        if (rItem && !rItem.free) { progress.roomTrack = 'off'; stopRoomAudio(); }
+        const rItem = ROOM_OPTIONS.find(r => r.id === progress.activeRoom);
+        if (rItem && !rItem.free) {
+          progress.activeRoom = 'card_room';
+          applyRoomVisual('card_room');
+          if ((progress.roomVol || 0) > 0) startRoomAudio('card_room');
+        }
       }
       saveProgress();
       renderAudioDropdown();
@@ -4079,7 +4494,9 @@
     }
 
     function copyShareResult() {
-      const lbl = game.mode === 'campaign' ? `Deal ${game.dealIdx}` : 'Weave Practice';
+      const lbl = game.mode === 'campaign'
+        ? `Deal ${game.dealIdx}`
+        : (game.mode === 'daily' ? `Daily (${getTodayPrettyLabel()})` : 'Weave Practice');
       const txt = `Miss Milligan (${lbl}): ${game.moves} moves, ${formatTime(game.seconds)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard.'));
@@ -4115,6 +4532,7 @@
     window.addEventListener('orientationchange', () => { setTimeout(() => { syncCardMetrics(); renderAll(); }, 80); });
 
     syncCardMetrics();
+    applyRoomVisual(progress.activeRoom || 'card_room');
     updateHomeUI();
     renderAudioDropdown();
   </script>
