@@ -1916,73 +1916,64 @@
       box-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
     }
 
-    /* SLIDE-OUT TACTILE CALFSKIN LEDGER DRAWER (ZERO GLASSMORPHISM) */
+    /* CENTRED CALFSKIN MENU FOLIO (REPLACES SIDE DRAWER, ZERO GLASSMORPHISM) */
     .drawer-backdrop {
       position: fixed;
       top: 0; right: 0; bottom: 0; left: 0;
-      background: rgba(8, 6, 4, 0.56);
+      background: rgba(8, 6, 4, 0.78);
       z-index: 105;
-      opacity: 1;
-      transition: opacity 200ms ease;
     }
 
-    .drawer-backdrop.hidden {
-      display: none;
-    }
+    .drawer-backdrop.hidden { display: none; }
 
     .ledger-drawer {
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 356px;
-      max-width: 92vw;
-      background: linear-gradient(180deg, #211811 0%, #17110c 100%);
-      border-left: 2px solid #8a6a35;
-      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.82), inset 1px 0 0 rgba(255, 226, 166, 0.16);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 568px;
+      max-width: 94vw;
+      max-height: 88vh;
+      background: radial-gradient(ellipse at 50% 0%, #2c2016 0%, #1c140e 58%, #130d09 100%);
+      border: 1.5px solid #9c7b41;
+      border-radius: 5px;
+      box-shadow:
+        inset 0 0 0 5px #18110c,
+        inset 0 0 0 6px rgba(216, 184, 120, 0.24),
+        0 28px 72px rgba(0, 0, 0, 0.88);
       z-index: 110;
       color: #f3ead4;
       display: flex;
       flex-direction: column;
-      transform: translateX(0);
-      transition: transform 220ms ease;
     }
 
-    .ledger-drawer.hidden {
-      display: none;
-    }
+    .ledger-drawer.hidden { display: none; }
 
     .drawer-header {
-      padding: 16px 18px 12px;
-      border-bottom: 1px solid rgba(216, 184, 120, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-title {
-      font-family: Georgia, serif;
-      font-size: 17px;
-      color: #f4ebd6;
-      letter-spacing: 0.02em;
+      padding: 22px 26px 12px;
+      text-align: center;
+      position: relative;
     }
 
     .drawer-sub {
-      font-size: 10.5px;
-      color: rgba(235, 208, 142, 0.68);
+      font-size: 11px;
+      color: rgba(235, 208, 142, 0.7);
       margin-top: 2px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
 
     .drawer-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
       appearance: none;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 3px;
-      border: 1px solid rgba(216, 184, 120, 0.28);
+      border: 1px solid rgba(216, 184, 120, 0.34);
       background: rgba(255, 248, 232, 0.04);
       color: #ebd08e;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -1994,8 +1985,9 @@
     .drawer-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      border-bottom: 1px solid rgba(216, 184, 120, 0.22);
-      background: rgba(12, 9, 6, 0.4);
+      margin: 0 24px;
+      border-top: 1px solid rgba(216, 184, 120, 0.2);
+      border-bottom: 1px solid rgba(216, 184, 120, 0.2);
     }
 
     .drawer-tab {
@@ -2003,11 +1995,11 @@
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
-      padding: 11px 8px;
-      color: rgba(243, 234, 212, 0.62);
+      padding: 10px 8px;
+      color: rgba(243, 234, 212, 0.6);
       font-family: Georgia, serif;
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
@@ -2019,88 +2011,193 @@
     .drawer-tab:hover { color: #f4ebd6; }
 
     .drawer-tab.active {
-      color: #f3dea9;
-      border-bottom-color: #e2c47d;
+      color: #f4e2b4;
+      border-bottom-color: #d9b66b;
       background: rgba(235, 208, 142, 0.06);
     }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px 20px;
+      padding: 18px 26px 24px;
     }
 
     .drawer-pane.hidden { display: none; }
 
-    .drawer-action-btn {
+    .folio-game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .folio-card-btn {
+      appearance: none;
+      background: linear-gradient(180deg, #2b2016 0%, #1b140e 100%);
+      border: 1px solid rgba(196, 158, 88, 0.36);
+      border-radius: 4px;
+      padding: 15px 14px;
+      text-align: left;
+      color: #f4ebd6;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.14);
+      transition: border-color 140ms, background 140ms;
+    }
+
+    .folio-card-btn.wide {
+      grid-column: 1 / -1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      width: 100%;
-      appearance: none;
-      background: linear-gradient(180deg, rgba(255, 248, 232, 0.05) 0%, rgba(255, 248, 232, 0.02) 100%);
-      border: 1px solid rgba(216, 184, 120, 0.2);
-      border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      color: #f4ebd6;
-      text-align: left;
-      cursor: pointer;
-      transition: background 140ms, border-color 140ms;
     }
 
-    .drawer-action-btn:hover:not(:disabled) {
-      background: rgba(235, 208, 142, 0.11);
-      border-color: rgba(235, 208, 142, 0.45);
+    .folio-card-btn:hover:not(:disabled) {
+      border-color: #ebd08e;
+      background: linear-gradient(180deg, #36281b 0%, #231911 100%);
     }
 
-    .drawer-action-btn:disabled {
+    .folio-card-btn:disabled {
       opacity: 0.42;
       cursor: default;
     }
 
-    .drawer-action-btn.danger {
-      border-color: rgba(212, 114, 106, 0.34);
-      color: #f3c4bf;
+    .folio-card-btn.danger {
+      border-color: rgba(212, 114, 106, 0.38);
+      background: linear-gradient(180deg, #321d1a 0%, #1f1210 100%);
     }
 
-    .drawer-action-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      display: block;
+    .folio-card-btn.danger:hover:not(:disabled) {
+      border-color: #e68c84;
     }
 
-    .drawer-action-sub {
-      font-size: 10.5px;
-      color: rgba(243, 234, 212, 0.54);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .drawer-stat-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 14px;
-      padding: 10px 8px;
-      background: rgba(12, 9, 6, 0.46);
-      border: 1px solid rgba(216, 184, 120, 0.2);
-      border-radius: 4px;
-      text-align: center;
-    }
-
-    .drawer-stat-val {
+    .folio-card-title {
       font-family: Georgia, serif;
-      font-size: 16px;
-      color: #f3dea9;
+      font-size: 14.5px;
+      color: #f6ecd6;
+      display: block;
+      margin-bottom: 3px;
     }
 
-    .drawer-stat-lbl {
-      font-size: 9px;
-      letter-spacing: 0.1em;
+    .folio-card-btn.danger .folio-card-title { color: #f4c2bc; }
+
+    .folio-card-sub {
+      font-size: 11px;
+      color: rgba(232, 206, 148, 0.64);
+      display: block;
+      line-height: 1.35;
+    }
+
+    .folio-quiet-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: none;
+      border: none;
+      color: rgba(232, 206, 148, 0.74);
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 6px 0 0;
+      cursor: pointer;
+    }
+
+    .folio-quiet-link:hover { color: #f6ecd6; }
+
+    .folio-room-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .folio-room-card {
+      appearance: none;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1.5px solid rgba(196, 158, 88, 0.34);
+      background: #17110c;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: border-color 140ms, transform 130ms;
+    }
+
+    .folio-room-card:hover {
+      border-color: #ebd08e;
+      transform: translateY(-1px);
+    }
+
+    .folio-room-card.active {
+      border-color: #ebd08e;
+      box-shadow: 0 0 0 1px #ebd08e;
+    }
+
+    .folio-room-card.locked { opacity: 0.84; }
+
+    .folio-room-art {
+      height: 66px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .folio-room-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: rgba(243, 234, 212, 0.52);
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: #ebd08e;
+      color: #16100a;
+    }
+
+    .folio-room-lock {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 10px;
+      background: rgba(14, 10, 7, 0.72);
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .folio-room-meta {
+      padding: 7px 8px 8px;
+    }
+
+    .folio-room-name {
+      font-family: Georgia, serif;
+      font-size: 11.5px;
+      color: #f6ecd6;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .folio-room-sub {
+      font-size: 9.5px;
+      color: rgba(232, 206, 148, 0.56);
+      display: block;
       margin-top: 2px;
+    }
+
+    .folio-sound-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .drawer-body { padding: 14px 16px 18px; }
+      .drawer-tabs { margin: 0 14px; }
+      .folio-game-grid { grid-template-columns: 1fr; }
+      .folio-room-grid { grid-template-columns: 1fr 1fr; }
+      .folio-sound-cols { grid-template-columns: 1fr; gap: 10px; }
     }
 
     .founder-obj-row {
@@ -3275,6 +3372,8 @@
       <span class="brass-rivet"></span>
       <span>Moves <strong id="stat-moves">0</strong></span>
       <span>·</span>
+      <span><strong id="stat-found">0/104</strong></span>
+      <span>·</span>
       <span>Time <strong id="stat-time">00:00</strong></span>
       <span class="brass-rivet"></span>
     </div>
@@ -3499,15 +3598,13 @@
     </div>
   </div>
 
-  <!-- SLIDE-OUT TACTILE CALFSKIN LEDGER DRAWER (GAME, ROOM, SOUND) -->
+  <!-- CENTRED CALFSKIN MENU FOLIO (GAME, ROOM, SOUND) -->
   <div id="drawer-backdrop" class="drawer-backdrop hidden" onclick="closeLedgerDrawer()"></div>
   <aside id="ledger-drawer" class="ledger-drawer hidden" onclick="event.stopPropagation()">
     <div class="drawer-header">
-      <div>
-        <div class="drawer-title" id="drawer-room-title">The Card Room</div>
-        <div class="drawer-sub" id="drawer-deal-sub">Deal 1 · Free Edition</div>
-      </div>
-      <button type="button" class="drawer-close" onclick="closeLedgerDrawer()" aria-label="Close Ledger">✕</button>
+      <button type="button" class="drawer-close" onclick="closeLedgerDrawer()" aria-label="Close Menu">✕</button>
+      <img class="sheet-logo-hdr" src="logos/opt1_bar.png" alt="Miss Milligan" style="height:26px; margin-bottom:4px;" />
+      <div class="drawer-sub" id="drawer-deal-sub">Deal 1 · The Card Room</div>
     </div>
 
     <div class="drawer-tabs">
@@ -3519,73 +3616,32 @@
     </div>
 
     <div class="drawer-body">
-      <!-- TAB 1: GAME -->
+      <!-- TAB 1: GAME (CLEAN 3 CORE ACTIONS + RULES LINK) -->
       <div class="drawer-pane" id="dpane-game">
-        <div class="drawer-stat-strip">
-          <div>
-            <div class="drawer-stat-val" id="drawer-stat-moves">0</div>
-            <div class="drawer-stat-lbl">Moves</div>
-          </div>
-          <div>
-            <div class="drawer-stat-val" id="stat-found">0/104</div>
-            <div class="drawer-stat-lbl">Foundations</div>
-          </div>
-          <div>
-            <div class="drawer-stat-val" id="drawer-stat-time">00:00</div>
-            <div class="drawer-stat-lbl">Time</div>
-          </div>
+        <div class="folio-game-grid">
+          <button type="button" class="folio-card-btn" onclick="closeLedgerDrawer(); restartDeal();">
+            <span class="folio-card-title">Restart Deal</span>
+            <span class="folio-card-sub">Re-deal this exact shuffle from the beginning</span>
+          </button>
+
+          <button type="button" class="folio-card-btn danger" id="btn-resign" onclick="closeLedgerDrawer(); openResignModal();">
+            <span class="folio-card-title">Resign &amp; Save</span>
+            <span class="folio-card-sub">Record your best cards and revisit anytime later</span>
+          </button>
+
+          <button type="button" class="folio-card-btn wide" onclick="closeLedgerDrawer(); goHome();">
+            <span>
+              <span class="folio-card-title">Return to Title Portrait</span>
+              <span class="folio-card-sub">Your current hand stays saved where you left it</span>
+            </span>
+            <span style="color:#ebd08e; font-size:15px;">›</span>
+          </button>
         </div>
 
-        <button type="button" class="drawer-action-btn" onclick="closeLedgerDrawer(); openDealBook();">
-          <span>
-            <span class="drawer-action-title">The Deal Book</span>
-            <span class="drawer-action-sub" id="drawer-deals-sub">Choose a deal or revisit unfinished hands</span>
-          </span>
-          <span>›</span>
-        </button>
-
-        <button type="button" class="drawer-action-btn" onclick="closeLedgerDrawer(); launchDailyHand();">
-          <span>
-            <span class="drawer-action-title">Daily Miss Milligan</span>
-            <span class="drawer-action-sub" id="drawer-daily-sub">Today's shared hand</span>
-          </span>
-          <span>›</span>
-        </button>
-
-        <button type="button" class="drawer-action-btn" onclick="closeLedgerDrawer(); restartDeal();">
-          <span>
-            <span class="drawer-action-title">Restart This Deal</span>
-            <span class="drawer-action-sub">Re-deal the exact same cards from scratch</span>
-          </span>
-          <span>↺</span>
-        </button>
-
-        <button type="button" class="drawer-action-btn danger" id="btn-resign" onclick="closeLedgerDrawer(); openResignModal();">
-          <span>
-            <span class="drawer-action-title">Resign &amp; Save Progress</span>
-            <span class="drawer-action-sub">Record your best score and revisit later</span>
-          </span>
-          <span>⚑</span>
-        </button>
-
-        <button type="button" class="drawer-action-btn" onclick="closeLedgerDrawer(); launchWeavePractice();">
-          <span>
-            <span class="drawer-action-title">Practice The Weave</span>
-            <span class="drawer-action-sub">Short guided endgame to master weaving</span>
-          </span>
-          <span>›</span>
-        </button>
-
-        <button type="button" class="drawer-action-btn" onclick="closeLedgerDrawer(); goHome();">
-          <span>
-            <span class="drawer-action-title">Return to Title Portrait</span>
-            <span class="drawer-action-sub">Your current hand stays saved</span>
-          </span>
-          <span>⌂</span>
-        </button>
+        <button type="button" class="folio-quiet-link" onclick="closeLedgerDrawer(); openStoryModal();">About Miss Milligan &amp; Rules ›</button>
       </div>
 
-      <!-- TAB 2: ROOM & CARDS -->
+      <!-- TAB 2: ROOM & CARDS (VISUAL 5-TABLE GALLERY) -->
       <div class="drawer-pane hidden" id="dpane-room">
         <div class="audio-sec-head">
           <span class="audio-sec-title">Playing Cards</span>
@@ -3603,29 +3659,31 @@
         <div class="audio-sec-head">
           <span class="audio-sec-title">Edwardian Card Tables</span>
         </div>
-        <div class="audio-list" id="room-track-list"></div>
+        <div class="folio-room-grid" id="room-track-list"></div>
         <button type="button" id="room-upgrade-footer" class="menu-upgrade-btn hidden" onclick="closeLedgerDrawer(); openUpgradeModal('rooms_menu')">Unlock All 5 Rooms · £9.99</button>
       </div>
 
-      <!-- TAB 3: SOUND -->
+      <!-- TAB 3: SOUND (SIDE-BY-SIDE AMBIENCE & MUSIC + PLAY ALL PLAYLIST) -->
       <div class="drawer-pane hidden" id="dpane-sound">
-        <div class="audio-sec-head">
-          <span class="audio-sec-title">Room Ambience</span>
-          <span class="audio-sec-hint">Mix with any table</span>
+        <div class="folio-sound-cols">
+          <div>
+            <div class="audio-sec-head">
+              <span class="audio-sec-title">Room Ambience</span>
+            </div>
+            <div class="audio-list" id="ambience-track-list"></div>
+          </div>
+          <div>
+            <div class="audio-sec-head">
+              <span class="audio-sec-title">1890s Music</span>
+            </div>
+            <div class="audio-list" id="music-track-list"></div>
+          </div>
         </div>
-        <div class="audio-list" id="ambience-track-list"></div>
-
-        <div class="audio-divider"></div>
-
-        <div class="audio-sec-head">
-          <span class="audio-sec-title">1890s Music</span>
-        </div>
-        <div class="audio-list" id="music-track-list"></div>
 
         <div class="audio-divider"></div>
 
         <div class="audio-sfx-row">
-          <span>Card Sounds (Snaps &amp; Chimes)</span>
+          <span>Card Sounds (Paper &amp; Baize Foley)</span>
           <button id="btn-sfx-toggle" class="audio-sfx-toggle on" onclick="toggleSound()">On</button>
         </div>
         <button type="button" id="sound-upgrade-footer" class="menu-upgrade-btn hidden" onclick="closeLedgerDrawer(); openUpgradeModal('sound_menu')">Unlock Full Audio &amp; Rooms · £9.99</button>
@@ -5471,12 +5529,15 @@
       { id: 'express', name: 'Night Express Carriage', sub: 'Gentle Pullman rail rhythm', free: false }
     ];
 
+    const MUSIC_PLAYLIST_ORDER = ['elgar_salut', 'debussy_clair', 'elgar_nimrod', 'rach_adagio'];
+
     const MUSIC_TRACKS = [
-      { id: 'off', name: 'Music Off', sub: 'Silence or Room Ambience only', free: true },
-      { id: 'elgar_salut', name: 'Edwardian Parlour', sub: "Elgar: Salut d'Amour (1888)", free: true },
-      { id: 'debussy_clair', name: 'Clair de lune', sub: 'Debussy: Suite bergamasque (1890)', free: false },
-      { id: 'elgar_nimrod', name: 'Enigma: Nimrod', sub: 'Elgar: Enigma Variations (1899)', free: false },
-      { id: 'rach_adagio', name: 'Concerto No. 2: Adagio', sub: 'Rachmaninoff (1901)', free: false }
+      { id: 'off',           name: 'Music Off',         sub: '',                        free: true },
+      { id: 'playlist',      name: 'Play All',          sub: 'Continuous 1890s playlist',free: false },
+      { id: 'elgar_salut',   name: "Salut d'Amour",     sub: 'Elgar (1888)',            free: true },
+      { id: 'debussy_clair', name: 'Clair de lune',     sub: 'Debussy (1890)',          free: false },
+      { id: 'elgar_nimrod',  name: 'Enigma: Nimrod',    sub: 'Elgar (1899)',            free: false },
+      { id: 'rach_adagio',   name: 'Concerto No. 2',    sub: 'Rachmaninoff (1901)',     free: false }
     ];
 
     const audioEngine = {
@@ -5619,12 +5680,16 @@
       const ctx = getRawAudioCtx();
       if (!ctx) return;
 
-      const notes = MUSIC_MOTIFS[trackId] || MUSIC_MOTIFS.elgar_salut;
       audioEngine.musicStep = 0;
+      audioEngine.playlistIdx = 0;
 
       const playNote = () => {
         const vol = (progress.musicVol / 100) * 0.055;
         if (vol <= 0.001) return;
+        const activeId = (trackId === 'playlist')
+          ? MUSIC_PLAYLIST_ORDER[Math.floor(audioEngine.musicStep / 8) % MUSIC_PLAYLIST_ORDER.length]
+          : trackId;
+        const notes = MUSIC_MOTIFS[activeId] || MUSIC_MOTIFS.elgar_salut;
         const now = ctx.currentTime;
         const freq = notes[audioEngine.musicStep % notes.length];
         audioEngine.musicStep++;
@@ -5632,7 +5697,7 @@
         const osc = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
         const gain = ctx.createGain();
-        osc.type = (trackId === 'elgar_nimrod') ? 'triangle' : 'sine';
+        osc.type = (activeId === 'elgar_nimrod') ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime(freq, now);
         filter.type = 'lowpass';
         filter.frequency.value = 620;
@@ -5641,6 +5706,12 @@
         gain.gain.exponentialRampToValueAtTime(0.0005, now + 2.3);
         osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
         osc.start(now); osc.stop(now + 2.35);
+
+        if (trackId === 'playlist' && audioEngine.musicStep % 8 === 1) {
+          const curTrack = MUSIC_TRACKS.find(t => t.id === activeId);
+          const subEl = document.getElementById('playlist-now-sub');
+          if (subEl && curTrack) subEl.textContent = `Playing: ${curTrack.name}`;
+        }
       };
 
       playNote();
@@ -5787,15 +5858,9 @@
       if (tab) setDrawerTab(tab);
       renderRoomAndSoundMenus();
       const roomObj = ROOM_OPTIONS.find(r => r.id === (progress.activeRoom || 'card_room')) || ROOM_OPTIONS[0];
-      const titleEl = document.getElementById('drawer-room-title');
       const subEl = document.getElementById('drawer-deal-sub');
-      const dealsSub = document.getElementById('drawer-deals-sub');
-      const dailySub = document.getElementById('drawer-daily-sub');
-      if (titleEl) titleEl.textContent = roomObj.name;
       const dealTxt = game.mode === 'daily' ? 'Daily Hand' : (game.mode === 'weave' ? 'Weave Practice' : `Deal ${game.dealIdx}`);
-      if (subEl) subEl.textContent = `${dealTxt} · ${progress.fullUnlocked ? 'Full Edition' : 'Free Edition'}`;
-      if (dealsSub) dealsSub.textContent = progress.fullUnlocked ? '200 hand-verified deals & revisit history' : '5 free deals unlocked · upgrade for 200';
-      if (dailySub) dailySub.textContent = progress.fullUnlocked ? `Today's shared hand (${getTodayPrettyLabel()})` : 'Included in Full Edition (£9.99)';
+      if (subEl) subEl.textContent = `${dealTxt} · ${roomObj.name}`;
       updateStatsUI();
       document.getElementById('drawer-backdrop').classList.remove('hidden');
       document.getElementById('ledger-drawer').classList.remove('hidden');
@@ -5887,29 +5952,24 @@
       applyCardTheme(progress.cardTheme || 'classic');
 
       if (rList) {
-        let htmlOut = '';
-        let addedLockedHdr = false;
-        for (const r of ROOM_OPTIONS) {
+        rList.innerHTML = ROOM_OPTIONS.map(r => {
           const locked = !r.free && !unlocked;
-          if (locked && !addedLockedHdr) {
-            htmlOut += '<div class="audio-sub-divider">Full Edition Rooms</div>';
-            addedLockedHdr = true;
-          }
           const active = (progress.activeRoom || 'card_room') === r.id;
-          let right = '';
-          if (active) right = '<span class="audio-badge playing">Active</span>';
-          else if (locked) right = '<span class="audio-lock-ico" aria-label="Locked">🔒</span>';
-          htmlOut += `<button class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectRoom('${r.id}')">
-            <span class="audio-item-left">
-              <span class="room-swatch" style="background-image:url('${r.img}');"></span>
-              <span class="audio-item-main">
-                <span class="audio-item-name">${r.name}</span>
-                <span class="audio-item-sub">${r.sub}</span>
-              </span>
-            </span>${right}
+          const corner = active
+            ? '<span class="folio-room-pill">Active</span>'
+            : (locked ? '<span class="folio-room-lock" aria-label="Locked">🔒</span>' : '');
+          const shortSub = r.id === 'card_room' ? 'Green wool baize'
+            : (r.id === 'kitchen' ? 'Weathered dark oak'
+            : (r.id === 'conservatory' ? 'Slate-teal linen'
+            : (r.id === 'library' ? 'Oxblood tooled leather' : 'Pullman midnight navy')));
+          return `<button type="button" class="folio-room-card ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectRoom('${r.id}')">
+            <div class="folio-room-art" style="background-image:url('${r.img}');">${corner}</div>
+            <div class="folio-room-meta">
+              <span class="folio-room-name">${r.name}</span>
+              <span class="folio-room-sub">${shortSub}</span>
+            </div>
           </button>`;
-        }
-        rList.innerHTML = htmlOut;
+        }).join('');
       }
 
       if (aList) {
@@ -5920,10 +5980,9 @@
           let right = '';
           if (active && a.id !== 'off') right = '<span class="audio-badge playing">On</span>';
           else if (locked) right = '<span class="audio-lock-ico" aria-label="Locked">🔒</span>';
-          return `<button class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectAmbience('${a.id}')">
+          return `<button type="button" class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectAmbience('${a.id}')">
             <span class="audio-item-main">
               <span class="audio-item-name">${a.name}</span>
-              <span class="audio-item-sub">${a.sub}</span>
             </span>${right}
           </button>`;
         }).join('');
@@ -5934,12 +5993,14 @@
           const locked = !t.free && !unlocked;
           const active = (progress.musicTrack || 'off') === t.id;
           let right = '';
-          if (active && t.id !== 'off') right = '<span class="audio-badge playing">Playing</span>';
+          if (active && t.id !== 'off') right = '<span class="audio-badge playing">On</span>';
           else if (locked) right = '<span class="audio-lock-ico" aria-label="Locked">🔒</span>';
-          return `<button class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectMusicTrack('${t.id}')">
+          const subAttr = t.id === 'playlist' ? ' id="playlist-now-sub"' : '';
+          const subHtml = t.sub ? `<span class="audio-item-sub"${subAttr}>${t.sub}</span>` : '';
+          return `<button type="button" class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectMusicTrack('${t.id}')">
             <span class="audio-item-main">
               <span class="audio-item-name">${t.name}</span>
-              <span class="audio-item-sub">${t.sub}</span>
+              ${subHtml}
             </span>${right}
           </button>`;
         }).join('');
