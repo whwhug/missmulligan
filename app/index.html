@@ -2482,9 +2482,9 @@
       letter-spacing: 0.1em;
     }
 
-    /* DEAL BOOK & DAILY MISS MILLIGAN BANNER */
+    /* DEAL BOOK: HEIRLOOM MINIATURE PLAYING CARDS & FANNED DAILY BANNER */
     .deal-book-sheet {
-      max-width: 680px;
+      max-width: 700px;
       width: 96vw;
       max-height: 88vh;
       overflow-y: auto;
@@ -2520,7 +2520,54 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .daily-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .daily-fan {
+      position: relative;
+      width: 44px;
+      height: 50px;
+      flex-shrink: 0;
+    }
+
+    .daily-mini-card {
+      position: absolute;
+      width: 32px;
+      height: 44px;
+      border-radius: 3px;
+      background: linear-gradient(165deg, #faf4e6 0%, #eadec5 100%);
+      border: 1px solid rgba(74, 56, 30, 0.45);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      color: #1f1914;
+    }
+
+    .daily-mini-card.back-c {
+      left: 0;
+      top: 4px;
+      transform: rotate(-11deg);
+      color: #a8202a;
+    }
+
+    .daily-mini-card.front-c {
+      left: 11px;
+      top: 2px;
+      transform: rotate(7deg);
+      color: #1c1814;
     }
 
     .daily-card-kicker {
@@ -2596,92 +2643,216 @@
     .deal-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      grid-gap: 8px;
-      gap: 8px;
+      grid-gap: 11px;
+      gap: 11px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 560px) {
-      .deal-grid { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 580px) {
+      .deal-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     }
 
+    /* Miniature Playing-Card Deal Tile (Face-Up Vintage Ivory vs Face-Down Lattice Back) */
     .deal-tile {
       appearance: none;
-      background: linear-gradient(180deg, #271e15 0%, #1a130d 100%);
-      border: 1px solid rgba(196, 158, 88, 0.3);
-      border-radius: 4px;
-      padding: 9px 6px;
+      position: relative;
+      background: linear-gradient(162deg, #f8f2e4 0%, #eadec5 100%);
+      border: 1px solid #b59760;
+      border-radius: 6px;
+      padding: 8px 6px 7px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-height: 76px;
-      transition: transform 120ms, border-color 140ms, background 140ms;
+      justify-content: space-between;
+      min-height: 122px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(250, 244, 230, 0.7), inset 0 0 0 4px rgba(154, 122, 64, 0.25);
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms, border-color 150ms;
+      overflow: hidden;
     }
 
     .deal-tile:hover {
+      transform: translateY(-3px);
       border-color: #ebd08e;
-      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.62), inset 0 0 0 3px rgba(250, 244, 230, 0.8), inset 0 0 0 4px rgba(186, 146, 70, 0.4);
     }
 
     .deal-tile.current {
-      box-shadow: 0 0 0 1.5px #ebd08e;
+      box-shadow: 0 0 0 2px #ebd08e, 0 8px 20px rgba(0, 0, 0, 0.65);
       border-color: #ebd08e;
     }
 
-    .deal-tile.won {
-      background: linear-gradient(180deg, #19412e 0%, #112c20 100%);
-      border-color: #70b388;
+    .deal-card-corner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      color: #241c14;
+      padding: 0 2px;
     }
 
-    .deal-tile.attempted {
-      background: linear-gradient(180deg, #3a2915 0%, #261a0c 100%);
-      border-color: #cf9c43;
+    .deal-card-corner.red { color: #a8202a; }
+
+    .deal-card-corner .lead-sig {
+      font-size: 9.5px;
+      opacity: 0.78;
+      letter-spacing: -0.02em;
     }
 
-    .deal-tile.paused {
-      background: linear-gradient(180deg, #1b2c3a 0%, #121f29 100%);
-      border-color: #6f9ab8;
-    }
-
-    .deal-tile.locked {
-      background: rgba(16, 12, 8, 0.55);
-      border-color: rgba(196, 158, 88, 0.16);
-      opacity: 0.7;
+    .deal-card-center {
+      width: 78%;
+      border: 1px solid rgba(138, 108, 56, 0.34);
+      border-radius: 3px;
+      padding: 6px 2px 5px;
+      margin: 4px 0;
+      background: rgba(255, 252, 244, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .deal-tile-num {
       font-family: Georgia, serif;
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 700;
-      color: #f6ecd6;
-      line-height: 1.1;
-    }
-
-    .deal-tile.locked .deal-tile-num {
-      color: rgba(246, 236, 214, 0.58);
+      color: #1f1710;
+      line-height: 1;
     }
 
     .deal-tile-status {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-top: 4px;
-      color: rgba(232, 206, 148, 0.62);
+      margin-top: 3px;
+      color: #705836;
     }
 
-    .deal-tile.won .deal-tile-status { color: #9de0b5; }
-    .deal-tile.attempted .deal-tile-status { color: #f0c26b; }
-    .deal-tile.paused .deal-tile-status { color: #9cc8e6; }
-
     .deal-tile-meta {
-      font-size: 10px;
-      color: rgba(240, 229, 206, 0.64);
-      margin-top: 2px;
+      width: 100%;
+      font-size: 9px;
+      color: #5e4b32;
       font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      min-height: 11px;
+    }
+
+    /* Won Deal: Gilded Emerald & Gold Honour Playing Card */
+    .deal-tile.won {
+      background: linear-gradient(158deg, #1b4b35 0%, #0f2e20 100%);
+      border-color: #d4b064;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 0 0 3px #123324, inset 0 0 0 4px rgba(235, 208, 142, 0.42);
+    }
+
+    .deal-tile.won .deal-card-corner { color: #ebd08e; }
+    .deal-tile.won .deal-card-center { border-color: rgba(235, 208, 142, 0.42); background: rgba(10, 28, 19, 0.35); }
+    .deal-tile.won .deal-tile-num { color: #faf1da; }
+    .deal-tile.won .deal-tile-status { color: #9de0b5; }
+    .deal-tile.won .deal-tile-meta { color: rgba(240, 229, 206, 0.78); }
+
+    /* Unfinished / Revisit: Antique Parchment Card with Crimson Bookmark Ribbon */
+    .deal-tile.attempted {
+      background: linear-gradient(162deg, #f5e6c8 0%, #e4cd9e 100%);
+      border-color: #c28e3a;
+    }
+
+    .deal-tile.attempted::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 14px;
+      background: linear-gradient(180deg, #9c2329 0%, #6d1217 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .deal-tile.attempted .deal-tile-status { color: #8c4a0e; }
+
+    /* In-Progress / Resume: Parchment Card with Navy Ribbon */
+    .deal-tile.paused::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 14px;
+      background: linear-gradient(180deg, #275175 0%, #16344f 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    }
+
+    .deal-tile.paused .deal-tile-status { color: #204c70; }
+
+    /* Locked Deals (6 to 25): Sealed Face-Down Miss Milligan Burgundy Lattice Card Backs! */
+    .deal-tile.locked {
+      background:
+        repeating-linear-gradient(45deg, rgba(216, 184, 120, 0.13) 0px, rgba(216, 184, 120, 0.13) 1.5px, transparent 1.5px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(216, 184, 120, 0.13) 0px, rgba(216, 184, 120, 0.13) 1.5px, transparent 1.5px, transparent 6px),
+        linear-gradient(155deg, #4f1720 0%, #2a0a10 100%);
+      border-color: rgba(216, 184, 120, 0.44);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 0 4px #310d13, inset 0 0 0 5px rgba(216, 184, 120, 0.34);
+      opacity: 0.92;
+      justify-content: center;
+    }
+
+    .deal-tile.locked:hover {
+      border-color: #ebd08e;
+      opacity: 1;
+    }
+
+    .deal-tile.locked .deal-sealed-medallion {
+      width: 44px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, #3a1118 0%, #20070c 100%);
+      border: 1px solid rgba(226, 192, 122, 0.58);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .deal-tile.locked .deal-tile-num {
+      font-size: 16px;
+      color: #edd49b;
+    }
+
+    .deal-tile.locked .deal-sealed-lock {
+      font-size: 9px;
+      opacity: 0.72;
+      margin-top: 2px;
+    }
+
+    /* TACTILE CARD FLIGHT LAYER & DRAG VELOCITY TILT */
+    #flight-layer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      pointer-events: none;
+      z-index: 9990;
+      overflow: hidden;
+    }
+
+    .flying-stack {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    #drag-ghost {
+      transform-origin: 50% 20%;
+      transition: transform 65ms linear;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.56));
     }
 
     .chapter-banner {
@@ -3203,10 +3374,16 @@
       <div class="deal-book-stats" id="deal-book-stats">0 Won · 0 Unfinished · 5 Free Deals (200 in Full Edition)</div>
 
       <div class="daily-card">
-        <div>
-          <div class="daily-card-kicker" id="daily-kicker">Daily Miss Milligan · Today</div>
-          <div class="daily-card-title serif" id="daily-title">Today's Shared Hand</div>
-          <div class="daily-card-sub" id="daily-sub">Everyone plays the exact same deal today · Apple Game Center Leaderboard</div>
+        <div class="daily-card-left">
+          <div class="daily-fan" aria-hidden="true">
+            <div class="daily-mini-card back-c">K<span style="font-size:10px;margin-top:2px;">♥</span></div>
+            <div class="daily-mini-card front-c">A<span style="font-size:10px;margin-top:2px;">♠</span></div>
+          </div>
+          <div>
+            <div class="daily-card-kicker" id="daily-kicker">Daily Miss Milligan · Today</div>
+            <div class="daily-card-title serif" id="daily-title">Today's Shared Hand</div>
+            <div class="daily-card-sub" id="daily-sub">Everyone plays the exact same deal today · Apple Game Center Leaderboard</div>
+          </div>
         </div>
         <button class="daily-play-btn" id="daily-play-btn" onclick="launchDailyHandFromBook()">Play Today's Hand</button>
       </div>
@@ -3521,7 +3698,8 @@
     </div>
   </div>
 
-  <!-- CONFETTI CONTAINER -->
+  <!-- CONFETTI CONTAINER & NON-BLOCKING CARD FLIGHT LAYER -->
+  <div id="flight-layer"></div>
   <div id="confetti-layer" class="confetti-layer"></div>
 
   <script>
@@ -3833,52 +4011,146 @@
       return audioCtx;
     }
 
-    function playSnapSound(pitch = 220, duration = 0.045, gainVal = 0.1) {
+    let foleyNoiseBuf = null;
+    function getFoleyNoise(ctx) {
+      if (foleyNoiseBuf && foleyNoiseBuf.sampleRate === ctx.sampleRate) return foleyNoiseBuf;
+      const len = Math.floor(ctx.sampleRate * 0.25);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.86 * b0 + w * 0.14;
+        b1 = 0.65 * b1 + w * 0.35;
+        data[i] = (w * 0.55 + b1 * 0.35 + b0 * 0.2);
+      }
+      foleyNoiseBuf = buf;
+      return buf;
+    }
+
+    function playCardPickup() {
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(pitch, now);
-      osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + duration);
-      gain.gain.setValueAtTime(gainVal, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + duration);
+      const jitter = 0.92 + Math.random() * 0.16;
+      const src = ctx.createBufferSource();
+      src.buffer = getFoleyNoise(ctx);
+      src.playbackRate.value = jitter;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.setValueAtTime(2400 * jitter, now);
+      hp.Q.value = 1.1;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0008, now);
+      g.gain.linearRampToValueAtTime(0.042 * (0.9 + Math.random() * 0.2), now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0006, now + 0.032);
+      src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+      src.start(now, Math.random() * 0.12, 0.04);
+    }
+
+    function playCardPlace(emphasis = 1.0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const jitter = 0.93 + Math.random() * 0.14;
+      const volScale = emphasis * (0.9 + Math.random() * 0.2);
+
+      // Layer 1: Warm wool-baize thud
+      const thud = ctx.createBufferSource();
+      thud.buffer = getFoleyNoise(ctx);
+      thud.playbackRate.value = 0.72 * jitter;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(240 * jitter, now);
+      const tg = ctx.createGain();
+      tg.gain.setValueAtTime(0.001, now);
+      tg.gain.linearRampToValueAtTime(0.14 * volScale, now + 0.005);
+      tg.gain.exponentialRampToValueAtTime(0.0008, now + 0.052);
+      thud.connect(lp); lp.connect(tg); tg.connect(ctx.destination);
+      thud.start(now, Math.random() * 0.1, 0.06);
+
+      // Layer 2: Crisp linen cardstock edge snap
+      const snap = ctx.createBufferSource();
+      snap.buffer = getFoleyNoise(ctx);
+      snap.playbackRate.value = 1.15 * jitter;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1950 * jitter, now);
+      bp.Q.value = 0.9;
+      const sg = ctx.createGain();
+      sg.gain.setValueAtTime(0.001, now);
+      sg.gain.linearRampToValueAtTime(0.075 * volScale, now + 0.003);
+      sg.gain.exponentialRampToValueAtTime(0.0006, now + 0.024);
+      snap.connect(bp); bp.connect(sg); sg.connect(ctx.destination);
+      snap.start(now, Math.random() * 0.12, 0.03);
+    }
+
+    function playSnapSound(pitch = 220, duration = 0.045, gainVal = 0.1) {
+      playCardPlace(Math.min(1.2, Math.max(0.55, gainVal * 9.5)));
+    }
+
+    function playDealFlick(idx) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const pitchShift = 0.94 + (idx * 0.015) + (Math.random() * 0.08 - 0.04);
+      const src = ctx.createBufferSource();
+      src.buffer = getFoleyNoise(ctx);
+      src.playbackRate.value = 1.05 * pitchShift;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1650 * pitchShift, now);
+      bp.Q.value = 0.75;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.085 * (0.9 + Math.random() * 0.2), now + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0006, now + 0.034);
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+      src.start(now, Math.random() * 0.12, 0.045);
     }
 
     function playDealRiffle() {
-      for (let i = 0; i < 8; i++) setTimeout(() => playSnapSound(280 + i * 16, 0.03, 0.06), i * 28);
+      for (let i = 0; i < 8; i++) setTimeout(() => playDealFlick(i), i * 38);
     }
 
     function playFoundationChime(rank) {
+      playCardPlace(0.75);
       const ctx = getAudioCtx();
       if (!ctx) return;
+      const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 987.77, 1046.50, 1174.66];
+      const freq = scale[Math.max(0, Math.min(scale.length - 1, (rank || 1) - 1))];
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
+      const filt = ctx.createBiquadFilter();
       const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(392 * Math.pow(2, (rank - 1) / 12), now);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.19);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      filt.type = 'lowpass';
+      filt.frequency.setValueAtTime(1450, now);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(0.052, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0006, now + 0.34);
+      osc.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.36);
     }
 
     function playWeaveChord() {
       const ctx = getAudioCtx();
       if (!ctx) return;
-      [392.0, 493.88, 587.33, 783.99].forEach((freq, i) => {
-        const now = ctx.currentTime + i * 0.07;
+      [293.66, 369.99, 440.00, 587.33].forEach((freq, i) => {
+        const now = ctx.currentTime + i * 0.065;
         const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
         const gain = ctx.createGain();
-        osc.type = 'sine';
+        osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.52);
+        filt.type = 'lowpass';
+        filt.frequency.value = 950;
+        gain.gain.setValueAtTime(0.0008, now);
+        gain.gain.linearRampToValueAtTime(0.05, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0006, now + 0.58);
+        osc.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.6);
       });
     }
 
@@ -4254,11 +4526,97 @@
       return selected.source === 'weave' ? game.weave.slice() : game.tableau[selected.col].slice(selected.index);
     }
 
+    let lastDropOriginRect = null;
+
+    function captureSourceRect(from) {
+      if (lastDropOriginRect) {
+        const r = lastDropOriginRect;
+        lastDropOriginRect = null;
+        return { rect: r, fromDrag: true };
+      }
+      if (!from) return null;
+      let el = null;
+      if (from.source === 'weave') {
+        el = document.querySelector('#weave-box .card');
+      } else if (from.source === 'tableau') {
+        const colEl = document.querySelector(`.tableau-col[data-col-idx="${from.col}"]`);
+        if (colEl) {
+          const cards = colEl.querySelectorAll('.card');
+          el = cards[from.index] || cards[cards.length - 1];
+        }
+      }
+      return el ? { rect: el.getBoundingClientRect(), fromDrag: false } : null;
+    }
+
+    function launchCardFlight(cards, fromRect, destEls, opts) {
+      if (!fromRect || !destEls || !destEls.length) return;
+      const layer = document.getElementById('flight-layer');
+      if (!layer) return;
+      const firstDest = destEls[0];
+      const toRect = firstDest.getBoundingClientRect();
+      if (!toRect.width || !toRect.height) return;
+
+      const dx = fromRect.left - toRect.left;
+      const dy = fromRect.top - toRect.top;
+      if (Math.hypot(dx, dy) < 2) return;
+
+      const duration = (opts && opts.duration) || 165;
+      const delay = (opts && opts.delay) || 0;
+      const startRot = (opts && opts.rot) || 0;
+      const liftScale = (opts && opts.scale) || 1.035;
+
+      // Temporarily conceal destination card(s) until clone settles
+      destEls.forEach(el => { el.style.visibility = 'hidden'; });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'flying-stack';
+      wrap.style.left = toRect.left + 'px';
+      wrap.style.top = toRect.top + 'px';
+      wrap.style.width = toRect.width + 'px';
+      wrap.style.height = toRect.height + 'px';
+      wrap.style.filter = 'drop-shadow(0 12px 22px rgba(0, 0, 0, 0.52))';
+
+      const stepY = destEls.length > 1
+        ? (destEls[1].getBoundingClientRect().top - toRect.top)
+        : 24;
+
+      cards.forEach((card, i) => {
+        const clone = createCardElement(card, { movable: false });
+        clone.style.position = 'absolute';
+        clone.style.left = '0px';
+        clone.style.top = (i * stepY) + 'px';
+        clone.style.width = toRect.width + 'px';
+        clone.style.height = toRect.height + 'px';
+        clone.style.zIndex = i + 1;
+        wrap.appendChild(clone);
+      });
+
+      wrap.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${liftScale}) rotate(${startRot}deg)`;
+      wrap.style.opacity = delay > 0 ? '0' : '1';
+      layer.appendChild(wrap);
+
+      const startAnim = () => {
+        wrap.style.opacity = '1';
+        wrap.getBoundingClientRect(); // force layout flush
+        wrap.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), filter ${duration}ms ease-out`;
+        wrap.style.transform = 'translate3d(0px, 0px, 0) scale(1) rotate(0deg)';
+        wrap.style.filter = 'drop-shadow(0 3px 8px rgba(0, 0, 0, 0.34))';
+        setTimeout(() => {
+          destEls.forEach(el => { el.style.visibility = ''; });
+          if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        }, duration + 18);
+      };
+
+      if (delay > 0) setTimeout(startAnim, delay);
+      else requestAnimationFrame(startAnim);
+    }
+
     function executeMoveToColumn(from, targetCol) {
       if (from.source === 'tableau' && from.col === targetCol) return false;
       const moving = from.source === 'weave' ? game.weave.slice() : game.tableau[from.col].slice(from.index);
       if (!canPlaceOnColumn(moving, targetCol)) return false;
 
+      const origin = captureSourceRect(from);
       const cameFromWeave = from.source === 'weave';
       pushHistory();
       if (cameFromWeave) game.weave = [];
@@ -4266,8 +4624,21 @@
       game.tableau[targetCol].push(...moving);
       game.moves++;
       selected = null; hintHighlight = null;
-      playSnapSound(240);
+      playCardPlace(1.0);
       renderAll();
+
+      if (origin && origin.rect) {
+        const colEl = document.querySelector(`.tableau-col[data-col-idx="${targetCol}"]`);
+        if (colEl) {
+          const allCards = Array.from(colEl.querySelectorAll('.card'));
+          const destEls = allCards.slice(-moving.length);
+          launchCardFlight(moving, origin.rect, destEls, {
+            duration: origin.fromDrag ? 85 : 165,
+            scale: origin.fromDrag ? 1.02 : 1.04
+          });
+        }
+      }
+
       onCoachEvent(cameFromWeave ? 'weave_out' : 'tableau_move');
       checkWinAndAutoComplete();
       return true;
@@ -4277,6 +4648,7 @@
       const moving = from.source === 'weave' ? game.weave.slice() : game.tableau[from.col].slice(from.index);
       if (moving.length !== 1 || !canPlaceOnFoundation(moving[0], fIdx)) return false;
 
+      const origin = captureSourceRect(from);
       const cameFromWeave = from.source === 'weave';
       pushHistory();
       if (cameFromWeave) game.weave = [];
@@ -4286,6 +4658,17 @@
       selected = null; hintHighlight = null;
       playFoundationChime(moving[0].rank);
       renderAll();
+
+      if (origin && origin.rect) {
+        const slotEl = document.querySelector(`[data-foundation-idx="${fIdx}"] .card`);
+        if (slotEl) {
+          launchCardFlight(moving, origin.rect, [slotEl], {
+            duration: origin.fromDrag ? 95 : 175,
+            scale: 1.05
+          });
+        }
+      }
+
       onCoachEvent(cameFromWeave ? 'weave_out' : 'foundation_move');
       checkWinAndAutoComplete();
       return true;
@@ -4296,13 +4679,25 @@
       const moving = game.tableau[from.col].slice(from.index);
       if (!canPlaceInWeave(moving)) return false;
 
+      const origin = captureSourceRect(from);
       pushHistory();
       game.tableau[from.col].splice(from.index);
       game.weave = moving;
       game.moves++; game.weaveUses++;
       selected = null; hintHighlight = null;
-      playSnapSound(310, 0.055, 0.11);
+      playCardPlace(1.1);
       renderAll();
+
+      if (origin && origin.rect) {
+        const weaveCards = Array.from(document.querySelectorAll('#weave-box .card'));
+        if (weaveCards.length) {
+          launchCardFlight(moving, origin.rect, weaveCards, {
+            duration: origin.fromDrag ? 90 : 170,
+            scale: 1.04
+          });
+        }
+      }
+
       onCoachEvent('weave_in');
       return true;
     }
@@ -4313,19 +4708,46 @@
         showToast('The Stock is empty. Use The Weave.');
         return;
       }
+      const stockEl = document.getElementById('stock-pile');
+      const stockRect = stockEl ? stockEl.getBoundingClientRect() : null;
+
       pushHistory();
-      for (let i = 0; i < 8; i++) if (game.stock.length > 0) game.tableau[i].push(game.stock.pop());
+      const dealt = [];
+      for (let i = 0; i < 8; i++) {
+        if (game.stock.length > 0) {
+          const c = game.stock.pop();
+          game.tableau[i].push(c);
+          dealt.push({ col: i, card: c });
+        }
+      }
       game.moves++;
       selected = null; hintHighlight = null;
-      playDealRiffle();
       renderAll();
+
+      // Staggered 38ms physical flick across Columns 1 to 8!
+      dealt.forEach((item, idx) => {
+        setTimeout(() => playDealFlick(idx), idx * 38);
+        if (stockRect) {
+          const colEl = document.querySelector(`.tableau-col[data-col-idx="${item.col}"]`);
+          const colCards = colEl ? colEl.querySelectorAll('.card') : null;
+          const destEl = colCards && colCards.length ? colCards[colCards.length - 1] : null;
+          if (destEl) {
+            launchCardFlight([item.card], stockRect, [destEl], {
+              duration: 190,
+              delay: idx * 38,
+              rot: -5 + (idx * 0.45),
+              scale: 1.03
+            });
+          }
+        }
+      });
 
       if (game.stock.length === 0) {
         trackEvent('weave_opened', { deal_number: game.dealIdx, moves: game.moves });
         setTimeout(() => {
           playWeaveChord();
           onCoachEvent('weave_unlocked');
-        }, 260);
+        }, 360);
       } else {
         onCoachEvent('stock_deal');
       }
@@ -4344,7 +4766,7 @@
       game.undosUsed++;
       game.won = false;
       selected = null; hintHighlight = null;
-      playSnapSound(170, 0.04, 0.08);
+      playCardPlace(0.7);
       renderAll();
     }
 
@@ -4635,20 +5057,29 @@
       }
       if (dragState.dragging) {
         const ghost = document.getElementById('drag-ghost');
+        const vx = coords.x - (dragState.lastX !== undefined ? dragState.lastX : coords.x);
+        dragState.lastX = coords.x;
+        const targetTilt = Math.max(-5.2, Math.min(5.2, vx * 0.32));
+        dragState.tilt = ((dragState.tilt || 0) * 0.62) + (targetTilt * 0.38);
         ghost.style.left = (coords.x - dragState.offsetX) + 'px';
         ghost.style.top = (coords.y - dragState.offsetY) + 'px';
+        ghost.style.transform = `scale(1.035) rotate(${dragState.tilt.toFixed(2)}deg)`;
       }
     }
 
     function startDragVisuals() {
+      playCardPickup();
       const ghost = document.getElementById('drag-ghost');
       ghost.innerHTML = '';
+      dragState.lastX = dragState.startX;
+      dragState.tilt = 0;
       dragState.cards.forEach((card, i) => {
         const el = createCardElement(card, { movable: false });
         el.style.top = (i * 24) + 'px';
         el.style.zIndex = i + 1;
         ghost.appendChild(el);
       });
+      ghost.style.transform = 'scale(1.035) rotate(0deg)';
       ghost.style.display = 'block';
       renderAll();
     }
@@ -4675,7 +5106,9 @@
       dragState = null;
 
       const ghost = document.getElementById('drag-ghost');
+      lastDropOriginRect = currentDrag.dragging ? ghost.getBoundingClientRect() : null;
       ghost.style.display = 'none';
+      ghost.style.transform = '';
       ghost.innerHTML = '';
 
       if (currentDrag.dragging) {
@@ -4894,7 +5327,14 @@
         stockEl.innerHTML = '<span>Empty</span>';
       } else {
         stockEl.className = 'stock-pile';
-        stockEl.innerHTML = `<div class="card-back-art"><div class="card-back-inner"><span class="stock-count">${game.stock.length}</span></div></div>`;
+        const layers = Math.max(1, Math.min(6, Math.ceil(dealsLeft / 2)));
+        const edges = [];
+        for (let l = 1; l <= layers; l++) {
+          edges.push(`0 ${l * 1.4}px 0 ${l % 2 === 1 ? '#e2d5b8' : '#b7a685'}`);
+        }
+        edges.push(`0 ${layers * 1.6 + 6}px 14px rgba(0, 0, 0, 0.56)`);
+        const liftY = -Math.round(layers * 0.7);
+        stockEl.innerHTML = `<div class="card-back-art" style="transform:translateY(${liftY}px); box-shadow:${edges.join(', ')};"><div class="card-back-inner"><span class="stock-count">${game.stock.length}</span></div></div>`;
       }
 
       /* FOUNDATIONS */
@@ -5731,6 +6171,16 @@
       const grid = document.getElementById('deal-grid');
       grid.innerHTML = '';
 
+      window._dealLeadCache = window._dealLeadCache || {};
+      const getDealLead = (d) => {
+        if (!window._dealLeadCache[d]) {
+          const dk = shuffleDeck(createDoubleDeck(), getDealSeed(d));
+          const c = dk[dk.length - 1];
+          window._dealLeadCache[d] = { rank: RANK_LABELS[c.rank], suit: c.suit, red: isRedSuit(c.suit) };
+        }
+        return window._dealLeadCache[d];
+      };
+
       let rendered = 0;
       for (let d = 1; d <= TOTAL_DEALS; d++) {
         const key = String(d);
@@ -5753,28 +6203,43 @@
         else if (att) cls += ' attempted';
         tile.className = cls;
 
-        let status = 'Unplayed';
-        let meta = '';
         if (locked) {
-          status = '🔒';
-          meta = 'Full Edition';
-        } else if (won) {
-          status = won.purist ? '★ Purist' : 'Won';
-          meta = `${won.moves}m · ${formatTime(won.seconds)}`;
-        } else if (paused) {
-          const pc = paused.foundations.reduce((s, f) => s + f.length, 0);
-          status = 'Resume';
-          meta = `${pc}/104 · ${formatTime(paused.seconds || 0)}`;
-        } else if (att) {
-          status = 'Revisit';
-          meta = `${att.bestCards}/104 · ${formatTime(att.lastTime || 0)}`;
-        }
+          tile.innerHTML = `
+            <div class="deal-sealed-medallion">
+              <span class="deal-tile-num">${d}</span>
+              <span class="deal-sealed-lock" aria-label="Locked">🔒</span>
+            </div>
+          `;
+        } else {
+          const lead = getDealLead(d);
+          let status = 'Play';
+          let meta = '';
+          if (won) {
+            status = won.purist ? '★ Purist' : 'Won';
+            meta = `${won.moves}m · ${formatTime(won.seconds)}`;
+          } else if (paused) {
+            const pc = paused.foundations.reduce((s, f) => s + f.length, 0);
+            status = 'Resume';
+            meta = `${pc}/104`;
+          } else if (att) {
+            status = 'Revisit';
+            meta = `${att.bestCards}/104`;
+          } else if (game.mode === 'campaign' && game.dealIdx === d) {
+            status = 'Active';
+          }
 
-        tile.innerHTML = `
-          <span class="deal-tile-num">${d}</span>
-          <span class="deal-tile-status">${status}</span>
-          <span class="deal-tile-meta">${meta}</span>
-        `;
+          tile.innerHTML = `
+            <span class="deal-card-corner ${lead.red ? 'red' : ''}">
+              <span>${lead.suit}</span>
+              <span class="lead-sig">${lead.rank}${lead.suit}</span>
+            </span>
+            <span class="deal-card-center">
+              <span class="deal-tile-num">${d}</span>
+              <span class="deal-tile-status">${status}</span>
+            </span>
+            <span class="deal-tile-meta">${meta}</span>
+          `;
+        }
         tile.onclick = () => selectDealFromBook(d, locked);
         grid.appendChild(tile);
       }
