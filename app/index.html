@@ -1551,9 +1551,9 @@
     }
 
     .card-theme-btn.active {
-      background: rgba(23, 62, 45, 0.75);
-      border-color: #e2c47d;
-      color: #faf3e3;
+      background: rgba(22, 54, 39, 0.62);
+      border-color: rgba(196, 168, 108, 0.58);
+      color: #f4ebd6;
     }
 
     .card-chip-dot {
@@ -1614,8 +1614,8 @@
     }
 
     .audio-item.active {
-      background: rgba(23, 62, 45, 0.72);
-      border-color: #e2c47d;
+      background: rgba(22, 54, 39, 0.62);
+      border-color: rgba(196, 168, 108, 0.58);
     }
 
     .audio-item.locked {
@@ -1667,26 +1667,87 @@
 
     .audio-badge {
       font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 3px;
+      color: rgba(242, 232, 208, 0.84);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .audio-badge.playing {
-      color: #16120c;
-      background: #ebd08e;
-      border: 1px solid #ebd08e;
+      color: #e9dec4;
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+      font-size: 12px;
+      letter-spacing: 0;
     }
 
     .audio-lock-ico {
-      font-size: 11px;
-      opacity: 0.65;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(206, 182, 134, 0.56);
       padding-left: 6px;
       flex-shrink: 0;
+    }
+
+    .ico-svg {
+      display: inline-block;
+      vertical-align: -1.5px;
+      flex-shrink: 0;
+    }
+
+    /* 1890 PRINTED PLAYING-CARD TYPOGRAPHY & VICTORIAN COURT CARTOUCHE */
+    .card-rank {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-bot-row {
+      font-family: Georgia, "Times New Roman", serif;
+      transform: rotate(180deg);
+      justify-content: flex-start;
+      opacity: 0.48;
+    }
+
+    .card-center-pip.court {
+      font-family: Georgia, "Times New Roman", serif;
+      border: 1px solid rgba(126, 98, 54, 0.34);
+      border-radius: 1px;
+      box-shadow: inset 0 0 0 2px rgba(250, 244, 232, 0.25), inset 0 0 0 3px rgba(126, 98, 54, 0.14);
+      padding: 4px 0;
+      background: rgba(154, 122, 68, 0.04);
+      letter-spacing: 0.03em;
+    }
+
+    body[data-cards="night"] .card-center-pip.court {
+      border-color: rgba(206, 180, 126, 0.26);
+      box-shadow: inset 0 0 0 2px rgba(28, 31, 29, 0.6), inset 0 0 0 3px rgba(206, 180, 126, 0.11);
+      background: rgba(216, 188, 130, 0.03);
+    }
+
+    body[data-cards="night"] .card.selected {
+      border-color: rgba(212, 186, 128, 0.78);
+      box-shadow: 0 0 0 1px rgba(212, 186, 128, 0.72), 0 8px 20px rgba(0, 0, 0, 0.68);
+    }
+
+    .card.selected {
+      border-color: rgba(196, 168, 108, 0.85);
+      box-shadow: 0 0 0 1px rgba(196, 168, 108, 0.75), 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* TONE DOWN HERO OUTLINE BUTTON TO QUIET ANTIQUE BRONZE */
+    .btn-home-outline {
+      border-color: rgba(198, 170, 114, 0.5) !important;
+      color: rgba(244, 235, 214, 0.9) !important;
+    }
+
+    .btn-home-outline:hover {
+      border-color: rgba(226, 200, 146, 0.82) !important;
+      background: rgba(198, 170, 114, 0.12) !important;
     }
 
     .audio-divider {
@@ -1809,20 +1870,21 @@
       font-size: 10.5px;
       letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #e9cf8e;
-      background: linear-gradient(180deg, #3c2f1d 0%, #231a0f 100%);
-      border: 1px solid #9c7c42;
-      box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.28), 0 2px 6px rgba(0, 0, 0, 0.65);
+      color: rgba(236, 218, 178, 0.88);
+      background: #211912;
+      border: 1px solid rgba(184, 152, 92, 0.36);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.52);
       padding: 4px 12px;
       border-radius: 2px;
       cursor: pointer;
       position: relative;
-      transition: border-color 140ms, filter 140ms;
+      transition: border-color 140ms, background 140ms, color 140ms;
     }
 
     .brass-deal-tag:hover {
-      border-color: #ebd08e;
-      filter: brightness(1.1);
+      border-color: rgba(212, 182, 124, 0.68);
+      background: #2a2017;
+      color: #f7eed9;
     }
 
     .brass-deal-tag::before,
@@ -1833,42 +1895,43 @@
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background: #c7a25a;
+      background: rgba(196, 166, 108, 0.55);
       transform: translateY(-50%);
-      opacity: 0.72;
     }
 
     .brass-deal-tag::before { left: 4px; }
     .brass-deal-tag::after { right: 4px; }
 
+    /* UNIFIED MATTE WALNUT-BRONZE TABLETOP BUTTONS (MATCHES DEAL & TALLY PLAQUES) */
     .whist-chip {
       appearance: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 30px;
+      gap: 5px;
+      height: 28px;
       padding: 0 12px;
-      border-radius: 15px;
-      background: linear-gradient(180deg, #2e2418 0%, #19130d 100%);
-      border: 1px solid #96763f;
-      box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.24), 0 4px 10px rgba(0, 0, 0, 0.62);
-      color: #ebd39a;
+      border-radius: 2px;
+      background: #211912;
+      border: 1px solid rgba(184, 152, 92, 0.34);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      color: rgba(238, 224, 192, 0.88);
       font-family: Georgia, serif;
       font-size: 11.5px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      transition: border-color 140ms, transform 120ms, filter 140ms;
+      transition: border-color 140ms, background 140ms, color 140ms;
     }
 
     .whist-chip.ledger-chip {
-      background: linear-gradient(180deg, #422c1b 0%, #26180e 100%);
-      border-color: #be9750;
-      color: #f6e4b8;
+      background: #211912;
+      border-color: rgba(184, 152, 92, 0.44);
+      color: #f2e5c6;
     }
 
     .whist-chip:hover:not(:disabled) {
-      border-color: #f3dea9;
-      filter: brightness(1.1);
+      border-color: rgba(212, 182, 124, 0.7);
+      background: #2c2218;
+      color: #ffffff;
     }
 
     .whist-chip:active:not(:disabled) {
@@ -1876,7 +1939,7 @@
     }
 
     .whist-chip:disabled {
-      opacity: 0.42;
+      opacity: 0.38;
       cursor: default;
     }
 
@@ -1890,15 +1953,15 @@
       align-items: center;
       gap: 13px;
       padding: 5px 17px;
-      background: linear-gradient(180deg, #332718 0%, #1d150c 100%);
-      border: 1px solid rgba(186, 148, 82, 0.58);
+      background: #1f1710;
+      border: 1px solid rgba(184, 152, 92, 0.38);
       border-radius: 2px;
-      box-shadow: inset 0 1px 0 rgba(255, 232, 175, 0.22), 0 4px 12px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.62);
       font-family: Georgia, serif;
       font-size: 10.5px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(235, 212, 160, 0.72);
+      color: rgba(232, 212, 168, 0.68);
       pointer-events: none;
     }
 
@@ -1931,15 +1994,15 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 568px;
+      width: 560px;
       max-width: 94vw;
       max-height: 88vh;
-      background: radial-gradient(ellipse at 50% 0%, #2c2016 0%, #1c140e 58%, #130d09 100%);
-      border: 1.5px solid #9c7b41;
-      border-radius: 5px;
+      background: radial-gradient(ellipse at 50% 0%, #271d15 0%, #1a130e 58%, #130d09 100%);
+      border: 1px solid rgba(184, 152, 92, 0.44);
+      border-radius: 4px;
       box-shadow:
-        inset 0 0 0 5px #18110c,
-        inset 0 0 0 6px rgba(216, 184, 120, 0.24),
+        inset 0 0 0 5px #17110c,
+        inset 0 0 0 6px rgba(216, 184, 120, 0.14),
         0 28px 72px rgba(0, 0, 0, 0.88);
       z-index: 110;
       color: #f3ead4;
@@ -2103,9 +2166,10 @@
 
     .folio-quiet-link:hover { color: #f6ecd6; }
 
+    /* SYMMETRICAL 1 FEATURED + 2x2 ROOM GALLERY (ZERO EMPTY ORPHAN SLOT) */
     .folio-room-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 9px;
       margin-bottom: 12px;
     }
@@ -2113,61 +2177,83 @@
     .folio-room-card {
       appearance: none;
       position: relative;
-      border-radius: 4px;
+      border-radius: 3px;
       overflow: hidden;
-      border: 1.5px solid rgba(196, 158, 88, 0.34);
+      border: 1px solid rgba(184, 152, 92, 0.26);
       background: #17110c;
       cursor: pointer;
       text-align: left;
       padding: 0;
-      transition: border-color 140ms, transform 130ms;
+      transition: border-color 140ms, background 140ms;
+    }
+
+    .folio-room-card.featured {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .folio-room-card.featured .folio-room-art {
+      width: 44%;
+      height: auto;
+      min-height: 68px;
+      flex-shrink: 0;
+    }
+
+    .folio-room-card.featured .folio-room-meta {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
     }
 
     .folio-room-card:hover {
-      border-color: #ebd08e;
-      transform: translateY(-1px);
+      border-color: rgba(206, 178, 122, 0.58);
     }
 
     .folio-room-card.active {
-      border-color: #ebd08e;
-      box-shadow: 0 0 0 1px #ebd08e;
+      border-color: rgba(206, 178, 122, 0.68);
+      background: #152b20;
     }
 
     .folio-room-card.locked { opacity: 0.84; }
 
     .folio-room-art {
-      height: 66px;
+      height: 62px;
       background-size: cover;
       background-position: center;
       position: relative;
     }
 
     .folio-room-pill {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 2px;
-      background: #ebd08e;
-      color: #16100a;
+      color: rgba(242, 232, 208, 0.82);
     }
 
     .folio-room-lock {
       position: absolute;
       top: 6px;
       right: 6px;
-      font-size: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 2px;
       background: rgba(14, 10, 7, 0.72);
-      padding: 2px 5px;
-      border-radius: 3px;
+      color: rgba(226, 204, 156, 0.76);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .folio-room-meta {
-      padding: 7px 8px 8px;
+      padding: 8px 10px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .folio-room-name {
@@ -2397,13 +2483,13 @@
     }
 
     .paper-sheet {
-      background: radial-gradient(ellipse at 50% 0%, #2c2016 0%, #1c140e 58%, #130d09 100%);
+      background: radial-gradient(ellipse at 50% 0%, #271d15 0%, #1a130e 58%, #130d09 100%);
       color: #f0e5ce;
-      border-radius: 5px;
-      border: 1.5px solid #9c7b41;
+      border-radius: 4px;
+      border: 1px solid rgba(184, 152, 92, 0.44);
       box-shadow:
-        inset 0 0 0 5px #18110c,
-        inset 0 0 0 6px rgba(216, 184, 120, 0.24),
+        inset 0 0 0 5px #17110c,
+        inset 0 0 0 6px rgba(216, 184, 120, 0.14),
         0 28px 72px rgba(0, 0, 0, 0.86);
       padding: 30px 30px 26px;
       position: relative;
@@ -2690,20 +2776,24 @@
 
     .daily-play-btn {
       appearance: none;
-      background: linear-gradient(180deg, #f3e4be 0%, #d8bc79 100%);
+      background: #efe4cb;
       color: #16100a;
-      border: 1px solid #f7ebd0;
-      border-radius: 3px;
+      border: 1px solid rgba(246, 236, 212, 0.65);
+      border-radius: 2px;
       padding: 9px 16px;
+      font-family: Georgia, serif;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .daily-play-btn:hover { background: linear-gradient(180deg, #fcf4dd 0%, #e7cd8d 100%); }
+    .daily-play-btn:hover { background: #f8f0dc; }
 
     .deal-tabs {
       display: flex;
@@ -2776,8 +2866,8 @@
     }
 
     .deal-tile.current {
-      box-shadow: 0 0 0 2px #ebd08e, 0 8px 20px rgba(0, 0, 0, 0.65);
-      border-color: #ebd08e;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 0 0 2px rgba(250, 244, 230, 0.85);
+      border-color: rgba(212, 184, 124, 0.88);
     }
 
     .deal-card-corner {
@@ -3032,17 +3122,35 @@
       padding: 2px 2px;
     }
 
-    .upgrade-list {
-      margin: 8px 0 16px;
-      padding-left: 18px;
-      color: rgba(240, 229, 206, 0.86);
-      font-size: 13px;
-      line-height: 1.62;
-      text-align: left;
+    .upgrade-kicker {
+      font-family: Georgia, serif;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(218, 192, 134, 0.78);
+      margin: 0 0 12px;
     }
 
-    .upgrade-list li { margin-bottom: 5px; }
-    .upgrade-list strong { color: #f5dfa8; }
+    .upgrade-rows {
+      margin: 10px 0 18px;
+      text-align: left;
+      border-top: 1px solid rgba(196, 168, 108, 0.18);
+    }
+
+    .upgrade-row {
+      padding: 9px 2px;
+      border-bottom: 1px solid rgba(196, 168, 108, 0.16);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(240, 229, 206, 0.76);
+    }
+
+    .upgrade-row strong {
+      font-family: Georgia, serif;
+      font-weight: 600;
+      color: #f3e4c2;
+      margin-right: 5px;
+    }
 
     .founder-toggle-bar {
       margin-top: 16px;
@@ -3317,7 +3425,7 @@
     <div class="home-bottom-feather"></div>
 
     <div class="home-content">
-      <button type="button" class="hero-founder-btn" id="btn-hero-founder" onclick="toggleFounderPopover(event)" title="Founder Preview Controls">⚙</button>
+      <button type="button" class="hero-founder-btn" id="btn-hero-founder" onclick="toggleFounderPopover(event)" title="Founder Preview Controls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <div class="home-title-block">
         <div class="home-logo-wrap">
           <img id="hero-logo-img" class="home-logo-img" src="logos/opt1_splash.png" alt="Miss Milligan" />
@@ -3357,13 +3465,10 @@
       </div>
 
       <div class="table-rail-right">
-        <button class="whist-chip" id="btn-undo" onclick="undoMove()">↶ Undo</button>
-        <button class="whist-chip" onclick="showHint()">? Hint</button>
-        <button class="whist-chip ledger-chip" id="btn-open-ledger" onclick="openLedgerDrawer()" title="Open Menu (Game, Rooms &amp; Sound)">
-          <span class="audio-live-dot" id="top-audio-dot" style="margin-right:0;"></span>
-          <span>☰ Menu</span>
-        </button>
-        <button type="button" class="nav-btn-gear" id="btn-topbar-founder" onclick="toggleFounderPopover(event)" title="Founder Preview Controls">⚙</button>
+        <button class="whist-chip" id="btn-undo" onclick="undoMove()">Undo</button>
+        <button class="whist-chip" onclick="showHint()">Hint</button>
+        <button class="whist-chip ledger-chip" id="btn-open-ledger" onclick="openLedgerDrawer()" title="Open Menu (Game, Rooms &amp; Sound)">Menu</button>
+        <button type="button" class="nav-btn-gear" id="btn-topbar-founder" onclick="toggleFounderPopover(event)" title="Founder Preview Controls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
     </div>
 
@@ -3563,9 +3668,8 @@
   <div id="upgrade-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUpgradeModal()">
     <div class="paper-sheet" style="max-width: 520px; text-align: center;">
       <img class="sheet-logo-hdr" src="logos/opt1_bar.png" alt="Miss Milligan" />
-      <div class="upgrade-price-badge">One-Time Purchase · £9.99</div>
       <h2 class="sheet-title serif" id="upgrade-title">Full Edition</h2>
-      <p class="sheet-sub" id="upgrade-sub">Pay once, keep forever. Zero ads, unlimited free Undos, no subscription.</p>
+      <p class="upgrade-kicker" id="upgrade-sub">£9.99 · One-Time Purchase · Zero Ads · No Subscription</p>
 
       <div class="upgrade-room-strip">
         <div class="upgrade-room-thumb" style="background-image:url('rooms/card_room.jpg');"><span>Card Room</span></div>
@@ -3575,16 +3679,16 @@
         <div class="upgrade-room-thumb" style="background-image:url('rooms/express.jpg');"><span>Express</span></div>
       </div>
 
-      <ul class="upgrade-list">
-        <li><strong>200 Hand-Verified Deals:</strong> Every hand mathematically proven winnable, with Resign &amp; Revisit history.</li>
-        <li><strong>All 5 Edwardian Rooms:</strong> Each changes the card table artwork, matching card backs, and room ambience.</li>
-        <li><strong>Daily Miss Milligan &amp; Leaderboards:</strong> One shared hand every morning synced with Apple Game Center.</li>
-        <li><strong>Complete 1890s Soundtrack:</strong> Elgar (<em>Salut d'Amour</em> &amp; <em>Nimrod</em>), Debussy (<em>Clair de lune</em>), and Rachmaninoff (<em>Adagio</em>).</li>
-        <li><strong>10 Solve Credits Included:</strong> Step-by-step rescue paths whenever a hand defeats you (plus iCloud sync across iPad, iPhone &amp; Mac).</li>
-      </ul>
+      <div class="upgrade-rows">
+        <div class="upgrade-row"><strong>200 Hand-Verified Deals</strong> Every shuffle proven solvable, with Resign &amp; Revisit history.</div>
+        <div class="upgrade-row"><strong>Five Edwardian Rooms</strong> Bespoke card tables, matching card backs, and room ambience.</div>
+        <div class="upgrade-row"><strong>Daily Miss Milligan</strong> One shared hand each morning with Apple Game Center leaderboards.</div>
+        <div class="upgrade-row"><strong>Complete 1890s Soundtrack</strong> Elgar (<em>Salut d'Amour</em> &amp; <em>Nimrod</em>), Debussy, and Rachmaninoff.</div>
+        <div class="upgrade-row"><strong>10 Solve Credits Included</strong> Step-by-step rescue paths when stuck, plus iCloud sync across devices.</div>
+      </div>
 
       <div class="sheet-actions">
-        <button id="btn-upgrade-buy" class="sheet-btn-primary" onclick="simulatePurchaseUpgrade()">Unlock Full Edition (£9.99)</button>
+        <button id="btn-upgrade-buy" class="sheet-btn-primary" onclick="simulatePurchaseUpgrade()">Unlock Full Edition · £9.99</button>
         <button class="sheet-btn-quiet" onclick="closeUpgradeModal()">Not Now</button>
       </div>
 
@@ -3610,9 +3714,7 @@
     <div class="drawer-tabs">
       <button type="button" class="drawer-tab active" id="dtab-game" onclick="setDrawerTab('game')">Game</button>
       <button type="button" class="drawer-tab" id="dtab-room" onclick="setDrawerTab('room')">Room</button>
-      <button type="button" class="drawer-tab" id="dtab-sound" onclick="setDrawerTab('sound')">
-        <span class="audio-live-dot" id="audio-live-dot" style="margin-right:0;"></span> Sound
-      </button>
+      <button type="button" class="drawer-tab" id="dtab-sound" onclick="setDrawerTab('sound')">Sound</button>
     </div>
 
     <div class="drawer-body">
@@ -3683,7 +3785,7 @@
         <div class="audio-divider"></div>
 
         <div class="audio-sfx-row">
-          <span>Card Sounds (Paper &amp; Baize Foley)</span>
+          <span>Card Sounds</span>
           <button id="btn-sfx-toggle" class="audio-sfx-toggle on" onclick="toggleSound()">On</button>
         </div>
         <button type="button" id="sound-upgrade-footer" class="menu-upgrade-btn hidden" onclick="closeLedgerDrawer(); openUpgradeModal('sound_menu')">Unlock Full Audio &amp; Rooms · £9.99</button>
@@ -3875,7 +3977,7 @@
       const dailyHomeBtn = document.getElementById('btn-home-daily');
       if (dailyHomeBtn) {
         const todayDone = progress.dailyResults && progress.dailyResults[getTodayDateKey()] && progress.dailyResults[getTodayDateKey()].won;
-        if (!progress.fullUnlocked) dailyHomeBtn.textContent = 'Daily Hand 🔒';
+        if (!progress.fullUnlocked) dailyHomeBtn.innerHTML = 'Daily Hand <svg class="ico-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left:3px;opacity:0.65;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
         else dailyHomeBtn.textContent = todayDone ? 'Daily Hand ★' : 'Daily Hand';
       }
 
@@ -5392,7 +5494,7 @@
         }
         edges.push(`0 ${layers * 1.6 + 6}px 14px rgba(0, 0, 0, 0.56)`);
         const liftY = -Math.round(layers * 0.7);
-        stockEl.innerHTML = `<div class="card-back-art" style="transform:translateY(${liftY}px); box-shadow:${edges.join(', ')};"><div class="card-back-inner"><span class="stock-count">${game.stock.length}</span></div></div>`;
+        stockEl.innerHTML = `<div class="card-back-art" style="transform:translateY(${liftY}px); box-shadow:${edges.join(', ')};"><div class="card-back-inner"></div></div>`;
       }
 
       /* FOUNDATIONS */
@@ -5943,6 +6045,8 @@
       });
     }
 
+    const LOCK_SVG = '<svg class="ico-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
     function renderRoomAndSoundMenus() {
       const rList = document.getElementById('room-track-list');
       const aList = document.getElementById('ambience-track-list');
@@ -5952,21 +6056,24 @@
       applyCardTheme(progress.cardTheme || 'classic');
 
       if (rList) {
-        rList.innerHTML = ROOM_OPTIONS.map(r => {
+        rList.innerHTML = ROOM_OPTIONS.map((r, idx) => {
           const locked = !r.free && !unlocked;
           const active = (progress.activeRoom || 'card_room') === r.id;
-          const corner = active
-            ? '<span class="folio-room-pill">Active</span>'
-            : (locked ? '<span class="folio-room-lock" aria-label="Locked">🔒</span>' : '');
-          const shortSub = r.id === 'card_room' ? 'Green wool baize'
+          const isFeatured = idx === 0;
+          const lockCorner = locked ? `<span class="folio-room-lock" aria-label="Locked">${LOCK_SVG}</span>` : '';
+          const statusRight = active ? '<span class="folio-room-pill">✓</span>' : '';
+          const shortSub = r.id === 'card_room' ? 'Green wool baize & walnut'
             : (r.id === 'kitchen' ? 'Weathered dark oak'
             : (r.id === 'conservatory' ? 'Slate-teal linen'
             : (r.id === 'library' ? 'Oxblood tooled leather' : 'Pullman midnight navy')));
-          return `<button type="button" class="folio-room-card ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectRoom('${r.id}')">
-            <div class="folio-room-art" style="background-image:url('${r.img}');">${corner}</div>
+          return `<button type="button" class="folio-room-card ${isFeatured ? 'featured' : ''} ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectRoom('${r.id}')">
+            <div class="folio-room-art" style="background-image:url('${r.img}');">${lockCorner}</div>
             <div class="folio-room-meta">
-              <span class="folio-room-name">${r.name}</span>
-              <span class="folio-room-sub">${shortSub}</span>
+              <div>
+                <span class="folio-room-name">${r.name}</span>
+                <span class="folio-room-sub">${shortSub}</span>
+              </div>
+              ${statusRight}
             </div>
           </button>`;
         }).join('');
@@ -5978,8 +6085,8 @@
           const locked = !a.free && !unlocked;
           const active = curAmb === a.id;
           let right = '';
-          if (active && a.id !== 'off') right = '<span class="audio-badge playing">On</span>';
-          else if (locked) right = '<span class="audio-lock-ico" aria-label="Locked">🔒</span>';
+          if (active && a.id !== 'off') right = '<span class="audio-badge playing">✓</span>';
+          else if (locked) right = `<span class="audio-lock-ico" aria-label="Locked">${LOCK_SVG}</span>`;
           return `<button type="button" class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectAmbience('${a.id}')">
             <span class="audio-item-main">
               <span class="audio-item-name">${a.name}</span>
@@ -5993,8 +6100,8 @@
           const locked = !t.free && !unlocked;
           const active = (progress.musicTrack || 'off') === t.id;
           let right = '';
-          if (active && t.id !== 'off') right = '<span class="audio-badge playing">On</span>';
-          else if (locked) right = '<span class="audio-lock-ico" aria-label="Locked">🔒</span>';
+          if (active && t.id !== 'off') right = '<span class="audio-badge playing">✓</span>';
+          else if (locked) right = `<span class="audio-lock-ico" aria-label="Locked">${LOCK_SVG}</span>`;
           const subAttr = t.id === 'playlist' ? ' id="playlist-now-sub"' : '';
           const subHtml = t.sub ? `<span class="audio-item-sub"${subAttr}>${t.sub}</span>` : '';
           return `<button type="button" class="audio-item ${active ? 'active' : ''} ${locked ? 'locked' : ''}" onclick="selectMusicTrack('${t.id}')">
@@ -6211,7 +6318,7 @@
       if (!progress.fullUnlocked) {
         document.getElementById('daily-title').textContent = "Today's Shared Hand (Full Edition)";
         document.getElementById('daily-sub').textContent = 'One shared hand every morning · Apple Game Center Leaderboard';
-        document.getElementById('daily-play-btn').textContent = '🔒 Unlock £9.99';
+        document.getElementById('daily-play-btn').innerHTML = `${LOCK_SVG} <span>Unlock £9.99</span>`;
       } else if (todayRec && todayRec.won) {
         document.getElementById('daily-title').textContent = `Conquered Today (${todayRec.moves} moves · ${formatTime(todayRec.seconds)})`;
         document.getElementById('daily-sub').textContent = todayRec.purist ? '★ Purist Daily Win · Posted to Game Center' : 'Completed · Replay anytime to beat your move count';
@@ -6268,7 +6375,7 @@
           tile.innerHTML = `
             <div class="deal-sealed-medallion">
               <span class="deal-tile-num">${d}</span>
-              <span class="deal-sealed-lock" aria-label="Locked">🔒</span>
+              <span class="deal-sealed-lock" aria-label="Locked" style="color:rgba(226,204,156,0.68);">${LOCK_SVG}</span>
             </div>
           `;
         } else {
