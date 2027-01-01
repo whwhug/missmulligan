@@ -2005,24 +2005,30 @@
       opacity: 0.88;
     }
 
-    /* Night Cards compatibility across ALL 5 card face styles */
+    /* Night Cards high-legibility tuning across ALL 5 card face styles */
     body[data-cards="night"][data-card-style] .card {
-      background: linear-gradient(165deg, #272b29 0%, #1c1f1d 100%);
-      color: #efe7d4;
-      border-color: rgba(224, 204, 160, 0.28);
+      background: linear-gradient(168deg, #2b2f2d 0%, #1e2120 100%);
+      color: #f5f2eb;
+      border-color: rgba(232, 214, 174, 0.36);
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.55), 0 5px 14px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 248, 232, 0.18);
     }
     body[data-cards="night"][data-card-style] .card.buried {
-      background: linear-gradient(165deg, #1c1f1d 0%, #141715 100%);
-      border-color: rgba(224, 204, 160, 0.15);
+      background: linear-gradient(168deg, #212423 0%, #181a19 100%);
+      border-color: rgba(232, 214, 174, 0.25);
+      box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.45), 0 3px 9px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 248, 232, 0.12);
     }
     body[data-cards="night"][data-card-style] .card.red {
-      color: #ea726c;
+      color: #f4746b;
     }
     body[data-cards="night"][data-card-style] .card::after {
-      border-color: rgba(218, 194, 142, 0.18);
+      border-color: rgba(224, 204, 158, 0.2);
+    }
+    body[data-cards="night"] .fc-orn,
+    body[data-cards="night"] .fc-engr {
+      opacity: 0.94;
     }
     body[data-cards="night"] .fc-wash {
-      background: radial-gradient(ellipse at center, rgba(218, 184, 138, 0.09) 0%, rgba(218, 184, 138, 0.01) 100%);
+      background: radial-gradient(ellipse at center, rgba(226, 194, 148, 0.1) 0%, rgba(226, 194, 148, 0.01) 100%);
     }
     body[data-cards="night"][data-card-style="liberty"] .card-center-pip.court,
     body[data-cards="night"][data-card-style="porcelain"] .card-center-pip.court,
@@ -2106,37 +2112,38 @@
 
     /* NIGHT MODE PLAYING CARDS (SCOPED TO BODY SO DRAG-GHOST NEVER FLASHES WHITE) */
     body[data-cards="night"] .card {
-      background: linear-gradient(165deg, #272b29 0%, #1c1f1d 100%);
-      color: #efe7d4;
-      border-color: rgba(224, 204, 160, 0.28);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.56);
+      background: linear-gradient(168deg, #2b2f2d 0%, #1e2120 100%);
+      color: #f5f2eb;
+      border-color: rgba(232, 214, 174, 0.36);
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.55), 0 5px 14px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 248, 232, 0.18);
     }
 
     body[data-cards="night"] .card.buried {
-      background: linear-gradient(165deg, #1c1f1d 0%, #141715 100%);
-      border-color: rgba(224, 204, 160, 0.15);
+      background: linear-gradient(168deg, #212423 0%, #181a19 100%);
+      border-color: rgba(232, 214, 174, 0.25);
+      box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.45), 0 3px 9px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 248, 232, 0.12);
     }
 
     body[data-cards="night"] .card.red {
-      color: #e86b64;
+      color: #f4746b;
     }
 
     body[data-cards="night"] .card-center-pip.court {
-      border-color: rgba(235, 208, 142, 0.25);
-      background: rgba(235, 208, 142, 0.04);
+      border-color: rgba(224, 200, 146, 0.28);
+      background: rgba(224, 200, 146, 0.04);
     }
 
     body[data-cards="night"] .card-bot-row {
-      opacity: 0.64;
+      opacity: 0.62;
     }
 
     body[data-cards="night"] .card.selected {
-      border-color: #ebd08e;
-      box-shadow: 0 0 0 2px #ebd08e, 0 8px 20px rgba(0, 0, 0, 0.68);
+      border-color: rgba(218, 192, 134, 0.85);
+      box-shadow: 0 0 0 1px rgba(218, 192, 134, 0.75), 0 8px 20px rgba(0, 0, 0, 0.76);
     }
 
     body[data-cards="night"] .card-back-art {
-      border-color: rgba(218, 198, 156, 0.55);
+      border-color: rgba(224, 204, 160, 0.56);
     }
 
     /* ENCLOSED 4-SIDED ANTIQUE TABLE & ZERO-GLASSMORPHISM TACTILE CONTROLS */
