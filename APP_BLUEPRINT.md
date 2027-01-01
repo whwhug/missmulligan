@@ -39,6 +39,14 @@ This document is the single source of truth for turning the `/app/` web prototyp
   - If exhausted: opens the calm `No Moves Remain` sheet offering **`Rewind to Last Valid Move`** (uses 1 Rewind, or unlimited for Club), `Undo Last Move (Free)`, or `Resign & Save to Deal Book`.
 - **Guided Solve (`Next Move` | `Watch All` | `Take Over`):**
   - All 200 deals ship with pre-computed, solver-verified winning sequences so `Next Move` (single nudge) and `Watch All` (full walkthrough) are guaranteed accurate and instant offline.
+- **Solver-Graded Difficulty (Quietly Curated, Zero Arcade Badges):**
+  - Every seed in the 200-deal book and the Daily Milligan vault is mathematically proven winnable (`104/104`) by our automated solver and graded by search branching depth into three quiet tiers: **Gentle**, **Classic**, and **Formidable**.
+  - **Deals 1 to 200:** Deals `1` to `3` (Free) are curated **Gentle to Classic** so new players experience a real Weave victory early on; the remaining 197 deals progress naturally across Volume I from Gentle through Classic to Formidable, keeping the Deal Book visual grid clean (showing the tier quietly on hover/detail rather than loud coloured stickers).
+  - **The Daily Milligan Weekly Curve (NYT Crossword Pattern):**
+    - **Monday & Tuesday:** *Gentle* (forgiving warm-up hands).
+    - **Wednesday & Thursday:** *Classic* (proper mid-week Weave puzzles).
+    - **Friday & Saturday:** *Formidable* (narrow keyholes, genuinely tough talking-point hands for Club members).
+    - **Sunday (Free for Everyone):** *Classic* (deeply fair, satisfying weekly ritual built to encourage sharing and conversion).
 
 ---
 
