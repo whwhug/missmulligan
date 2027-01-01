@@ -4558,6 +4558,20 @@
       margin-bottom: 5px;
     }
 
+    .price-was {
+      text-decoration: line-through;
+      color: rgba(202, 184, 150, 0.48);
+      font-size: 0.86em;
+      margin-right: 7px;
+      font-weight: 400;
+    }
+
+    .ob-price-was {
+      text-decoration: line-through;
+      opacity: 0.55;
+      margin-right: 5px;
+    }
+
     .tier-col-price {
       font-family: var(--font-book);
       font-size: 18px;
@@ -5610,8 +5624,8 @@
           btnClub.textContent = 'Active Member ✓';
           if (creditLine) creditLine.style.display = 'none';
         } else if (progress.ownedFull) {
-          priceClub.textContent = '£14.99 first year';
-          noteClub.textContent = 'Your £9.99 credited in full, then £24.99/yr';
+          priceClub.innerHTML = '<span class="price-was">£24.99</span>£14.99 / first year';
+          noteClub.textContent = 'Your £9.99 credited in full · then £24.99/yr';
           btnClub.textContent = 'Upgrade to Club · £14.99';
           if (creditLine) creditLine.style.display = 'none';
         } else {
@@ -8870,7 +8884,7 @@
       if (club) {
         leftFootR.innerHTML = `<span>Founding Member &middot; Since ${progress.memberSince || 'Jan 2027'}</span>`;
       } else if (progress.fullUnlocked) {
-        leftFootR.innerHTML = `<button type="button" class="ob-foot-btn accent" onclick="closeDealBook(); openUpgradeModal('deal_book_footer')">Join Club &middot; &pound;14.99 First Year</button>`;
+        leftFootR.innerHTML = `<button type="button" class="ob-foot-btn accent" onclick="closeDealBook(); openUpgradeModal('deal_book_footer')">Join Club &middot; <span class="ob-price-was">&pound;24.99</span>&pound;14.99 First Year</button>`;
       } else {
         leftFootR.innerHTML = `<button type="button" class="ob-foot-btn accent" onclick="closeDealBook(); openUpgradeModal('deal_book_footer')">Own &pound;9.99 &middot; Club &pound;24.99/yr</button>`;
       }
