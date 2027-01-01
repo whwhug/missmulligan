@@ -2181,6 +2181,132 @@
       margin-bottom: 11px;
     }
 
+    /* HORIZONTAL WEAVE: ZERO VERTICAL JUMP & ZERO GAP UNDER FOUNDATIONS */
+    .weave-box {
+      overflow: visible;
+      height: var(--stock-h);
+      min-height: var(--stock-h);
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    .weave-box:not(.has-cards) {
+      justify-content: center;
+      align-items: center;
+      padding: 6px;
+    }
+
+    .weave-box.unlocked {
+      border-color: rgba(212, 184, 124, 0.42);
+      background: rgba(16, 12, 8, 0.22);
+    }
+
+    .weave-stack {
+      position: relative;
+      height: var(--stock-h);
+      display: block;
+    }
+
+    .weave-stack .card {
+      position: absolute;
+      top: 0;
+      height: var(--stock-h);
+      width: var(--stock-w);
+      box-shadow: -3px 0 8px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.52);
+    }
+
+    .weave-stack .card.w-horiz-buried {
+      padding: 5px 5px;
+    }
+
+    .weave-stack .card.w-horiz-buried .card-top-row {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 3px;
+    }
+
+    .weave-stack .card.w-horiz-buried .card-rank {
+      font-size: 13.5px;
+    }
+
+    .weave-stack .card.w-horiz-buried .card-suit-sm {
+      font-size: 11px;
+    }
+
+    .weave-stack .card.w-horiz-buried .card-center-pip,
+    .weave-stack .card.w-horiz-buried .card-bot-row {
+      opacity: 0;
+    }
+
+    /* GUIDED SOLVE CONTROL BAR (STEP ONE MOVE / AUTO-PLAY / TAKE OVER) */
+    .solve-bar {
+      position: fixed;
+      bottom: 116px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 44;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, #211912 0%, #16100b 100%);
+      border: 1px solid rgba(206, 178, 122, 0.48);
+      border-radius: 3px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+      font-family: var(--font-book);
+      color: #f4ecda;
+      max-width: 94vw;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .solve-bar.hidden { display: none; }
+
+    .solve-bar-status {
+      font-size: 13.5px;
+      font-style: italic;
+      color: rgba(232, 212, 168, 0.88);
+      padding-right: 4px;
+    }
+
+    .solve-bar-btn {
+      appearance: none;
+      background: #2b2117;
+      border: 1px solid rgba(196, 166, 108, 0.42);
+      border-radius: 2px;
+      color: #f5eedd;
+      font-family: var(--font-book);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: background 140ms, border-color 140ms;
+    }
+
+    .solve-bar-btn:hover {
+      background: #382b1e;
+      border-color: rgba(226, 200, 146, 0.78);
+    }
+
+    .solve-bar-btn.primary {
+      background: linear-gradient(180deg, #1f533c 0%, #143828 100%);
+      border-color: rgba(206, 178, 122, 0.62);
+    }
+
+    .solve-bar-btn.primary:hover {
+      background: linear-gradient(180deg, #276449 0%, #194531 100%);
+    }
+
+    .solve-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     .table-head-row {
       width: 100%;
       max-width: 1140px;
@@ -4154,7 +4280,7 @@
 
       <div class="table-rail-right">
         <button class="whist-chip" id="btn-undo" onclick="undoMove()">Undo</button>
-        <button class="whist-chip" onclick="showHint()">Hint</button>
+        <button class="whist-chip" id="btn-hint" onclick="showHint()">Hint · 3</button>
         <button class="whist-chip ledger-chip" id="btn-open-ledger" onclick="openLedgerDrawer()" title="Open Menu (Game, Rooms &amp; Sound)">Menu</button>
         <button type="button" class="nav-btn-gear" id="btn-topbar-founder" onclick="toggleFounderPopover(event)" title="Founder Preview Controls"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
@@ -4169,6 +4295,14 @@
       <span>·</span>
       <span>Time <strong id="stat-time">00:00</strong></span>
       <span class="brass-rivet"></span>
+    </div>
+
+    <!-- GUIDED SOLVE BAR (APPEARS ONLY WHEN PLAYER ACTIVATES HOW TO SOLVE) -->
+    <div class="solve-bar hidden" id="solve-bar">
+      <span class="solve-bar-status" id="solve-bar-status">Guided Solve · Move 1</span>
+      <button type="button" class="solve-bar-btn primary" id="btn-solve-next" onclick="stepGuidedSolve()">Next Move</button>
+      <button type="button" class="solve-bar-btn" id="btn-solve-play" onclick="toggleAutoGuidedSolve()">Watch All</button>
+      <button type="button" class="solve-bar-btn" onclick="takeOverFromSolve()">Take Over</button>
     </div>
 
     <main class="board-wrap">
@@ -4345,9 +4479,14 @@
           <button class="sheet-btn-quiet" id="btn-resign-next" onclick="nextAfterResign()">Next Deal</button>
           <button class="sheet-btn-quiet" onclick="openDealBookFromResign()">Deal Book</button>
         </div>
-        <button id="btn-how-to-solve" class="sheet-btn-gold" style="width:100%; padding:10px 14px;" onclick="useHowToSolve()">
-          How to Solve (3 Credits Left)
-        </button>
+        <div class="solve-choice-row">
+          <button id="btn-how-to-solve-step" class="sheet-btn-gold" style="padding:10px 10px;" onclick="useHowToSolve('step')">
+            Step 1 Move (3 Credits)
+          </button>
+          <button id="btn-how-to-solve-full" class="sheet-btn-quiet" style="padding:10px 10px;" onclick="useHowToSolve('full')">
+            Watch Full Solve
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -4529,7 +4668,7 @@
       <p class="sheet-sub" id="victory-sub">Deal 1 Conquered</p>
 
       <div id="victory-purist-wrap" style="display:none;">
-        <span class="victory-purist-badge">Purist Win · Zero Undos</span>
+        <span class="victory-purist-badge">Purist Win · Zero Undos or Hints</span>
       </div>
 
       <div class="victory-stats-grid">
@@ -5214,6 +5353,7 @@
         weave: cloneState(game.weave),
         moves: game.moves,
         undosUsed: game.undosUsed,
+        hintsUsed: game.hintsUsed || 0,
         weaveUses: game.weaveUses,
         seconds: game.seconds
       };
@@ -5228,6 +5368,7 @@
     }
 
     function goHome() {
+      stopGuidedSolve(true);
       saveActiveBoardSnapshot();
       updateHomeUI();
       document.getElementById('home-screen').classList.remove('hidden-view');
@@ -5276,12 +5417,14 @@
         weave: [],
         moves: 0,
         undosUsed: 0,
+        hintsUsed: 0,
         weaveUses: 0,
         seconds: 0,
         won: false,
         started: true,
         history: [],
       };
+      stopGuidedSolve(false);
       selected = null;
       hintHighlight = null;
       document.getElementById('header-deal-label').textContent = `Daily · ${getTodayPrettyLabel()}`;
@@ -5326,12 +5469,14 @@
         weave: cloneState(snap.weave),
         moves: snap.moves || 0,
         undosUsed: snap.undosUsed || 0,
+        hintsUsed: snap.hintsUsed || 0,
         weaveUses: snap.weaveUses || 0,
         seconds: snap.seconds || 0,
         won: false,
         started: true,
         history: [],
       };
+      stopGuidedSolve(false);
       selected = null;
       hintHighlight = null;
       document.getElementById('header-deal-label').textContent = `Deal ${dealIdx}`;
@@ -5362,12 +5507,14 @@
         weave: [],
         moves: 0,
         undosUsed: 0,
+        hintsUsed: 0,
         weaveUses: 0,
         seconds: 0,
         won: false,
         started: true,
         history: [],
       };
+      stopGuidedSolve(false);
       selected = null;
       hintHighlight = null;
       document.getElementById('header-deal-label').textContent = `Deal ${dealIdx}`;
@@ -5725,6 +5872,7 @@
 
     function undoMove() {
       if (autoCompleting || game.history.length === 0) return;
+      stopGuidedSolve(true);
       const prev = game.history.pop();
       game.stock = prev.stock;
       game.foundations = prev.foundations;
@@ -5788,7 +5936,7 @@
       playVictoryFanfare();
       launchConfetti();
 
-      const purist = game.undosUsed === 0;
+      const purist = (game.undosUsed === 0 && (game.hintsUsed || 0) === 0 && !guidedSolve.usedOnCurrent);
       if (game.mode === 'campaign') {
         const key = String(game.dealIdx);
         const prev = progress.wonDeals[key];
@@ -5874,73 +6022,207 @@
     /* =========================================================================
        HINT ENGINE
     ========================================================================= */
-    function showHint() {
-      if (autoCompleting || game.won) return;
-      hintHighlight = null; selected = null;
+    const MAX_HINTS_PER_DEAL = 3;
 
-      if (game.weave.length > 0) {
-        if (game.weave.length === 1) {
-          const fIdx = findBestFoundationForCard(game.weave[0]);
-          if (fIdx !== -1) {
-            hintHighlight = { type: 'weave', targetType: 'foundation', fIdx };
-            showToast(`Move ${RANK_LABELS[game.weave[0].rank]}${game.weave[0].suit} from The Weave to Foundation.`);
-            renderAll(); return;
-          }
+    function cloneSimState() {
+      return {
+        fLens: game.foundations.map(f => f.length),
+        tab: game.tableau.map(col => col.slice()),
+        weave: game.weave.slice()
+      };
+    }
+
+    function simBestFoundation(card, fLens) {
+      let best = -1, bestLen = -1;
+      for (let f = 0; f < 8; f++) {
+        if (FOUNDATION_SUITS[f] === card.suit && fLens[f] === card.rank - 1) {
+          if (fLens[f] > bestLen) { best = f; bestLen = fLens[f]; }
         }
-        for (let c = 0; c < 8; c++) {
-          if (canPlaceOnColumn(game.weave, c)) {
-            hintHighlight = { type: 'weave', targetType: 'tableau', col: c };
-            showToast(`Weave ${RANK_LABELS[game.weave[0].rank]}${game.weave[0].suit} onto Column ${c + 1}.`);
-            renderAll(); return;
-          }
+      }
+      return best;
+    }
+
+    function findSmartHint() {
+      // 1. Direct Foundation move from Weave
+      if (game.weave.length === 1) {
+        const fIdx = findBestFoundationForCard(game.weave[0]);
+        if (fIdx !== -1) {
+          return {
+            highlight: { type: 'weave', targetType: 'foundation', fIdx },
+            text: `Move ${RANK_LABELS[game.weave[0].rank]}${game.weave[0].suit} from The Weave to Foundation.`
+          };
         }
       }
 
+      // 2. Direct Foundation move from Tableau
       for (let c = 0; c < 8; c++) {
         const col = game.tableau[c];
-        if (col.length === 0) continue;
+        if (!col.length) continue;
         const top = col[col.length - 1];
         const fIdx = findBestFoundationForCard(top);
         if (fIdx !== -1) {
-          hintHighlight = { type: 'tableau', col: c, index: col.length - 1, targetType: 'foundation', fIdx };
-          showToast(`Double-tap ${RANK_LABELS[top.rank]}${top.suit} to send to Foundation.`);
-          renderAll(); return;
+          return {
+            highlight: { type: 'tableau', col: c, index: col.length - 1, targetType: 'foundation', fIdx },
+            text: `Move ${RANK_LABELS[top.rank]}${top.suit} to Foundation.`
+          };
         }
       }
 
+      // 3. Weave -> Tableau if it unblocks The Weave
+      if (game.weave.length > 0) {
+        for (let c = 0; c < 8; c++) {
+          if (canPlaceOnColumn(game.weave, c)) {
+            return {
+              highlight: { type: 'weave', targetType: 'tableau', col: c },
+              text: `Move ${RANK_LABELS[game.weave[0].rank]}${game.weave[0].suit} from The Weave to Column ${c + 1}.`
+            };
+          }
+        }
+      }
+
+      // 4. Smart Tableau -> Tableau with 2-step Foundation / Empty / Weave lookahead
+      //    Crucially NEVER skips same-rank/same-colour splits (like 4♦+3♣ off 5♠ onto 5♣)
+      //    when uncovering the card beneath opens a Foundation move or chain!
       let bestMove = null, bestScore = -999;
       for (let c = 0; c < 8; c++) {
         const col = game.tableau[c];
-        if (col.length === 0) continue;
+        if (!col.length) continue;
         let start = col.length - 1;
         while (start > 0 && isValidSequence(col.slice(start - 1))) start--;
+
         for (let idx = start; idx < col.length; idx++) {
           const moving = col.slice(idx);
           const lead = moving[0];
           const parent = idx > 0 ? col[idx - 1] : null;
+
           for (let tc = 0; tc < 8; tc++) {
             if (tc === c || !canPlaceOnColumn(moving, tc)) continue;
             const tCol = game.tableau[tc];
             if (idx === 0 && lead.rank === 13 && tCol.length === 0) continue;
-            if (parent && tCol.length > 0 && parent.rank === tCol[tCol.length - 1].rank && parent.red === tCol[tCol.length - 1].red) continue;
-            let score = 10 + (idx === 0 ? 40 : 0) + (parent && findBestFoundationForCard(parent) !== -1 ? 60 : 0) + (parent && parent.rank < lead.rank ? 25 : 0) + (idx === start ? 15 : 0);
-            if (score > bestScore) { bestScore = score; bestMove = { col: c, index: idx, targetCol: tc, lead }; }
+
+            // Evaluate 2-step tactical impact after making this move
+            const sim = cloneSimState();
+            const mv = sim.tab[c].splice(idx);
+            sim.tab[tc].push(...mv);
+
+            let freedFoundChain = 0;
+            // Count immediate Foundation cascade exposed in source column
+            while (sim.tab[c].length > 0) {
+              const pTop = sim.tab[c][sim.tab[c].length - 1];
+              const pf = simBestFoundation(pTop, sim.fLens);
+              if (pf !== -1) {
+                sim.tab[c].pop();
+                sim.fLens[pf]++;
+                freedFoundChain++;
+              } else break;
+            }
+
+            // Check if the exposed card can now move to another column to free a Foundation or empty col
+            let secondStepUnlock = 0;
+            if (freedFoundChain === 0 && sim.tab[c].length > 0) {
+              const exposed = sim.tab[c][sim.tab[c].length - 1];
+              for (let c2 = 0; c2 < 8; c2++) {
+                if (c2 === c) continue;
+                const dst = sim.tab[c2];
+                const canLand = dst.length === 0
+                  ? exposed.rank === 13
+                  : (dst[dst.length - 1].red !== exposed.red && dst[dst.length - 1].rank === exposed.rank + 1);
+                if (canLand) {
+                  const underExposed = sim.tab[c].length >= 2 ? sim.tab[c][sim.tab[c].length - 2] : null;
+                  if (!underExposed || simBestFoundation(underExposed, sim.fLens) !== -1) {
+                    secondStepUnlock = 1;
+                    break;
+                  }
+                }
+              }
+            }
+
+            // Check if this move opens a landing spot for a parked Weave stack
+            let unblocksWeave = false;
+            if (sim.weave.length > 0 && sim.tab[c].length > 0) {
+              const exposed = sim.tab[c][sim.tab[c].length - 1];
+              if (exposed.red !== sim.weave[0].red && exposed.rank === sim.weave[0].rank + 1) unblocksWeave = true;
+            }
+
+            const sameParentTarget = !!(parent && tCol.length > 0 && parent.rank === tCol[tCol.length - 1].rank && parent.red === tCol[tCol.length - 1].red);
+            if (sameParentTarget && freedFoundChain === 0 && secondStepUnlock === 0 && !unblocksWeave) {
+              continue; // Truly pointless lateral shuffle
+            }
+
+            let score = 10
+              + (freedFoundChain * 95)
+              + (secondStepUnlock * 55)
+              + (unblocksWeave ? 75 : 0)
+              + (idx === 0 ? 45 : 0)
+              + (parent && parent.rank < lead.rank ? 24 : 0)
+              + (idx === start ? 14 : 0);
+
+            if (score > bestScore) {
+              bestScore = score;
+              bestMove = { col: c, index: idx, targetCol: tc, lead, freedFoundChain };
+            }
           }
         }
       }
 
       if (bestMove) {
-        hintHighlight = { type: 'tableau', col: bestMove.col, index: bestMove.index, targetType: 'tableau', targetCol: bestMove.targetCol };
-        showToast(`Move ${RANK_LABELS[bestMove.lead.rank]}${bestMove.lead.suit} to Column ${bestMove.targetCol + 1}.`);
-        renderAll(); return;
+        const extra = bestMove.freedFoundChain > 0 ? ' to open a Foundation move' : '';
+        return {
+          highlight: { type: 'tableau', col: bestMove.col, index: bestMove.index, targetType: 'tableau', targetCol: bestMove.targetCol },
+          text: `Move ${RANK_LABELS[bestMove.lead.rank]}${bestMove.lead.suit} onto Column ${bestMove.targetCol + 1}${extra}.`
+        };
       }
 
-      if (game.stock.length > 0) { showToast('Tap the Stock pile to deal 8 new cards.'); return; }
+      // 5. Deal from Stock
+      if (game.stock.length > 0) {
+        return { highlight: null, text: 'Tap the Stock pile to deal 8 new cards.' };
+      }
+
+      // 6. Smart Weave suggestion: pick a run whose removal immediately exposes a Foundation or empty col
       if (isWeaveUnlocked() && game.weave.length === 0) {
-        showToast('Lift a blocking card or sequence into The Weave to expose cards beneath.');
+        let bestWeave = null, bestWScore = -1;
+        for (let c = 0; c < 8; c++) {
+          const col = game.tableau[c];
+          if (col.length < 2) continue;
+          let start = col.length - 1;
+          while (start > 0 && isValidSequence(col.slice(start - 1))) start--;
+          for (let idx = start; idx < col.length; idx++) {
+            const parent = idx > 0 ? col[idx - 1] : null;
+            if (!parent) continue;
+            const sc = (findBestFoundationForCard(parent) !== -1 ? 90 : 0) + (idx === 1 && parent.rank === 13 ? 35 : 0);
+            if (sc > bestWScore) { bestWScore = sc; bestWeave = { col: c, index: idx, lead: col[idx] }; }
+          }
+        }
+        if (bestWeave && bestWScore > 0) {
+          return {
+            highlight: { type: 'tableau', col: bestWeave.col, index: bestWeave.index, targetType: 'weave' },
+            text: `Park ${RANK_LABELS[bestWeave.lead.rank]}${bestWeave.lead.suit} in The Weave to free the card beneath.`
+          };
+        }
+        return { highlight: null, text: 'Park a card or sequence in The Weave to uncover cards beneath.' };
+      }
+
+      return null;
+    }
+
+    function showHint() {
+      if (autoCompleting || game.won) return;
+      hintHighlight = null; selected = null;
+      const used = game.hintsUsed || 0;
+      if (used >= MAX_HINTS_PER_DEAL) {
+        showToast('All 3 hints used on this deal. Restart anytime or Resign to view a Solve.');
         return;
       }
-      showToast('No obvious moves found. Try Undo or Restart.');
+      const res = findSmartHint();
+      if (!res) {
+        showToast('No moves left on this branch. Try Undo, Restart, or Resign for How to Solve.');
+        return;
+      }
+      game.hintsUsed = used + 1;
+      hintHighlight = res.highlight;
+      showToast(res.text);
+      updateStatsUI();
+      renderAll();
     }
 
     /* =========================================================================
@@ -6228,48 +6510,48 @@
     function syncCardMetrics() {
       const vw = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 1024);
       const CARD_RATIO = 1.40;
-      let padX = 16;
-      let colGap = 9;
+      let padX = 18;
+      let colGap = 12;
       if (vw <= 560) { padX = 6; colGap = 3; }
-      else if (vw <= 720) { padX = 10; colGap = 5; }
-      else if (vw <= 900) { padX = 14; colGap = 7; }
+      else if (vw <= 720) { padX = 10; colGap = 6; }
+      else if (vw <= 900) { padX = 14; colGap = 8; }
 
-      const availW = Math.min(920, vw) - padX * 2;
-      const cardW = Math.max(36, Math.min(84, Math.floor((availW - 7 * colGap) / 8)));
+      const availW = Math.min(1040, vw) - padX * 2;
+      const cardW = Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap) / 8)));
       const cardH = Math.round(cardW * CARD_RATIO);
       const boardW = cardW * 8 + colGap * 7;
 
       let stockW, stockH, weaveMinW, foundW, foundH;
       if (vw > 860) {
-        stockW = Math.min(68, Math.round(cardW * 0.81));
+        stockW = Math.min(76, Math.round(cardW * 0.80));
         stockH = Math.round(stockW * CARD_RATIO);
-        weaveMinW = stockW + 12;
-        const foundGaps = 4 * 4 + 3 * 9;
-        const sideGaps = 38;
-        foundW = Math.max(50, Math.min(64, Math.floor((boardW - stockW - weaveMinW - foundGaps - sideGaps) / 8)));
+        weaveMinW = stockW + 14;
+        const foundGaps = 4 * 4 + 3 * 10;
+        const sideGaps = 44;
+        foundW = Math.max(54, Math.min(72, Math.floor((boardW - stockW - weaveMinW - foundGaps - sideGaps) / 8)));
         foundH = Math.round(foundW * CARD_RATIO);
       } else {
         const pairInner = vw <= 560 ? 2 : 4;
-        const pairOuter = vw <= 560 ? 5 : 9;
+        const pairOuter = vw <= 560 ? 5 : 10;
         const foundGaps = 4 * pairInner + 3 * pairOuter;
         foundW = Math.max(35, Math.min(cardW, Math.floor((boardW - foundGaps) / 8)));
         foundH = Math.round(foundW * CARD_RATIO);
-        stockW = Math.max(52, Math.min(74, cardW));
+        stockW = Math.max(54, Math.min(82, cardW));
         stockH = Math.round(stockW * CARD_RATIO);
-        weaveMinW = stockW + 12;
+        weaveMinW = stockW + 14;
       }
 
-      const cardPad = cardW <= 54 ? 3 : (cardW <= 74 ? 4 : 5);
-      const rankSz = Math.max(11, Math.round(cardW * 0.195));
-      const suitSz = Math.max(10, Math.round(cardW * 0.175));
-      const pipSz = Math.max(16, Math.round(cardW * 0.38));
-      const courtSz = Math.max(12, Math.round(cardW * 0.28));
+      const cardPad = cardW <= 54 ? 3 : (cardW <= 76 ? 4 : 6);
+      const rankSz = Math.max(11, Math.round(cardW * 0.18));
+      const suitSz = Math.max(10, Math.round(cardW * 0.165));
+      const pipSz = Math.max(16, Math.round(cardW * 0.39));
+      const courtSz = Math.max(12, Math.round(cardW * 0.29));
       const botSz = Math.max(9, Math.round(cardW * 0.125));
 
       const fRankSz = Math.max(10, Math.round(foundW * 0.21));
       const fSuitSz = Math.max(9, Math.round(foundW * 0.19));
-      const fPipSz = Math.max(14, Math.round(foundW * 0.38));
-      const fCourtSz = Math.max(11, Math.round(foundW * 0.28));
+      const fPipSz = Math.max(15, Math.round(foundW * 0.39));
+      const fCourtSz = Math.max(11, Math.round(foundW * 0.29));
 
       const root = document.documentElement;
       root.style.setProperty('--board-w', boardW + 'px');
@@ -6317,6 +6599,12 @@
       if (wMoves) wMoves.textContent = `${game.moves} ${game.moves === 1 ? 'Move' : 'Moves'}`;
       const undoBtn = document.getElementById('btn-undo');
       if (undoBtn) undoBtn.disabled = game.history.length === 0;
+      const hintBtn = document.getElementById('btn-hint');
+      if (hintBtn) {
+        const left = Math.max(0, MAX_HINTS_PER_DEAL - (game.hintsUsed || 0));
+        hintBtn.textContent = `Hint · ${left}`;
+        hintBtn.disabled = (left === 0);
+      }
     }
 
     function renderAll() {
@@ -6329,7 +6617,7 @@
       document.getElementById('deals-left-label').textContent = dealsLeft === 0 ? 'Spent' : String(dealsLeft);
       if (game.stock.length === 0) {
         stockEl.className = 'stock-pile empty';
-        stockEl.innerHTML = '<span>Empty</span>';
+        stockEl.innerHTML = '';
       } else {
         stockEl.className = 'stock-pile';
         const depth = dealsLeft >= 9 ? 4 : (dealsLeft >= 5 ? 3 : (dealsLeft >= 2 ? 2 : 0));
@@ -6364,7 +6652,7 @@
       statusLbl.textContent = unlocked ? 'Open' : '';
       statusLbl.style.color = unlocked ? '#e6c678' : '';
 
-      weaveEl.className = 'weave-box' + (unlocked ? ' unlocked' : '');
+      weaveEl.className = 'weave-box' + (unlocked ? ' unlocked' : '') + (game.weave.length > 0 ? ' has-cards' : '');
       const canDropWeave = activeMoving && !(dragState && dragState.source === 'weave') && !(selected && selected.source === 'weave') && canPlaceInWeave(activeMoving);
       if (canDropWeave || (hintHighlight && hintHighlight.targetType === 'weave')) weaveEl.classList.add('drop-valid');
 
@@ -6376,17 +6664,22 @@
       } else {
         const stackWrap = document.createElement('div');
         stackWrap.className = 'weave-stack';
-        const wStep = game.weave.length > 4
-          ? Math.max(14, Math.round(cardMetrics.stockH * 0.16))
-          : Math.max(17, Math.round(cardMetrics.stockH * 0.19));
-        stackWrap.style.height = (cardMetrics.stockH + (game.weave.length - 1) * wStep) + 'px';
+        const vw = window.innerWidth || 1024;
+        const count = game.weave.length;
+        const fanLeft = vw <= 860;
+        const maxOverhang = fanLeft ? Math.max(60, Math.round(vw * 0.42)) : Math.max(44, Math.floor((vw - (cardMetrics.cardW * 8 + 84)) / 2) - 24);
+        const idealStep = count > 6 ? 15 : (count > 4 ? 19 : 22);
+        const hStep = count > 1 ? Math.max(12, Math.min(idealStep, Math.floor(maxOverhang / (count - 1)))) : 0;
+        stackWrap.style.width = cardMetrics.stockW + 'px';
+        stackWrap.style.height = cardMetrics.stockH + 'px';
         const isSel = selected && selected.source === 'weave';
         const isDrg = dragState && dragState.dragging && dragState.source === 'weave';
         const isHnt = hintHighlight && hintHighlight.type === 'weave';
         game.weave.forEach((card, i) => {
           const cEl = createCardElement(card, { movable: true, selected: isSel, draggingSource: isDrg, hint: isHnt });
-          if (i < game.weave.length - 1) cEl.classList.add('tight-stack');
-          cEl.style.top = (i * wStep) + 'px';
+          if (i < count - 1) cEl.classList.add('w-horiz-buried');
+          cEl.style.top = '0px';
+          cEl.style.left = (fanLeft ? -((count - 1 - i) * hStep) : (i * hStep)) + 'px';
           cEl.style.zIndex = i + 1;
           bindCardInput(cEl, 'weave', -1, 0, true);
           cEl.addEventListener('click', (e) => e.stopPropagation());
@@ -7179,29 +7472,134 @@
       updateSolveBtnLabel();
     }
 
-    function updateSolveBtnLabel() {
-      const btn = document.getElementById('btn-how-to-solve');
-      if (!btn) return;
-      const left = progress.solveCredits || 0;
-      btn.textContent = left > 0
-        ? `How to Solve (Use 1 Credit · ${left} Left)`
-        : 'Get More Solve Credits (£2.99 for 10)';
+    /* =========================================================================
+       GUIDED SOLUTION PLAYER (PRE-VERIFIED WINNING PATHS: STEP 1 MOVE OR FULL)
+    ========================================================================= */
+    const SOLVED_DEAL_PATHS = {"1":[["tf",6,6],["s"],["tf",0,0],["s"],["tf",3,7],["tf",4,4],["tf",7,0],["s"],["s"],["tf",1,6],["tt",2,4,0],["s"],["tf",7,0],["s"],["tf",2,7],["s"],["tf",2,4],["tf",5,1],["tf",2,1],["tf",1,4],["tf",3,6],["tf",2,6],["tf",0,6],["s"],["tf",0,2],["tf",3,4],["s"],["tf",1,7],["tf",6,1],["s"],["tf",0,6],["tf",6,0],["s"],["tf",5,3],["s"],["tf",4,5],["tf",7,2],["tf",3,7],["tf",7,2],["tt",2,7,7],["tt",6,9,2],["tf",6,7],["tt",5,10,6],["tt",5,9,6],["tf",5,5],["tf",1,4],["tt",6,7,4],["tt",6,6,2],["tf",6,0],["tt",6,4,4],["tf",6,0],["tt",3,8,2],["tw",3,7],["tf",3,0],["wt",3],["tt",2,6,3],["tt",0,9,2],["tt",0,8,3],["tt",2,5,4],["tw",2,4],["tt",2,3,0],["tf",2,5],["tf",2,0],["tt",5,7,2],["tt",6,2,0],["tt",6,1,5],["tt",0,7,6],["tt",0,6,3],["tt",6,0,0],["tt",3,5,6],["tf",3,4],["tt",0,5,7],["tt",0,3,3],["tf",0,6],["tf",7,4],["tf",7,6],["tt",5,6,7],["tt",5,5,7],["tf",5,6],["tt",7,13,5],["tf",7,0],["tf",0,0],["tf",7,6],["tf",0,6],["wf",6],["tt",7,8,0],["tt",7,7,0],["tt",7,6,6],["tt",5,3,0],["tt",5,2,7],["tw",5,1],["tf",5,3],["tf",1,3],["tt",7,5,4],["tt",7,4,5],["tt",7,3,2],["tf",7,5],["tt",7,1,2],["tf",7,5],["tt",4,10,7],["tf",4,4],["tt",4,8,2],["tt",4,7,2],["tt",4,6,3],["tf",4,0],["tt",3,3,4],["tf",3,2],["tf",3,0],["tf",5,0],["tf",1,2],["tf",1,6],["tt",1,5,5],["tf",1,3],["tf",1,1],["tf",6,1],["tf",0,2],["tf",7,3],["tf",6,3],["tf",7,1],["tt",2,0,5],["tt",4,4,2],["tf",4,2],["tf",4,5],["tf",4,7],["tf",0,5],["tf",5,7],["tf",6,1],["tf",0,2],["tf",6,7],["tf",7,3],["tf",4,3],["tf",5,5],["tf",6,4],["tf",7,1],["tf",0,1],["tf",2,2],["tf",5,7],["tf",7,3],["tf",2,4],["tf",5,1],["tt",1,2,3],["tf",1,5],["wf",2],["tf",0,3],["tf",6,7],["tf",0,1],["tf",1,4],["tf",7,5],["tf",2,2],["tf",5,3],["tf",6,5],["tf",0,2],["tf",6,3],["tf",7,7],["tf",2,4],["tf",3,7],["tf",3,4],["tf",5,1],["tf",0,1],["tf",7,5],["tf",2,2],["tf",5,3],["tf",6,5],["tf",7,7]],"2":[["tf",0,2],["s"],["s"],["s"],["tf",6,0],["s"],["tf",2,4],["tf",3,6],["tf",6,5],["s"],["tf",5,4],["s"],["tf",7,3],["s"],["tf",0,6],["s"],["tf",5,0],["s"],["tf",0,2],["tf",2,5],["tf",6,3],["tf",7,2],["s"],["tf",6,7],["tf",6,7],["tf",4,0],["tf",0,2],["s"],["tf",6,1],["tf",4,1],["tt",5,9,2],["tt",5,8,6],["tf",5,1],["tf",5,4],["tt",3,10,4],["tf",3,6],["tf",3,6],["s"],["tf",1,4],["tf",7,2],["tt",0,8,2],["tf",0,2],["tt",4,11,2],["tt",0,6,7],["tt",4,9,0],["tf",4,2],["tf",2,2],["tt",2,11,4],["tt",1,11,3],["tt",1,10,7],["tt",2,9,0],["tt",2,8,6],["tt",2,7,7],["tt",5,6,4],["tt",5,5,0],["tw",1,9],["tt",0,5,1],["tf",0,0],["tf",3,0],["tf",2,0],["tf",2,6],["tf",3,6],["tt",3,7,2],["tf",3,6],["wt",3],["tw",0,3],["tf",0,4],["tt",1,8,5],["tf",1,4],["tf",0,0],["tf",4,6],["tf",1,6],["tt",1,5,2],["tf",1,6],["tf",0,6],["tt",3,5,6],["tf",3,0],["tf",3,4],["wt",0],["tw",3,2],["tt",3,1,0],["tf",3,7],["tt",6,7,0],["tt",4,7,6],["tf",4,4],["tf",6,4],["tf",2,4],["tt",6,5,3],["wt",6],["tt",6,4,4],["tw",6,3],["tf",6,2],["tf",3,2],["tt",5,5,3],["tf",5,4],["wf",4],["tf",5,4],["tf",2,2],["tw",5,2],["tf",5,2],["tf",5,5],["tf",4,5],["tf",1,5],["wf",5],["tf",6,1],["tt",1,2,6],["tf",1,2],["tt",7,9,5],["tt",1,0,7],["tt",7,8,6],["tw",7,7],["tt",3,7,7],["tf",3,5],["tt",7,6,3],["tf",7,3],["tf",3,3],["tf",4,3],["tf",7,5],["tf",3,1],["tf",4,1],["tt",3,2,4],["tf",3,6],["tt",4,4,3],["tf",4,5],["tf",5,5],["tt",7,3,5],["tt",2,4,7],["tf",2,3],["tt",7,2,1],["tf",7,3],["tf",7,7],["tt",2,2,7],["tf",2,7],["tf",3,7],["tf",2,7],["tf",3,1],["wf",3],["tf",0,1],["tf",3,7],["tf",0,7],["tf",3,0],["tf",4,5],["tf",4,3],["tf",0,0],["tf",4,1],["tf",3,3],["tf",5,1],["tf",5,3],["tf",6,7],["tf",0,7],["tf",0,5],["tf",3,0],["tf",1,0],["tf",6,1],["tf",3,3],["tf",5,1],["tf",0,3],["tf",1,6],["tf",6,7],["tf",3,0],["tf",5,7],["tf",6,5],["tf",7,1]],"3":[["s"],["s"],["tf",4,2],["s"],["tf",3,4],["s"],["s"],["tf",4,2],["tt",5,5,0],["tf",5,2],["tf",5,2],["s"],["tf",0,0],["tf",2,6],["tf",3,5],["s"],["tf",2,1],["tf",5,0],["tt",4,5,1],["tf",4,0],["tf",2,0],["s"],["tf",0,6],["tf",1,6],["tf",2,0],["tf",2,2],["s"],["tf",0,6],["tf",5,0],["tf",7,0],["tt",0,7,4],["s"],["tf",0,4],["s"],["tf",7,7],["tf",5,2],["tf",5,7],["tf",4,0],["s"],["tf",3,1],["tf",7,3],["tf",3,0],["tf",4,0],["tf",0,0],["tf",6,2],["tw",1,12],["tf",1,1],["tf",6,1],["tf",3,1],["tt",1,10,5],["tt",1,9,0],["tt",5,5,1],["tt",5,4,1],["tf",5,2],["wf",2],["tf",3,1],["tt",2,7,0],["tt",2,6,7],["tw",1,7],["tt",1,6,2],["tt",0,7,1],["tt",2,5,0],["tt",2,4,6],["tf",2,0],["tt",2,2,0],["tf",2,3],["tt",2,0,1],["wt",2],["tw",4,7],["tt",4,5,7],["tt",0,5,4],["tt",1,5,0],["tf",1,4],["tf",1,1],["tf",5,4],["tt",1,2,5],["tf",1,3],["tt",1,0,6],["tf",4,4],["tf",7,4],["tt",6,10,1],["tt",4,4,6],["tf",4,4],["tt",4,2,1],["tf",4,0],["tf",4,5],["tt",6,9,5],["tf",6,5],["tf",3,5],["tf",6,6],["tf",5,6],["tt",7,9,1],["tf",7,6],["tt",7,7,3],["tt",7,6,4],["tt",7,3,4],["tf",7,7],["tf",7,3],["tf",7,5],["tt",5,1,7],["tf",5,3],["tf",6,3],["tf",6,1],["tf",6,4],["tt",6,3,5],["tf",6,5],["tf",6,3],["tf",6,6],["tt",3,5,5],["tf",3,6],["tt",3,3,7],["tf",3,7],["tf",4,2],["tf",5,2],["tt",3,1,5],["tf",3,7],["tf",7,7],["tf",1,7],["tf",7,5],["tf",0,3],["tf",1,5],["tf",1,3],["tf",7,7],["tf",0,4],["tf",2,7],["tf",1,4],["tf",7,1],["tt",0,4,3],["tf",0,5],["tf",2,5],["tf",3,6],["tf",7,7],["tf",0,2],["tf",0,3],["tf",0,1],["tf",1,3],["tf",2,6],["tf",3,1],["tf",4,4],["tf",5,7],["tf",1,4],["tf",5,1],["tf",7,5],["tf",2,5],["wf",2],["tf",3,6],["tf",1,6],["tf",4,7],["tf",5,7],["tf",7,3],["tf",2,3],["tf",3,4],["tf",4,1],["tf",7,5]],"4":[["s"],["tt",1,0,7],["tt",0,1,1],["s"],["tf",0,0],["tf",7,2],["s"],["tf",1,4],["tf",2,6],["tf",2,4],["tt",2,1,4],["s"],["tf",3,1],["tf",4,5],["tf",5,0],["tf",5,5],["tf",7,0],["s"],["tf",4,7],["tt",2,2,5],["tt",2,0,0],["tt",0,1,2],["tf",0,6],["tt",6,5,3],["tt",7,4,6],["tt",6,4,0],["tt",6,3,4],["tt",3,4,6],["tt",4,3,3],["s"],["tt",3,7,7],["tt",6,5,5],["tt",3,3,5],["s"],["tf",5,2],["tf",4,0],["tt",6,5,3],["tf",6,0],["s"],["tt",7,7,1],["tf",0,0],["tt",7,4,0],["tf",5,6],["tt",0,4,3],["tt",7,1,0],["tf",7,2],["tt",5,5,0],["tt",0,3,7],["s"],["tt",7,10,6],["s"],["tf",5,1],["tf",6,3],["tt",7,10,0],["tf",5,4],["tf",1,0],["tf",7,4],["tt",1,8,6],["tt",1,6,3],["tf",1,4],["tt",5,3,1],["tt",5,2,3],["tt",4,6,5],["tt",6,5,4],["tt",3,11,5],["s"],["tf",5,1],["tf",0,0],["tf",2,5],["tf",3,2],["tt",1,7,2],["tt",1,4,2],["tt",1,3,2],["tt",3,10,1],["tt",2,9,6],["tt",2,8,3],["tf",2,3],["tt",2,6,4],["tt",2,5,4],["tt",3,5,7],["tt",6,5,3],["s"],["tf",4,3],["tf",3,3],["tf",7,6],["tt",7,9,6],["tf",1,6],["tt",4,5,5],["tt",4,4,0],["tt",6,5,4],["tt",6,2,2],["tf",6,2],["tt",4,3,1],["tf",4,2],["tf",4,5],["tt",4,0,6],["tt",5,7,4],["tf",5,6],["tt",1,10,4],["tf",1,4],["tf",1,6],["tf",5,4],["tf",1,4],["tf",5,6],["tf",5,4],["tf",6,6],["tf",6,4],["tt",3,3,6],["tt",3,2,0],["tf",3,7],["tf",4,7],["tf",3,7],["tf",2,5],["tf",4,1],["tf",4,3],["tf",6,1],["tf",2,3],["tf",7,7],["tf",4,1],["tf",6,7],["tf",6,1],["tf",7,5],["tf",2,5],["tf",4,2],["tf",2,2],["tf",7,3],["tt",1,2,3],["tf",1,7],["tf",4,1],["tf",6,7],["tf",7,5],["tf",3,2],["tf",4,7],["tt",5,0,1],["tt",0,6,5],["tf",0,3],["tf",0,0],["tf",2,1],["tf",6,5],["tf",0,2],["tf",1,6],["tf",2,7],["tf",7,3],["tf",3,5],["tf",4,0],["tf",6,3],["tf",0,4],["tf",1,0],["tf",2,5],["tf",7,1],["tf",3,2],["tf",4,3],["tf",5,6],["tf",6,1],["tf",0,6],["tf",2,2],["tf",6,3],["tf",7,7],["tf",1,7],["tf",3,0],["tf",1,0],["tf",4,4],["tf",0,4],["tf",5,1],["tf",2,1],["tf",7,5],["tf",3,6],["tf",4,7],["tf",5,2],["tf",6,5],["tf",7,3]],"5":[["tf",5,6],["s"],["tf",6,2],["tf",1,2],["s"],["s"],["s"],["s"],["tf",0,6],["tf",2,3],["tf",4,4],["tf",0,4],["tf",7,7],["s"],["s"],["tf",7,3],["s"],["tf",5,0],["tf",2,2],["s"],["tf",0,5],["tf",4,0],["tf",7,5],["tt",0,6,1],["s"],["tf",2,7],["tf",4,1],["s"],["tt",4,8,0],["tt",6,10,4],["s"],["tf",0,1],["tf",4,4],["tf",5,5],["tt",4,7,6],["tt",1,12,4],["tf",1,4],["tt",1,10,7],["tt",1,8,0],["tf",1,0],["tf",1,2],["tt",1,5,6],["tf",0,0],["tf",0,2],["tf",1,4],["tf",1,2],["tf",1,0],["tf",0,0],["tt",6,10,1],["tw",6,9],["tf",6,0],["tf",6,1],["tt",1,1,2],["tt",4,6,1],["tf",4,4],["tf",4,0],["tf",5,0],["tt",3,12,5],["tf",3,0],["tf",3,6],["tf",0,2],["tf",6,0],["tt",6,5,1],["tt",3,9,6],["tt",6,4,7],["tt",6,3,3],["tf",6,2],["tf",6,6],["tf",6,6],["tt",4,3,5],["tt",4,2,6],["tt",4,1,0],["tf",4,3],["tf",7,3],["tt",7,7,1],["tf",7,5],["tf",7,2],["tt",7,4,6],["tf",7,2],["tt",7,2,4],["tf",7,1],["tf",5,2],["tt",7,0,5],["tf",1,1],["tf",1,6],["tf",2,1],["tf",2,6],["tt",3,8,4],["tf",3,6],["tf",1,4],["wt",7],["tw",0,6],["tf",0,4],["tt",0,4,6],["tt",0,3,3],["tt",1,5,0],["tf",1,4],["tt",0,2,1],["tt",0,1,2],["tt",0,0,4],["wt",4],["tt",3,6,0],["tw",3,5],["tt",3,4,5],["tf",3,4],["tf",6,4],["tf",6,2],["tf",7,2],["tt",3,2,6],["tt",5,8,7],["tt",3,1,5],["tt",3,0,1],["wt",5],["tt",2,9,0],["tw",2,8],["tt",2,7,3],["tt",2,6,7],["wt",2],["tt",5,7,1],["tw",5,6],["tt",5,5,7],["tt",2,5,5],["tt",2,4,7],["tt",0,5,2],["tf",0,6],["tt",2,3,0],["tf",2,7],["tf",1,7],["tf",1,5],["tf",2,3],["wf",3],["tw",5,4],["tf",5,6],["tf",5,7],["tf",1,7],["tf",1,1],["tt",5,1,1],["tf",5,5],["tf",0,3],["tf",1,5],["tf",1,3],["tf",7,7],["tf",0,1],["tf",4,7],["tf",1,1],["tf",7,5],["tf",0,3],["tf",4,5],["tf",1,3],["tf",7,7],["tf",0,5],["tf",4,7],["tf",4,5],["tf",7,1],["tf",0,6],["tf",1,1],["tf",1,6],["tf",7,7],["tf",6,7],["wt",5],["tf",5,3],["tf",0,4],["tf",2,5],["tf",4,3],["tf",4,4],["tf",5,0],["tf",1,0],["tf",6,5],["tf",7,1],["tf",0,6],["tf",3,1],["tf",5,3],["tf",7,7]]};
+    const guidedSolve = { active: false, path: null, idx: 0, autoTimer: null, usedOnCurrent: false };
+
+    function stopGuidedSolve(keepUsedFlag) {
+      if (guidedSolve.autoTimer) { clearInterval(guidedSolve.autoTimer); guidedSolve.autoTimer = null; }
+      guidedSolve.active = false;
+      guidedSolve.path = null;
+      guidedSolve.idx = 0;
+      if (!keepUsedFlag) guidedSolve.usedOnCurrent = false;
+      const bar = document.getElementById('solve-bar');
+      if (bar) bar.classList.add('hidden');
+      const playBtn = document.getElementById('btn-solve-play');
+      if (playBtn) playBtn.textContent = 'Watch All';
     }
 
-    function useHowToSolve() {
+    function updateSolveBarUI() {
+      const bar = document.getElementById('solve-bar');
+      const st = document.getElementById('solve-bar-status');
+      const playBtn = document.getElementById('btn-solve-play');
+      if (!bar || !guidedSolve.active || !guidedSolve.path) return;
+      bar.classList.remove('hidden');
+      const total = guidedSolve.path.length;
+      const cur = Math.min(guidedSolve.idx, total);
+      if (st) st.textContent = `Guided Solve · Step ${cur} of ${total}`;
+      if (playBtn) playBtn.textContent = guidedSolve.autoTimer ? 'Pause' : 'Watch All';
+    }
+
+    function stepGuidedSolve() {
+      if (!guidedSolve.active || !guidedSolve.path || game.won) {
+        stopGuidedSolve(true);
+        return false;
+      }
+      if (guidedSolve.idx >= guidedSolve.path.length) {
+        stopGuidedSolve(true);
+        return false;
+      }
+      const m = guidedSolve.path[guidedSolve.idx++];
+      const t = m[0];
+      let ok = false;
+      if (t === 's') { dealFromStock(); ok = true; }
+      else if (t === 'tf') ok = executeMoveToFoundation({ source: 'tableau', col: m[1], index: game.tableau[m[1]].length - 1 }, m[2]);
+      else if (t === 'wf') ok = executeMoveToFoundation({ source: 'weave' }, m[1]);
+      else if (t === 'tt') ok = executeMoveToColumn({ source: 'tableau', col: m[1], index: m[2] }, m[3]);
+      else if (t === 'tw') ok = executeMoveToWeave({ source: 'tableau', col: m[1], index: m[2] });
+      else if (t === 'wt') ok = executeMoveToColumn({ source: 'weave' }, m[1]);
+
+      if (!ok || game.won || guidedSolve.idx >= guidedSolve.path.length) {
+        stopGuidedSolve(true);
+      } else {
+        updateSolveBarUI();
+      }
+      return ok;
+    }
+
+    function toggleAutoGuidedSolve() {
+      if (!guidedSolve.active) return;
+      if (guidedSolve.autoTimer) {
+        clearInterval(guidedSolve.autoTimer);
+        guidedSolve.autoTimer = null;
+        updateSolveBarUI();
+      } else {
+        stepGuidedSolve();
+        guidedSolve.autoTimer = setInterval(() => {
+          if (!guidedSolve.active || game.won) { stopGuidedSolve(true); return; }
+          stepGuidedSolve();
+        }, 280);
+        updateSolveBarUI();
+      }
+    }
+
+    function takeOverFromSolve() {
+      stopGuidedSolve(true);
+      showToast('Your turn. Finish the hand from here.');
+    }
+
+    function updateSolveBtnLabel() {
+      const btnStep = document.getElementById('btn-how-to-solve-step');
+      const btnFull = document.getElementById('btn-how-to-solve-full');
+      const left = progress.solveCredits || 0;
+      if (btnStep) {
+        btnStep.textContent = left > 0
+          ? `Step 1 Move (${left} Left)`
+          : 'Get Solve Credits (£2.99)';
+      }
+      if (btnFull) {
+        btnFull.style.display = left > 0 ? 'inline-block' : 'none';
+      }
+    }
+
+    function useHowToSolve(mode) {
       if ((progress.solveCredits || 0) <= 0) {
         closeResignModal();
         openCreditsModal();
         return;
       }
+      const dealKey = String(game.dealIdx || 1);
+      const path = (game.mode === 'campaign' && SOLVED_DEAL_PATHS[dealKey]) ? SOLVED_DEAL_PATHS[dealKey] : null;
       progress.solveCredits--;
       saveProgress();
       updateSolveBtnLabel();
       closeResignModal();
-      if (game.mode === 'daily') launchDailyHand();
-      else initCampaignDeal(game.dealIdx, false);
-      showHint();
-      showToast(`1 Solve Credit used (${progress.solveCredits} remaining). Highlighting opening path.`);
+
+      if (!path) {
+        if (game.mode === 'daily') launchDailyHand();
+        else initCampaignDeal(game.dealIdx, false);
+        const h = findSmartHint();
+        if (h) { hintHighlight = h.highlight; renderAll(); }
+        showToast(`1 Solve Credit used (${progress.solveCredits} left). Pre-recorded paths for Deals 6 to 200 arrive in the full app.`);
+        return;
+      }
+
+      initCampaignDeal(game.dealIdx, false);
+      guidedSolve.active = true;
+      guidedSolve.usedOnCurrent = true;
+      guidedSolve.path = path;
+      guidedSolve.idx = 0;
+      updateSolveBarUI();
+
+      if (mode === 'full') {
+        showToast(`Guided Solve started (${progress.solveCredits} credits left). Tap Take Over anytime.`);
+        toggleAutoGuidedSolve();
+      } else {
+        stepGuidedSolve();
+        showToast(`Step 1 shown (${progress.solveCredits} credits left). Tap Next Move or Take Over.`);
+      }
     }
 
     function openCreditsModal() { document.getElementById('credits-modal').classList.remove('hidden'); }
