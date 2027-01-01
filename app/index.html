@@ -4932,6 +4932,9 @@
 
       <div class="about-divider"></div>
       <h3 class="about-subhead">How to Play</h3>
+      <p class="sheet-prose" style="margin-bottom: 8px;">
+        Just like traditional solitaire, it is very simple to play.
+      </p>
       <ul class="about-rules-list">
         <li><strong>Build down in alternating colours</strong> across the eight columns. Move single cards or full alternating stacks, and use only <strong>Kings</strong> to fill empty spaces.</li>
         <li><strong>Double-tap</strong> any bottom card to send it up to the Foundations (Ace to King by suit). Tap the <strong>Stock</strong> pile to deal one card onto every column.</li>
@@ -5290,8 +5293,8 @@
   <div id="victory-modal" class="modal-backdrop hidden">
     <div class="paper-sheet quiet-sheet">
       <div class="quiet-emblem" id="victory-emblem" aria-hidden="true">♠</div>
-      <h2 class="quiet-title" id="victory-title">Deal 1 Solved</h2>
-      <p class="quiet-sub empty" id="victory-standing-line"></p>
+      <h2 class="quiet-title" id="victory-title">Splendid Victory</h2>
+      <p class="quiet-sub" id="victory-standing-line">Deal 1</p>
 
       <div class="quiet-ledger-line" id="victory-stat-line">00:00<span class="q-sep">&middot;</span>0 moves</div>
 
@@ -6687,14 +6690,13 @@
 
       const newStanding = getGuestBookStanding(Object.keys(progress.wonDeals || {}).length);
       const promoted = (game.mode === 'campaign' && newStanding.id !== prevStanding.id);
+      const dealLbl = game.mode === 'campaign'
+        ? `Deal ${game.dealIdx}`
+        : (game.mode === 'daily'
+            ? ((isSundayToday() && !isClubMember()) ? 'Sunday Hand' : 'Daily Hand')
+            : 'Weave Practice');
       const vicTitle = document.getElementById('victory-title');
-      if (vicTitle) {
-        vicTitle.textContent = game.mode === 'campaign'
-          ? `Deal ${game.dealIdx} Solved`
-          : (game.mode === 'daily'
-              ? ((isSundayToday() && !isClubMember()) ? 'Sunday Hand Solved' : 'Daily Hand Solved')
-              : 'Practice Complete');
-      }
+      if (vicTitle) vicTitle.textContent = 'Splendid Victory';
 
       const vicEmblem = document.getElementById('victory-emblem');
       const vicStanding = document.getElementById('victory-standing-line');
@@ -6702,14 +6704,13 @@
         if (promoted) {
           vicEmblem.classList.add('has-medallion');
           vicEmblem.innerHTML = getGuestMedallionSvg(newStanding.id);
-          vicStanding.textContent = `New Standing · ${newStanding.title}`;
-          vicStanding.classList.remove('empty');
+          vicStanding.textContent = `${dealLbl} · New Standing: ${newStanding.title}`;
         } else {
           vicEmblem.classList.remove('has-medallion');
           vicEmblem.textContent = '♠';
-          vicStanding.textContent = '';
-          vicStanding.classList.add('empty');
+          vicStanding.textContent = dealLbl;
         }
+        vicStanding.classList.remove('empty');
       }
 
       const statLine = document.getElementById('victory-stat-line');
@@ -9135,13 +9136,13 @@
       game.hintsUsed = 0;
       guidedSolve.usedOnCurrent = false;
       const vicTitle = document.getElementById('victory-title');
-      if (vicTitle) vicTitle.textContent = 'Deal 3 Solved';
+      if (vicTitle) vicTitle.textContent = 'Splendid Victory';
       const vicEmblem = document.getElementById('victory-emblem');
       const vicStanding = document.getElementById('victory-standing-line');
       if (vicEmblem && vicStanding) {
         vicEmblem.classList.add('has-medallion');
         vicEmblem.innerHTML = getGuestMedallionSvg('tea');
-        vicStanding.textContent = 'New Standing · Tea Guest';
+        vicStanding.textContent = 'Deal 3 · New Standing: Tea Guest';
         vicStanding.classList.remove('empty');
       }
       const statLine = document.getElementById('victory-stat-line');
