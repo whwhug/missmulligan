@@ -4482,9 +4482,29 @@
 
     /* RESTRAINED TWO-COLUMN PRINTED INVITATION (OWN VS THE MILLIGAN CLUB) */
     .tier-sheet {
-      max-width: 630px;
+      max-width: 680px;
       width: 94vw;
       text-align: center;
+      font-family: var(--font-dealbook);
+    }
+
+    .tier-sheet .drawer-sub {
+      font-family: var(--font-dealbook);
+      font-style: normal;
+      font-size: 15.5px;
+      color: rgba(230, 212, 176, 0.84);
+      max-width: 520px;
+      margin: 0 auto 18px;
+      line-height: 1.42;
+    }
+
+    .tier-foot-note {
+      margin: 2px auto 14px;
+      font-family: var(--font-dealbook);
+      font-size: 13.5px;
+      color: rgba(220, 198, 154, 0.76);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
     }
 
     .club-member-card {
@@ -4550,11 +4570,11 @@
     }
 
     .tier-col-name {
-      font-family: var(--font-display);
-      font-size: 23px;
+      font-family: var(--font-dealbook);
+      font-size: 26px;
       font-weight: 400;
       color: #f6efe0;
-      line-height: 1.15;
+      line-height: 1.12;
       margin-bottom: 5px;
     }
 
@@ -4573,39 +4593,41 @@
     }
 
     .tier-col-price {
-      font-family: var(--font-book);
-      font-size: 18px;
+      font-family: var(--font-dealbook);
+      font-size: 20px;
       color: #e6cca0;
       margin-bottom: 2px;
     }
 
     .tier-col-note {
-      font-size: 13px;
-      font-style: italic;
-      color: rgba(202, 184, 150, 0.66);
+      font-family: var(--font-dealbook);
+      font-size: 14px;
+      font-style: normal;
+      color: rgba(208, 190, 156, 0.68);
       margin-bottom: 14px;
       min-height: 18px;
     }
 
     .tier-lines {
-      border-top: 1px solid rgba(184, 152, 92, 0.15);
+      border-top: 1px solid rgba(184, 152, 92, 0.16);
       margin-bottom: 18px;
     }
 
     .tier-line {
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(184, 152, 92, 0.13);
-      font-size: 14px;
-      color: rgba(240, 229, 206, 0.84);
-      line-height: 1.35;
+      padding: 8.5px 0;
+      border-bottom: 1px solid rgba(184, 152, 92, 0.14);
+      font-family: var(--font-dealbook);
+      font-size: 15px;
+      color: rgba(242, 232, 210, 0.88);
+      line-height: 1.28;
     }
 
     .tier-col-btn {
       width: 100%;
       padding: 11px 12px;
-      font-family: var(--font-book);
-      font-size: 12px;
-      letter-spacing: 0.14em;
+      font-family: var(--font-dealbook);
+      font-size: 12.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
@@ -5179,7 +5201,7 @@
   <div id="upgrade-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUpgradeModal()">
     <div class="paper-sheet tier-sheet">
       <img class="sheet-logo-hdr" src="logos/opt1_bar.png" alt="Miss Milligan" />
-      <p class="drawer-sub" id="upgrade-sub" style="margin-bottom:14px;">Two ways to play.</p>
+      <p class="drawer-sub" id="upgrade-sub">Own the game permanently, or join the daily club.</p>
 
       <div id="club-member-card" class="club-member-card hidden">
         <div class="club-card-title">The Milligan Club</div>
@@ -5195,8 +5217,9 @@
             <div class="tier-col-note">Once, yours to keep</div>
             <div class="tier-lines">
               <div class="tier-line">All 200 deals</div>
-              <div class="tier-line">All five rooms &amp; Night Cards</div>
-              <div class="tier-line">Gramophone &amp; 10 Rewinds</div>
+              <div class="tier-line">Five rooms &amp; room ambience</div>
+              <div class="tier-line">Night Cards &amp; Gramophone</div>
+              <div class="tier-line">10 Guided Solves</div>
             </div>
           </div>
           <button id="btn-upgrade-full" class="sheet-btn-quiet tier-col-btn" onclick="simulateSelectTier('full')">Own Miss Milligan</button>
@@ -5206,20 +5229,22 @@
           <div>
             <div class="tier-col-name">The Milligan Club</div>
             <div class="tier-col-price" id="club-price-line">£24.99 / year</div>
-            <div class="tier-col-note" id="club-note-line">Founding Member · £3.99 monthly</div>
+            <div class="tier-col-note" id="club-note-line">Or £3.99 monthly</div>
             <div class="tier-lines">
               <div class="tier-line">Everything in Full Edition</div>
-              <div class="tier-line">Daily Milligan, Archive &amp; Honour Roll</div>
-              <div class="tier-line">Unlimited Hints &amp; Rewinds</div>
-              <div class="tier-line" id="club-credit-line" style="color:rgba(230,204,160,0.84);">Own Full Edition? £9.99 credited (£14.99 Year 1)</div>
+              <div class="tier-line">A fresh shared hand every morning</div>
+              <div class="tier-line">Daily leaderboard &amp; previous days' hands</div>
+              <div class="tier-line">Unlimited Hints &amp; Guided Solves</div>
             </div>
           </div>
           <button id="btn-upgrade-club" class="sheet-btn-primary tier-col-btn" onclick="simulateSelectTier('club')">Join the Club</button>
         </div>
       </div>
 
-      <div class="sheet-actions" style="justify-content:center; margin-top:4px;">
-        <button class="sheet-btn-quiet" onclick="closeUpgradeModal()">Not Now</button>
+      <div class="tier-foot-note" id="tier-foot-note">Unlimited Undos &amp; zero ads on every edition · Already own Full Edition? £9.99 credited (£14.99 Year 1).</div>
+
+      <div class="quiet-links-row" style="margin-top:2px;">
+        <button type="button" class="quiet-link-btn" onclick="closeUpgradeModal()">Not Now</button>
       </div>
 
       <div class="founder-toggle-bar">
@@ -5616,23 +5641,23 @@
       const priceClub = document.getElementById('club-price-line');
       const noteClub = document.getElementById('club-note-line');
       const btnClub = document.getElementById('btn-upgrade-club');
-      const creditLine = document.getElementById('club-credit-line');
+      const footNote = document.getElementById('tier-foot-note');
       if (priceClub && noteClub && btnClub) {
         if (isClubMember()) {
           priceClub.textContent = '£24.99 / year';
           noteClub.textContent = `Founding Member · No. ${progress.memberNo || '00001'}`;
           btnClub.textContent = 'Active Member ✓';
-          if (creditLine) creditLine.style.display = 'none';
+          if (footNote) footNote.textContent = 'Unlimited Undos & zero ads · Permanent Member No. included.';
         } else if (progress.ownedFull) {
           priceClub.innerHTML = '<span class="price-was">£24.99</span>£14.99 / first year';
-          noteClub.textContent = 'Your £9.99 credited in full · then £24.99/yr';
+          noteClub.textContent = 'Your £9.99 credited · then £24.99/yr';
           btnClub.textContent = 'Upgrade to Club · £14.99';
-          if (creditLine) creditLine.style.display = 'none';
+          if (footNote) footNote.textContent = 'Unlimited Undos included · Cancel anytime and keep your Full Edition forever.';
         } else {
           priceClub.textContent = '£24.99 / year';
-          noteClub.textContent = 'Founding Member · £3.99 monthly';
+          noteClub.textContent = 'Or £3.99 monthly';
           btnClub.textContent = 'Join the Club';
-          if (creditLine) creditLine.style.display = 'block';
+          if (footNote) footNote.textContent = 'Unlimited Undos & zero ads on every edition · Already own Full Edition? £9.99 credited (£14.99 Year 1).';
         }
       }
     }
@@ -6201,7 +6226,7 @@
         openUpgradeModal(
           'daily_hand',
           '',
-          `Monday to Saturday daily hands are for Milligan Club members. The Sunday Milligan is free for everyone.`
+          `Every morning, Club members play the same fresh deal and compare times on the daily leaderboard. Sundays are free for everyone.`
         );
         return;
       }
@@ -8780,7 +8805,7 @@
         launchDailyHandFromBook();
       } else {
         closeDealBook();
-        openUpgradeModal('daily_sunday', '', 'Monday to Saturday daily hands are for Milligan Club members. The Sunday Milligan is free for everyone.');
+        openUpgradeModal('daily_sunday', '', 'Every morning, Club members play the same fresh deal and compare times on the daily leaderboard. Sundays are free for everyone.');
       }
     }
 
@@ -9109,7 +9134,7 @@
     ========================================================================= */
     function openUpgradeModal(source, customTitle, customSub) {
       const subEl = document.getElementById('upgrade-sub');
-      if (subEl) subEl.textContent = customSub || 'Two ways to play.';
+      if (subEl) subEl.textContent = customSub || 'Own the game permanently, or join the daily club.';
       updateHomeUI();
       document.getElementById('upgrade-modal').classList.remove('hidden');
     }
