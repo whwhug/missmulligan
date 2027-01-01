@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -1328,6 +1328,7 @@
     :root {
       --font-book: "EB Garamond", "Baskerville", "Hoefler Text", Georgia, serif;
       --font-display: "Cormorant Garamond", "Baskerville", "Hoefler Text", Georgia, serif;
+      --font-dealbook: "Bellefair", "EB Garamond", "Baskerville", Georgia, serif;
     }
 
     html, body {
@@ -3479,359 +3480,677 @@
       letter-spacing: 0.1em;
     }
 
-    /* DEAL BOOK: HEIRLOOM MINIATURE PLAYING CARDS & FANNED DAILY BANNER */
-    .deal-book-sheet {
-      max-width: 700px;
-      width: 96vw;
-      max-height: 88vh;
-      overflow-y: auto;
-      text-align: left;
-    }
-
-    .deal-book-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .deal-book-header .sheet-title { text-align: left; }
-
-    .deal-book-stats {
-      font-size: 12.5px;
-      color: rgba(232, 206, 148, 0.72);
-      margin-bottom: 14px;
-    }
-
-    .daily-card {
-      background: linear-gradient(145deg, #18422f 0%, #0e291d 100%);
-      border: 1px solid #c4a056;
-      box-shadow: inset 0 1px 0 rgba(255, 236, 186, 0.2), 0 8px 22px rgba(0, 0, 0, 0.45);
-      border-radius: 4px;
-      padding: 14px 16px;
-      color: #f6eedb;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-
-    .daily-card-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .daily-fan {
+    /* =========================================================================
+       OPEN DEAL BOOK & THE GUEST BOOK (50/50 LEATHER-BOUND VOLUME, BELLEFAIR)
+    ========================================================================= */
+    .openbook-cover {
       position: relative;
-      width: 44px;
-      height: 50px;
-      flex-shrink: 0;
+      width: min(1140px, 95vw);
+      height: min(678px, 90vh);
+      padding: 12px 15px 15px;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #2b1d14 0%, #19100a 60%, #120b07 100%);
+      border: 1px solid rgba(206, 174, 114, 0.42);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 3px #18100b,
+        inset 0 0 0 4px rgba(206, 174, 114, 0.14);
+      display: flex;
+      font-family: var(--font-dealbook);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .daily-mini-card {
-      position: absolute;
-      width: 32px;
-      height: 44px;
+    .openbook-pages {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       border-radius: 3px;
-      background: linear-gradient(165deg, #faf4e6 0%, #eadec5 100%);
-      border: 1px solid rgba(74, 56, 30, 0.45);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      position: relative;
+      background: #f5eedc;
+      box-shadow:
+        -3px 0 0 #d5c7ab,
+        -6px 0 0 #b8a88b,
+        3px 0 0 #d5c7ab,
+        6px 0 0 #b8a88b,
+        0 6px 18px rgba(0, 0, 0, 0.52);
+    }
+
+    .openbook-spine {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 52px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg,
+        rgba(56, 40, 22, 0) 0%,
+        rgba(56, 40, 22, 0.08) 32%,
+        rgba(38, 25, 12, 0.22) 48%,
+        rgba(22, 14, 6, 0.30) 50%,
+        rgba(38, 25, 12, 0.16) 53%,
+        rgba(56, 40, 22, 0.05) 70%,
+        rgba(56, 40, 22, 0) 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .ob-page {
+      position: relative;
+      padding: 26px 38px 22px;
+      color: #241b13;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .ob-page-left {
+      background: linear-gradient(90deg, #f3ebd7 0%, #f8f2e4 78%, #ede2ca 100%);
+      padding-right: 46px;
+    }
+
+    .ob-page-right {
+      background: linear-gradient(90deg, #ebe0c8 0%, #f8f2e4 10%, #f5eedc 100%);
+      padding-left: 44px;
+      padding-right: 34px;
+    }
+
+    .ob-top-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8b7758;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(110, 88, 56, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .ob-top-rule.club-hdr span:last-child { color: #1b4532; }
+    .ob-page-right .ob-top-rule { padding-right: 38px; }
+
+    .ob-close-btn {
+      appearance: none;
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 28px;
+      height: 28px;
+      border-radius: 3px;
+      border: 1px solid rgba(110, 88, 56, 0.26);
+      background: rgba(250, 245, 234, 0.78);
+      color: #5e4b36;
+      font-family: var(--font-dealbook);
+      font-size: 19px;
+      line-height: 1;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, serif;
-      font-size: 11px;
-      font-weight: 700;
+      cursor: pointer;
+      z-index: 6;
+      transition: background 140ms, border-color 140ms, color 140ms;
+    }
+
+    .ob-close-btn:hover {
+      background: #fffdf7;
+      border-color: rgba(110, 88, 56, 0.55);
+      color: #1f170f;
+    }
+
+    /* Left-page Title + Editorial Standing Link (no pill border) */
+    .ob-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ob-book-title {
+      font-size: 36px;
+      font-weight: 400;
+      color: #1b140d;
+      letter-spacing: 0.01em;
       line-height: 1;
-      color: #1f1914;
     }
 
-    .daily-mini-card.back-c {
-      left: 0;
-      top: 4px;
-      transform: rotate(-11deg);
-      color: #a8202a;
+    .ob-standing-trigger {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-dealbook);
+      transition: opacity 140ms;
     }
 
-    .daily-mini-card.front-c {
-      left: 11px;
-      top: 2px;
-      transform: rotate(7deg);
-      color: #1c1814;
+    .ob-standing-trigger:hover .ob-st-link-text {
+      color: #1b4532;
+      border-bottom-color: rgba(27, 69, 50, 0.72);
     }
 
-    .daily-card-kicker {
-      font-size: 10px;
-      letter-spacing: 0.13em;
+    .ob-standing-trigger:hover .ob-st-arrow {
+      transform: translateX(2px);
+      color: #1b4532;
+    }
+
+    .ob-tr-med {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(28, 20, 10, 0.18));
+    }
+
+    .ob-tr-med svg { width: 100%; height: 100%; display: block; }
+
+    .ob-st-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .ob-st-name {
+      font-size: 16.5px;
+      color: #1b140d;
+      letter-spacing: 0.01em;
+    }
+
+    .ob-st-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: #6e5735;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .ob-st-link-text {
+      border-bottom: 1px solid rgba(110, 87, 53, 0.48);
+      padding-bottom: 1px;
+      transition: color 140ms, border-color 140ms;
+    }
+
+    .ob-st-arrow {
+      font-size: 12px;
+      color: #8c7046;
+      transition: transform 140ms, color 140ms;
+    }
+
+    /* Dark Emerald Daily Milligan Card inside Left Page */
+    .ob-daily-card {
+      background: linear-gradient(155deg, #173a2b 0%, #102b1f 100%);
+      border-radius: 4px;
+      padding: 18px 20px 16px;
+      border: 1px solid rgba(196, 164, 102, 0.36);
+      box-shadow: 0 12px 26px rgba(14, 24, 18, 0.28);
+      color: #f4ebd8;
+      margin-bottom: 20px;
+    }
+
+    .ob-daily-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .ob-daily-date {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #e6c678;
-      font-weight: 700;
+      color: #c7b185;
       margin-bottom: 3px;
     }
 
-    .daily-card-title {
-      font-size: 17px;
-      color: #faf3e3;
+    .ob-daily-title {
+      font-size: 25px;
       font-weight: 400;
+      color: #faf3e3;
+      line-height: 1.05;
     }
 
-    .daily-card-sub {
-      font-size: 11.5px;
-      color: rgba(246, 238, 219, 0.72);
-      margin-top: 2px;
+    .ob-mini-cards {
+      display: flex;
+      position: relative;
+      width: 50px;
+      height: 40px;
+      flex-shrink: 0;
     }
 
-    .daily-play-btn {
-      appearance: none;
-      background: #efe4cb;
-      color: #16100a;
-      border: 1px solid rgba(246, 236, 212, 0.65);
-      border-radius: 2px;
-      padding: 9px 16px;
+    .ob-mc {
+      width: 28px;
+      height: 40px;
+      border-radius: 3px;
+      background: #fbf6ea;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      position: absolute;
+      padding: 3px 4px;
       font-family: Georgia, serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .ob-mc.c1 { left: 0; top: 3px; transform: rotate(-9deg); color: #8d2424; }
+    .ob-mc.c2 { right: 0; top: 0; transform: rotate(6deg); color: #1d1a16; }
+    .ob-mc-pip { font-size: 13px; text-align: center; margin-top: 4px; font-weight: 400; }
+
+    .ob-honour-hdr {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: #a7b8ad;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(244, 235, 216, 0.12);
+      margin-bottom: 4px;
+    }
+
+    .ob-honour-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(244, 235, 216, 0.08);
+      font-size: 15.5px;
+      color: #ece3cf;
+    }
+
+    .ob-honour-row:last-of-type { border-bottom: none; }
+    .ob-honour-row.me {
+      background: rgba(244, 235, 216, 0.09);
+      border-radius: 3px;
+      color: #fffaf0;
+    }
+
+    .ob-h-left { display: flex; align-items: center; gap: 8px; }
+    .ob-h-rank { color: #b5a37e; width: 14px; }
+    .ob-h-seal { width: 20px; height: 20px; flex-shrink: 0; }
+    .ob-h-seal svg { width: 100%; height: 100%; display: block; }
+    .ob-h-stat { font-size: 14.5px; color: #d5ccb8; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+    .ob-h-star { color: #dfc078; margin-left: 4px; font-size: 12.5px; }
+
+    .ob-daily-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(244, 235, 216, 0.12);
+    }
+
+    .ob-daily-btn {
+      appearance: none;
+      border: none;
+      background: #f5eedc;
+      color: #163325;
+      padding: 8px 16px;
+      border-radius: 3px;
+      font-family: var(--font-dealbook);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: background 140ms, transform 140ms;
     }
 
-    .daily-play-btn:hover { background: #f8f0dc; }
+    .ob-daily-btn:hover { background: #fffdf7; transform: translateY(-1px); }
 
-    .deal-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(216, 184, 120, 0.22);
-      padding-bottom: 8px;
-    }
-
-    .deal-tab {
+    .ob-daily-link {
       appearance: none;
       background: none;
-      border: 1px solid transparent;
-      color: rgba(235, 212, 160, 0.65);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 3px;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-dealbook);
+      font-size: 14.5px;
+      color: #cfbe99;
       cursor: pointer;
-      margin-right: 6px;
-      margin-bottom: 4px;
+      transition: color 140ms;
     }
 
-    .deal-tab:hover { color: #f6ecd6; }
+    .ob-daily-link:hover { color: #faf3e3; }
+    .ob-daily-link.static { cursor: default; color: rgba(215, 200, 170, 0.78); }
 
-    .deal-tab.active {
-      background: linear-gradient(180deg, #1d4d37 0%, #133425 100%);
-      border-color: #c6a154;
-      color: #faf2df;
+    /* Left-page Filter Index */
+    .ob-filters { margin-top: auto; margin-bottom: 12px; }
+
+    .ob-filter-row {
+      appearance: none;
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(110, 88, 56, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 2px;
+      font-family: var(--font-dealbook);
+      font-size: 17.5px;
+      color: #6e5f4b;
+      cursor: pointer;
+      text-align: left;
+      transition: color 140ms, border-color 140ms;
     }
 
-    .deal-grid {
+    .ob-filter-row:hover { color: #2b2116; }
+    .ob-filter-row.active {
+      color: #1b140d;
+      border-bottom-color: rgba(110, 88, 56, 0.38);
+    }
+
+    .ob-filter-row .cnt { font-size: 13.5px; color: #9a8769; font-variant-numeric: tabular-nums; }
+
+    .ob-foot-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8b7758;
+      padding-top: 11px;
+      border-top: 1px solid rgba(110, 88, 56, 0.2);
+    }
+
+    .ob-foot-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-dealbook);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #3d3123;
+      cursor: pointer;
+      transition: color 140ms;
+    }
+
+    .ob-foot-btn:hover:not(:disabled) { color: #1b4532; }
+    .ob-foot-btn:disabled { color: #b9aa90; cursor: default; }
+    .ob-foot-btn.accent { color: #7c5b22; }
+    .ob-foot-btn.accent:hover { color: #1b4532; }
+
+    /* Right Page: 5x4 Playing-Card Packs Grid */
+    .ob-deck-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      grid-gap: 11px;
-      gap: 11px;
-      margin-bottom: 16px;
+      gap: 12px 11px;
+      flex: 1;
+      align-content: center;
+      overflow-y: auto;
+      padding: 4px 2px;
     }
 
-    @media (max-width: 580px) {
-      .deal-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    }
-
-    /* Miniature Playing-Card Deal Tile (Face-Up Vintage Ivory vs Face-Down Lattice Back) */
-    .deal-tile {
+    .ob-deck {
       appearance: none;
+      aspect-ratio: 0.72;
+      border-radius: 5px;
       position: relative;
-      background: linear-gradient(162deg, #f8f2e4 0%, #eadec5 100%);
-      border: 1px solid #b59760;
-      border-radius: 6px;
-      padding: 8px 6px 7px;
-      text-align: center;
+      background: linear-gradient(180deg, #fffdf7 0%, #f7f0df 100%);
+      border: 1px solid rgba(120, 98, 66, 0.28);
+      box-shadow: 0 2px 0 #ded3bc, 0 4px 0 #cbbe9f, 0 6px 10px rgba(34, 24, 12, 0.14);
+      padding: 5px;
+      display: flex;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 122px;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48), inset 0 0 0 3px rgba(250, 244, 230, 0.7), inset 0 0 0 4px rgba(154, 122, 64, 0.25);
-      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms, border-color 150ms;
-      overflow: hidden;
+      font-family: var(--font-dealbook);
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms, border-color 160ms;
     }
 
-    .deal-tile:hover {
-      transform: translateY(-3px);
-      border-color: #ebd08e;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.62), inset 0 0 0 3px rgba(250, 244, 230, 0.8), inset 0 0 0 4px rgba(186, 146, 70, 0.4);
+    .ob-deck:hover {
+      transform: translateY(-4px);
+      border-color: rgba(145, 112, 54, 0.65);
+      box-shadow: 0 3px 0 #d8ceba, 0 6px 0 #c3b699, 0 14px 22px rgba(24, 18, 10, 0.22);
     }
 
-    .deal-tile.current {
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 0 0 2px rgba(250, 244, 230, 0.85);
-      border-color: rgba(212, 184, 124, 0.88);
-    }
-
-    .deal-card-corner {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: Georgia, serif;
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1;
-      color: #241c14;
-      padding: 0 2px;
-    }
-
-    .deal-card-corner.red { color: #a8202a; }
-
-    .deal-card-corner .lead-sig {
-      font-size: 9.5px;
-      opacity: 0.78;
-      letter-spacing: -0.02em;
-    }
-
-    .deal-card-center {
-      width: 78%;
-      border: 1px solid rgba(138, 108, 56, 0.34);
+    .ob-deck .cframe {
+      flex: 1;
       border-radius: 3px;
-      padding: 6px 2px 5px;
-      margin: 4px 0;
-      background: rgba(255, 252, 244, 0.45);
+      border: 1px solid rgba(145, 118, 78, 0.22);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      padding: 2px;
     }
 
-    .deal-tile-num {
-      font-family: Georgia, serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #1f1710;
-      line-height: 1;
+    .ob-cnum { font-size: 26px; color: #1f170f; line-height: 1; }
+    .ob-clbl { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px; }
+    .ob-clbl-hover { display: none; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 4px; }
+    .ob-deck:hover .ob-clbl-rest { display: none; }
+    .ob-deck:hover .ob-clbl-hover { display: block; }
+    .ob-cmeta { font-size: 10px; margin-top: 2px; opacity: 0.86; font-variant-numeric: tabular-nums; }
+
+    .ob-deck.open .ob-clbl-hover { color: #6e5735; }
+
+    .ob-deck.won {
+      background: linear-gradient(165deg, #1b4331 0%, #122d21 100%);
+      border-color: #2f5e47;
+      box-shadow: 0 2px 0 #0f261b, 0 4px 0 #0a1b13, 0 6px 12px rgba(10, 22, 16, 0.24);
+    }
+    .ob-deck.won:hover {
+      border-color: #cfa95b;
+      box-shadow: 0 3px 0 #0f261b, 0 6px 0 #0a1b13, 0 14px 24px rgba(10, 24, 16, 0.34);
+    }
+    .ob-deck.won .cframe { border-color: rgba(212, 179, 106, 0.42); }
+    .ob-deck.won .ob-cnum { color: #faf2df; }
+    .ob-deck.won .ob-clbl, .ob-deck.won .ob-clbl-hover { color: #d8ba76; }
+    .ob-deck.won .ob-cmeta { color: #b8c9bf; }
+    .ob-star { position: absolute; top: 7px; right: 8px; font-size: 10px; color: #dfc078; }
+
+    .ob-deck.saved { border-color: rgba(45, 76, 122, 0.48); }
+    .ob-deck.saved:hover { border-color: #264778; }
+    .ob-deck.saved .ob-clbl, .ob-deck.saved .ob-clbl-hover { color: #264778; }
+    .ob-deck.saved .ob-cmeta { color: #546987; }
+
+    .ob-deck.unfinished {
+      background: linear-gradient(180deg, #faf2df 0%, #f1e4c6 100%);
+      border-color: rgba(145, 62, 54, 0.38);
+    }
+    .ob-deck.unfinished:hover { border-color: #8c342d; }
+    .ob-deck.unfinished .ob-clbl, .ob-deck.unfinished .ob-clbl-hover { color: #8c342d; }
+    .ob-deck.unfinished .ob-cmeta { color: #806856; }
+
+    .ob-deck.current-playing {
+      outline: 2px solid rgba(185, 147, 76, 0.65);
+      outline-offset: 2px;
     }
 
-    .deal-tile-status {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 3px;
-      color: #705836;
-    }
-
-    .deal-tile-meta {
-      width: 100%;
-      font-size: 9px;
-      color: #5e4b32;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      min-height: 11px;
-    }
-
-    /* Won Deal: Gilded Emerald & Gold Honour Playing Card */
-    .deal-tile.won {
-      background: linear-gradient(158deg, #1b4b35 0%, #0f2e20 100%);
-      border-color: #d4b064;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 0 0 3px #123324, inset 0 0 0 4px rgba(235, 208, 142, 0.42);
-    }
-
-    .deal-tile.won .deal-card-corner { color: #ebd08e; }
-    .deal-tile.won .deal-card-center { border-color: rgba(235, 208, 142, 0.42); background: rgba(10, 28, 19, 0.35); }
-    .deal-tile.won .deal-tile-num { color: #faf1da; }
-    .deal-tile.won .deal-tile-status { color: #9de0b5; }
-    .deal-tile.won .deal-tile-meta { color: rgba(240, 229, 206, 0.78); }
-
-    /* Unfinished / Revisit: Antique Parchment Card with Crimson Bookmark Ribbon */
-    .deal-tile.attempted {
-      background: linear-gradient(162deg, #f5e6c8 0%, #e4cd9e 100%);
-      border-color: #c28e3a;
-    }
-
-    .deal-tile.attempted::after {
-      content: "";
+    .ob-rib {
       position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 9px;
-      height: 14px;
-      background: linear-gradient(180deg, #9c2329 0%, #6d1217 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      top: -1px;
+      left: 9px;
+      width: 7px;
+      height: 13px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    }
+    .ob-rib.navy { background: #264778; }
+    .ob-rib.crimson { background: #8c2e28; }
+
+    /* Sealed Burgundy & Gold De La Rue Packs (Locked Deals 4 to 200 on Free) */
+    .ob-deck.locked {
+      background: #4e1720;
+      border-color: #6b2932;
+      box-shadow: 0 2px 0 #d5c7ad, 0 4px 0 #beaf92, 0 6px 10px rgba(34, 24, 12, 0.16);
+      padding: 4px;
     }
 
-    .deal-tile.attempted .deal-tile-status { color: #8c4a0e; }
-
-    /* In-Progress / Resume: Parchment Card with Navy Ribbon */
-    .deal-tile.paused::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 9px;
-      height: 14px;
-      background: linear-gradient(180deg, #275175 0%, #16344f 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-    }
-
-    .deal-tile.paused .deal-tile-status { color: #204c70; }
-
-    /* Locked Deals (6 to 25): Sealed Face-Down Miss Milligan Burgundy Lattice Card Backs! */
-    .deal-tile.locked {
+    .ob-deck.locked .ob-back-face {
+      flex: 1;
+      border-radius: 3px;
       background:
-        repeating-linear-gradient(45deg, rgba(216, 184, 120, 0.13) 0px, rgba(216, 184, 120, 0.13) 1.5px, transparent 1.5px, transparent 6px),
-        repeating-linear-gradient(-45deg, rgba(216, 184, 120, 0.13) 0px, rgba(216, 184, 120, 0.13) 1.5px, transparent 1.5px, transparent 6px),
-        linear-gradient(155deg, #4f1720 0%, #2a0a10 100%);
-      border-color: rgba(216, 184, 120, 0.44);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 0 0 4px #310d13, inset 0 0 0 5px rgba(216, 184, 120, 0.34);
-      opacity: 0.92;
+        repeating-linear-gradient(45deg, rgba(218, 186, 122, 0.13) 0px, rgba(218, 186, 122, 0.13) 1px, transparent 1px, transparent 5.5px),
+        repeating-linear-gradient(-45deg, rgba(218, 186, 122, 0.13) 0px, rgba(218, 186, 122, 0.13) 1px, transparent 1px, transparent 5.5px),
+        linear-gradient(155deg, #5c1c26 0%, #380e16 100%);
+      border: 1px solid rgba(218, 186, 122, 0.42);
+      display: flex;
+      align-items: center;
       justify-content: center;
     }
 
-    .deal-tile.locked:hover {
-      border-color: #ebd08e;
-      opacity: 1;
-    }
-
-    .deal-tile.locked .deal-sealed-medallion {
-      width: 44px;
-      height: 52px;
+    .ob-deck.locked .ob-back-med {
+      width: 38px;
+      height: 46px;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 40%, #3a1118 0%, #20070c 100%);
-      border: 1px solid rgba(226, 192, 122, 0.58);
+      background: radial-gradient(circle at 50% 35%, #44131c 0%, #24080d 100%);
+      border: 1px solid rgba(224, 192, 126, 0.56);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+      transition: border-color 160ms, box-shadow 160ms;
     }
 
-    .deal-tile.locked .deal-tile-num {
-      font-size: 16px;
-      color: #edd49b;
+    .ob-deck.locked:hover {
+      transform: translateY(-3px);
+      border-color: #c9a45c;
     }
 
-    .deal-tile.locked .deal-sealed-lock {
+    .ob-deck.locked:hover .ob-back-med {
+      border-color: #ebd08e;
+      box-shadow: 0 0 12px rgba(226, 192, 120, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .ob-bnum { font-size: 16.5px; color: #f0d7a0; line-height: 1; }
+    .ob-block { color: rgba(235, 206, 146, 0.72); margin-top: 3px; display: flex; }
+
+    /* Right Page: The Guest Book (8 Unified Enamel Medallions, 2x4) */
+    .ob-gb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 14px;
+      flex: 1;
+      align-content: center;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .ob-gb-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 10px 9px;
+      border-radius: 5px;
+      background: rgba(255, 252, 245, 0.62);
+      border: 1px solid rgba(145, 118, 78, 0.22);
+      text-align: center;
+    }
+
+    .ob-gb-cell.current {
+      background: linear-gradient(180deg, #fffdf8 0%, #f7efdc 100%);
+      border-color: rgba(168, 130, 62, 0.68);
+      box-shadow: 0 5px 14px rgba(80, 56, 20, 0.1), inset 0 0 0 1px rgba(212, 178, 106, 0.26);
+    }
+
+    .ob-gb-cell.future {
+      background: rgba(246, 239, 224, 0.42);
+      border-style: dashed;
+      border-color: rgba(145, 118, 78, 0.26);
+    }
+
+    .ob-gb-cell.future .ob-gb-med { opacity: 0.62; filter: saturate(0.7); }
+    .ob-gb-cell.future .ob-gb-name { color: #756754; }
+
+    .ob-gb-cur-tag {
+      position: absolute;
+      top: 6px;
+      right: 8px;
       font-size: 9px;
-      opacity: 0.72;
-      margin-top: 2px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8f6b29;
+    }
+
+    .ob-gb-med {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 5px;
+      filter: drop-shadow(0 3px 5px rgba(28, 20, 10, 0.16));
+    }
+
+    .ob-gb-med svg { width: 100%; height: 100%; display: block; }
+    .ob-gb-name { font-size: 17px; color: #1e170f; line-height: 1.1; }
+    .ob-gb-req { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #917b58; margin-top: 2px; }
+
+    /* Right Page: Past Daily Archive Ledger */
+    .ob-archive-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 2px 0;
+    }
+
+    .ob-archive-row {
+      appearance: none;
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(110, 88, 56, 0.16);
+      padding: 11px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-dealbook);
+      color: #241b13;
+      cursor: pointer;
+      text-align: left;
+      transition: background 140ms;
+    }
+
+    .ob-archive-row:hover { background: rgba(145, 118, 76, 0.08); }
+    .ob-arc-date { font-size: 17px; color: #1f170f; }
+    .ob-arc-meta { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #7a6544; }
+    .ob-arc-meta.won { color: #1b4532; }
+
+    .ob-empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      font-size: 17px;
+      color: #7c6b53;
+    }
+
+    @media (max-width: 860px) {
+      .openbook-cover {
+        width: 96vw;
+        height: 90vh;
+        padding: 8px;
+      }
+      .openbook-pages {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .openbook-spine { display: none; }
+      .ob-page { padding: 20px 20px 18px; }
+      .ob-page-left { padding-right: 20px; border-bottom: 1px solid rgba(110, 88, 56, 0.22); }
+      .ob-page-right { padding-left: 20px; padding-right: 20px; }
+      .ob-deck-grid { grid-template-columns: repeat(4, 1fr); gap: 9px; overflow: visible; }
+      .ob-book-title { font-size: 30px; }
+    }
+
+    @media (max-width: 480px) {
+      .ob-deck-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .ob-title-row { flex-direction: column; align-items: flex-start; gap: 10px; }
     }
 
     /* TACTILE CARD FLIGHT LAYER & DRAG VELOCITY TILT */
@@ -3854,28 +4173,6 @@
       transform-origin: 50% 20%;
       transition: transform 65ms linear;
       filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.56));
-    }
-
-    .chapter-banner {
-      background: linear-gradient(180deg, #271e15 0%, #1b140e 100%);
-      border: 1px solid rgba(196, 158, 88, 0.36);
-      border-radius: 4px;
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: rgba(240, 229, 206, 0.78);
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .chapter-banner strong { color: #f3dea9; }
-
-    .chapter-banner.vol2 {
-      background: linear-gradient(180deg, #173427 0%, #10241b 100%);
-      border-color: rgba(124, 178, 142, 0.45);
     }
 
     /* RESIGN & UPGRADE SHEETS */
@@ -4503,59 +4800,91 @@
     </div>
   </div>
 
-  <!-- DEAL BOOK MODAL -->
+  <!-- WIDE 50/50 OPEN DEAL BOOK & GUEST BOOK MODAL -->
   <div id="deal-book-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDealBook()">
-    <div class="paper-sheet deal-book-sheet">
-      <div class="deal-book-header">
-        <h2 class="sheet-title serif" style="margin-bottom:2px;">The Deal Book</h2>
-        <div style="display:flex; align-items:center;">
-          <span class="credits-chip" id="deal-book-credits" style="margin-right:8px;">3 Solve Credits</span>
-          <button class="sheet-btn-quiet" style="padding:5px 12px;" onclick="openUpgradeModal('deal_book')" id="deal-book-tier-btn">Free Edition (5 Deals)</button>
-        </div>
-      </div>
-      <div class="deal-book-stats" id="deal-book-stats">0 Won · 0 Unfinished · 5 Free Deals (200 in Full Edition)</div>
+    <div class="openbook-cover" onclick="event.stopPropagation()">
+      <div class="openbook-pages">
+        <div class="openbook-spine" aria-hidden="true"></div>
 
-      <div class="daily-card">
-        <div class="daily-card-left">
-          <div class="daily-fan" aria-hidden="true">
-            <div class="daily-mini-card back-c">K<span style="font-size:10px;margin-top:2px;">♥</span></div>
-            <div class="daily-mini-card front-c">A<span style="font-size:10px;margin-top:2px;">♠</span></div>
-          </div>
+        <!-- LEFT PAGE -->
+        <div class="ob-page ob-page-left">
           <div>
-            <div class="daily-card-kicker" id="daily-kicker">Daily Miss Milligan · Today</div>
-            <div class="daily-card-title serif" id="daily-title">Today's Shared Hand</div>
-            <div class="daily-card-sub" id="daily-sub">Everyone plays the exact same deal today · Apple Game Center Leaderboard</div>
+            <div class="ob-top-rule" id="ob-left-top-rule">
+              <span id="ob-left-top-l">Miss Milligan</span>
+              <span id="ob-left-top-r">Volume I</span>
+            </div>
+
+            <div class="ob-title-row">
+              <div class="ob-book-title">The Deal Book</div>
+              <button type="button" class="ob-standing-trigger" id="ob-standing-btn" onclick="toggleGuestBookPage()">
+                <span class="ob-tr-med" id="ob-standing-med" aria-hidden="true"></span>
+                <span class="ob-st-txt">
+                  <span class="ob-st-name" id="ob-standing-name">Caller</span>
+                  <span class="ob-st-link"><span class="ob-st-link-text" id="ob-standing-link-txt">Open Guest Book</span><span class="ob-st-arrow" id="ob-standing-arrow">&rarr;</span></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="ob-daily-card">
+              <div class="ob-daily-top">
+                <div>
+                  <div class="ob-daily-date" id="ob-daily-date">Today</div>
+                  <div class="ob-daily-title" id="ob-daily-title">The Daily Milligan</div>
+                </div>
+                <div class="ob-mini-cards" aria-hidden="true">
+                  <div class="ob-mc c1">K<div class="ob-mc-pip">&hearts;</div></div>
+                  <div class="ob-mc c2">A<div class="ob-mc-pip">&spades;</div></div>
+                </div>
+              </div>
+
+              <div class="ob-honour-hdr">
+                <span>Today's Honour Roll</span>
+                <span>Time &middot; Moves</span>
+              </div>
+              <div id="ob-honour-rows"></div>
+
+              <div class="ob-daily-foot">
+                <button type="button" class="ob-daily-btn" id="ob-daily-btn" onclick="launchDailyHandFromBook()">Play Today's Hand</button>
+                <button type="button" class="ob-daily-link" id="ob-daily-link" onclick="handleDailySecondaryAction()">Sunday free for all</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ob-filters">
+              <button type="button" class="ob-filter-row active" data-filter="all" onclick="setDealFilter('all')">
+                <span>All Deals</span>
+                <span class="cnt" id="ob-cnt-all">1 to 200</span>
+              </button>
+              <button type="button" class="ob-filter-row" data-filter="unfinished" onclick="setDealFilter('unfinished')">
+                <span>Saved &amp; Unfinished</span>
+                <span class="cnt" id="ob-cnt-unfinished">0</span>
+              </button>
+              <button type="button" class="ob-filter-row" data-filter="won" onclick="setDealFilter('won')">
+                <span>Solved</span>
+                <span class="cnt" id="ob-cnt-won">0</span>
+              </button>
+            </div>
+
+            <div class="ob-foot-rule">
+              <span id="ob-left-foot-l">Page 1</span>
+              <span id="ob-left-foot-r"></span>
+            </div>
           </div>
         </div>
-        <button class="daily-play-btn" id="daily-play-btn" onclick="launchDailyHandFromBook()">Play Today's Hand</button>
-      </div>
 
-      <div class="deal-tabs">
-        <button class="deal-tab active" data-filter="all" onclick="setDealFilter('all')">All (1 to 25)</button>
-        <button class="deal-tab" data-filter="unfinished" onclick="setDealFilter('unfinished')">Unfinished / Revisit</button>
-        <button class="deal-tab" data-filter="won" onclick="setDealFilter('won')">Won</button>
-      </div>
+        <!-- RIGHT PAGE (CARD PACKS / GUEST BOOK / DAILY ARCHIVE) -->
+        <div class="ob-page ob-page-right">
+          <button type="button" class="ob-close-btn" onclick="closeDealBook()" aria-label="Close Deal Book">&times;</button>
+          <div class="ob-top-rule">
+            <span id="ob-right-top-l">Deals 1 to 20</span>
+            <span id="ob-right-top-r">1 / 10</span>
+          </div>
 
-      <div class="deal-grid" id="deal-grid"></div>
+          <div id="ob-right-body" style="flex:1; display:flex; flex-direction:column; min-height:0;"></div>
 
-      <div class="chapter-banner" id="vol1-banner">
-        <div>
-          <strong>Volume I: Deals 26 to 200</strong><br/>
-          <span>175 more hand-verified deals included in the £9.99 Full Edition.</span>
+          <div class="ob-foot-rule" id="ob-right-foot"></div>
         </div>
-        <button class="sheet-btn-primary" style="margin-top:6px; padding:8px 14px; font-size:11.5px;" onclick="openUpgradeModal('chapters')" id="deal-book-unlock-btn">Unlock All 200 (£9.99)</button>
-      </div>
-
-      <div class="chapter-banner vol2" id="vol2-banner" style="display:none;">
-        <div>
-          <strong>Volume II Expansion (Deals 201 to 400)</strong><br/>
-          <span>Optional £9.99 expansion pack for players who conquer Volume I.</span>
-        </div>
-        <button class="sheet-btn-quiet" style="margin-top:6px; padding:7px 13px; font-size:11px;" onclick="showToast('Volume II (£9.99 · Deals 201 to 400) coming post-launch.')">Preview (£9.99)</button>
-      </div>
-
-      <div class="sheet-actions">
-        <button class="sheet-btn-quiet" onclick="closeDealBook()">Close</button>
       </div>
     </div>
   </div>
@@ -4658,6 +4987,7 @@
               <div class="tier-line">Everything in Full Edition</div>
               <div class="tier-line">Daily Milligan, Archive &amp; Honour Roll</div>
               <div class="tier-line">Unlimited Hints &amp; Rewinds</div>
+              <div class="tier-line" id="club-credit-line" style="color:rgba(230,204,160,0.84);">Own Full Edition? £9.99 credited (£14.99 Year 1)</div>
             </div>
           </div>
           <button id="btn-upgrade-club" class="sheet-btn-primary tier-col-btn" onclick="simulateSelectTier('club')">Join the Club</button>
@@ -4860,36 +5190,48 @@
 
   <script>
     /* =========================================================================
-       APP PROTOTYPE PROGRESS, 5 FREE DEALS, DAILY HAND & FOUNDER TOGGLE
+       APP PROTOTYPE PROGRESS, 3 FREE DEALS, DAILY HAND & FOUNDER TOGGLE
     ========================================================================= */
-    const TOTAL_DEALS = 25;
+    const TOTAL_DEALS = 200;
     const CAMPAIGN_DISPLAY_TOTAL = 200;
-    const FREE_DEALS = 5;
+    const FREE_DEALS = 3;
     const STORAGE_KEY = 'miss_milligan_app_proto_v2';
 
     function trackEvent() {}
 
-    function getTodayDateKey() {
-      const d = new Date();
+    function getDateKeyFromDate(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
 
-    function getTodayPrettyLabel() {
+    function getTodayDateKey() {
+      return getDateKeyFromDate(new Date());
+    }
+
+    function getPrettyLabelFromDate(d, longFmt) {
       try {
-        return new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        return d.toLocaleDateString('en-GB', longFmt
+          ? { weekday: 'long', day: 'numeric', month: 'long' }
+          : { weekday: 'short', day: 'numeric', month: 'short' });
       } catch (e) {
-        return getTodayDateKey();
+        return getDateKeyFromDate(d);
       }
     }
 
-    function getTodayDailySeed() {
-      const key = getTodayDateKey();
+    function getTodayPrettyLabel() {
+      return getPrettyLabelFromDate(new Date(), false);
+    }
+
+    function getDailySeedForKey(key) {
       let h = 0;
       for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
       return PROVEN_DEAL_SEEDS[h % PROVEN_DEAL_SEEDS.length];
+    }
+
+    function getTodayDailySeed() {
+      return getDailySeedForKey(getTodayDateKey());
     }
 
     function defaultProgress() {
@@ -4948,7 +5290,7 @@
       updateHomeUI();
     }
 
-    // 25 mathematically proven solvable Miss Milligan shuffles (Deals 1 to 5 Free, 6 to 25 Full Edition)
+    // 25 mathematically proven solvable Miss Milligan shuffles (cycled cleanly across Deals 1 to 200 in this prototype; 1 to 3 Free)
     const PROVEN_DEAL_SEEDS = [
       2348, 1991, 2205, 1962, 2539,
       2060, 2250, 1972, 2052, 2535, 1989, 1928, 2126, 2209, 2703,
@@ -5032,19 +5374,23 @@
       const priceClub = document.getElementById('club-price-line');
       const noteClub = document.getElementById('club-note-line');
       const btnClub = document.getElementById('btn-upgrade-club');
+      const creditLine = document.getElementById('club-credit-line');
       if (priceClub && noteClub && btnClub) {
         if (isClubMember()) {
           priceClub.textContent = '£24.99 / year';
           noteClub.textContent = `Founding Member · No. ${progress.memberNo || '00001'}`;
           btnClub.textContent = 'Active Member ✓';
+          if (creditLine) creditLine.style.display = 'none';
         } else if (progress.ownedFull) {
           priceClub.textContent = '£14.99 first year';
           noteClub.textContent = 'Your £9.99 credited in full, then £24.99/yr';
           btnClub.textContent = 'Upgrade to Club · £14.99';
+          if (creditLine) creditLine.style.display = 'none';
         } else {
           priceClub.textContent = '£24.99 / year';
           noteClub.textContent = 'Founding Member · £3.99 monthly';
           btnClub.textContent = 'Join the Club';
+          if (creditLine) creditLine.style.display = 'block';
         }
       }
     }
@@ -5604,8 +5950,14 @@
       showTabletop();
     }
 
-    function launchDailyHand() {
-      if (!canPlayDailyToday()) {
+    function launchDailyHand(customDateKey, customPrettyLabel) {
+      const targetKey = customDateKey || getTodayDateKey();
+      const isArchive = !!customDateKey && customDateKey !== getTodayDateKey();
+      if (isArchive && !isClubMember()) {
+        openUpgradeModal('daily_archive', '', 'The Past Daily Archive is included in The Milligan Club.');
+        return;
+      }
+      if (!isArchive && !canPlayDailyToday()) {
         openUpgradeModal(
           'daily_hand',
           '',
@@ -5615,14 +5967,16 @@
       }
       saveActiveBoardSnapshot();
       autoCompleting = false;
-      const deck = shuffleDeck(createDoubleDeck(), getTodayDailySeed());
+      const deck = shuffleDeck(createDoubleDeck(), getDailySeedForKey(targetKey));
       const tableau = [[], [], [], [], [], [], [], []];
       for (let i = 0; i < 8; i++) tableau[i].push(deck.pop());
 
+      const prettyLbl = customPrettyLabel || getTodayPrettyLabel();
       game = {
         mode: 'daily',
         dealIdx: 0,
-        dailyKey: getTodayDateKey(),
+        dailyKey: targetKey,
+        dailyPretty: prettyLbl,
         stock: deck,
         foundations: [[], [], [], [], [], [], [], []],
         tableau,
@@ -5639,14 +5993,14 @@
       stopGuidedSolve(false);
       selected = null;
       hintHighlight = null;
-      document.getElementById('header-deal-label').textContent = `Daily · ${getTodayPrettyLabel()}`;
+      document.getElementById('header-deal-label').textContent = `Daily · ${prettyLbl}`;
       document.getElementById('btn-resign').disabled = false;
       document.getElementById('victory-modal').classList.add('hidden');
       startTimer();
       renderAll();
       showTabletop();
       coach.active = false; coach.waitingForWeave = false; renderCoach();
-      showToast(`Daily Miss Milligan: ${getTodayPrettyLabel()}`);
+      showToast(`Daily Miss Milligan: ${prettyLbl}`);
     }
 
     function launchDailyHandFromBook() {
@@ -5658,7 +6012,7 @@
       saveActiveBoardSnapshot();
       const nextDeal = (game.mode === 'campaign' ? game.dealIdx : (progress.currentDeal || 1)) + 1;
       if (!progress.fullUnlocked && nextDeal > FREE_DEALS) {
-        openUpgradeModal('deal_limit', 'Unlock Deals 6 to 200', 'You have reached the end of the 5 free deals. Unlock the Full Edition (£9.99) for all 200 hand-verified deals, Daily Miss Milligan, all 5 Rooms, and 10 Solve Credits.');
+        openUpgradeModal('deal_limit', '', 'You have reached the end of the 3 free deals. Own Miss Milligan (£9.99) for all 200 deals, or join The Milligan Club.');
         return;
       }
       const wrapped = nextDeal > TOTAL_DEALS ? 1 : nextDeal;
@@ -6151,6 +6505,7 @@
       playVictoryFanfare();
       launchConfetti();
 
+      const prevStanding = getGuestBookStanding(Object.keys(progress.wonDeals || {}).length);
       const purist = (game.undosUsed === 0 && (game.hintsUsed || 0) === 0 && !guidedSolve.usedOnCurrent);
       if (game.mode === 'campaign') {
         const key = String(game.dealIdx);
@@ -6178,9 +6533,11 @@
         saveProgress();
       }
 
+      const newStanding = getGuestBookStanding(Object.keys(progress.wonDeals || {}).length);
+      const promoted = (game.mode === 'campaign' && newStanding.id !== prevStanding.id);
       document.getElementById('victory-sub').textContent = game.mode === 'campaign'
-        ? `Deal ${game.dealIdx} Conquered`
-        : (game.mode === 'daily' ? `Daily Hand (${getTodayPrettyLabel()}) Conquered` : 'Weave Practice Conquered');
+        ? (promoted ? `Deal ${game.dealIdx} Conquered · New Standing: ${newStanding.title}` : `Deal ${game.dealIdx} Conquered`)
+        : (game.mode === 'daily' ? `Daily Hand (${game.dailyPretty || getTodayPrettyLabel()}) Conquered` : 'Weave Practice Conquered');
       document.getElementById('vic-moves').textContent = String(game.moves);
       document.getElementById('vic-time').textContent = formatTime(game.seconds);
       document.getElementById('vic-weave').textContent = String(game.weaveUses);
@@ -6188,7 +6545,7 @@
 
       const nextBtn = document.getElementById('btn-next-win');
       if (game.mode === 'campaign') {
-        nextBtn.textContent = (!progress.fullUnlocked && game.dealIdx >= FREE_DEALS) ? 'Unlock Deals 6 to 200' : 'Next Deal';
+        nextBtn.textContent = (!progress.fullUnlocked && game.dealIdx >= FREE_DEALS) ? 'Unlock Deals 4 to 200' : 'Next Deal';
         nextBtn.style.display = 'inline-block';
       } else {
         nextBtn.style.display = 'none';
@@ -8022,12 +8379,69 @@
     }
 
     /* =========================================================================
-       THE DEAL BOOK (5 FREE / 200 FULL + DAILY HAND + VOLUME II)
+       THE OPEN DEAL BOOK, THE GUEST BOOK (8 STANDINGS) & DAILY ARCHIVE
     ========================================================================= */
-    let currentDealFilter = 'all';
+    const GUEST_BOOK_TIERS = [
+      { id: 'caller',    title: 'Caller',            req: 0   },
+      { id: 'tea',       title: 'Tea Guest',         req: 3   },
+      { id: 'dinner',    title: 'Dinner Guest',      req: 10  },
+      { id: 'weekend',   title: 'Weekend Guest',     req: 25  },
+      { id: 'honour',    title: 'Guest of Honour',   req: 50  },
+      { id: 'keyholder', title: 'Keyholder',         req: 100 },
+      { id: 'confidant', title: 'Confidant',         req: 150 },
+      { id: 'heir',      title: 'Heir to the House', req: 200 }
+    ];
 
-    function openDealBook() {
+    // Unique SVG gradient ID suffix counter so multiple medallions on the same page never clash
+    let _medUid = 0;
+    function getGuestMedallionSvg(id) {
+      const u = 'm' + (++_medUid);
+      switch (id) {
+        case 'caller':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#9e9588" stroke-width="1.8"/><circle cx="40" cy="40" r="30.5" stroke="#857c70" stroke-width="0.65" opacity="0.5"/><path d="M22 28.5 H49 L58 37.5 V52.5 H22 Z" fill="#fbf7ee" stroke="#5c544a" stroke-width="1.6" stroke-linejoin="round"/><path d="M49 28.5 V37.5 H58" fill="#dfd7c8" stroke="#5c544a" stroke-width="1.4" stroke-linejoin="round"/><line x1="28.5" y1="39.5" x2="44.5" y2="39.5" stroke="#6f665a" stroke-width="1.4" stroke-linecap="round"/><line x1="31.5" y1="44.5" x2="41.5" y2="44.5" stroke="#968d80" stroke-width="1.2" stroke-linecap="round"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f2ede3"/><stop offset="100%" stop-color="#d8d0c3"/></radialGradient></defs></svg>`;
+        case 'tea':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#b89b64" stroke-width="1.8"/><circle cx="40" cy="40" r="30.5" stroke="#a6884e" stroke-width="0.65" opacity="0.55"/><path d="M23 32 H50 C50 43 44.5 49.5 36.5 49.5 C28.5 49.5 23 43 23 32 Z" fill="#fffcf5" stroke="#7d6233" stroke-width="1.65" stroke-linejoin="round"/><line x1="24" y1="35.5" x2="49" y2="35.5" stroke="#b9964e" stroke-width="1.1"/><path d="M50 34.5 C56.5 34.5 57.5 43.5 50.5 44.5" stroke="#7d6233" stroke-width="1.65" stroke-linecap="round"/><path d="M20 53 Q36.5 57.5 53 53" stroke="#7d6233" stroke-width="1.65" stroke-linecap="round"/><path d="M33.5 26 C32.5 23.5 35 22 34 19.5" stroke="#a6884e" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/><path d="M39.5 25 C38.5 22.5 41 21 40 18.5" stroke="#a6884e" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fbf5e7"/><stop offset="100%" stop-color="#e5d8bd"/></radialGradient></defs></svg>`;
+        case 'dinner':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#9e8768" stroke-width="1.9"/><circle cx="40" cy="40" r="30.5" stroke="#dfd2bc" stroke-width="0.65" opacity="0.5"/><path d="M40 17.5 C43.2 22.2 43.2 26.2 40 28.2 C36.8 26.2 36.8 22.2 40 17.5 Z" fill="#e6c478"/><rect x="36.8" y="30" width="6.4" height="17" rx="1" fill="#f5efe2"/><path d="M32 47 H48 L45.5 51 H34.5 Z" fill="#dcd1be"/><rect x="38" y="51" width="4" height="5" fill="#dcd1be"/><path d="M26 57.5 Q40 60 54 57.5 L51.5 55.2 H28.5 Z" fill="#dcd1be"/><circle cx="55.2" cy="54" r="3.2" stroke="#dcd1be" stroke-width="1.5"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#695c4e"/><stop offset="100%" stop-color="#433930"/></radialGradient></defs></svg>`;
+        case 'weekend':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#b89252" stroke-width="2"/><circle cx="40" cy="40" r="30.5" stroke="#d8ba7c" stroke-width="0.65" opacity="0.5"/><path d="M33 31 V26.5 C33 24 35.5 23 40 23 C44.5 23 47 24 47 26.5 V31" stroke="#e4c686" stroke-width="2" stroke-linecap="round"/><path d="M23 34 C23 31.8 25 30.8 27.5 30.8 H52.5 C55 30.8 57 31.8 57 34 L59 51 C59 53.2 57.2 54.8 55 54.8 H25 C22.8 54.8 21 53.2 21 51 Z" fill="none" stroke="#e4c686" stroke-width="2" stroke-linejoin="round"/><line x1="23.5" y1="36" x2="56.5" y2="36" stroke="#e4c686" stroke-width="1.3" opacity="0.8"/><rect x="37" y="33.2" width="6" height="5.2" rx="1" fill="#e4c686"/><line x1="30.5" y1="31.5" x2="30.5" y2="54.2" stroke="#e4c686" stroke-width="1.5"/><line x1="49.5" y1="31.5" x2="49.5" y2="54.2" stroke="#e4c686" stroke-width="1.5"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#6e4326"/><stop offset="100%" stop-color="#452815"/></radialGradient></defs></svg>`;
+        case 'honour':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#b38f48" stroke-width="2"/><circle cx="40" cy="40" r="30.5" stroke="#8f6b29" stroke-width="0.7" opacity="0.55"/><path d="M29 55 C20 50 18 37 24 26" stroke="#8f6b29" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/><path d="M51 55 C60 50 62 37 56 26" stroke="#8f6b29" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/><path d="M40 21 L43.4 34.6 L55 38 L43.4 41.4 L40 55 L36.6 41.4 L25 38 L36.6 34.6 Z" fill="#9a7531"/><circle cx="40" cy="38" r="2.8" fill="#f7ecd2"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#f7ecd2"/><stop offset="100%" stop-color="#dfcba0"/></radialGradient></defs></svg>`;
+        case 'keyholder':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#c39d52" stroke-width="2"/><circle cx="40" cy="40" r="30.5" stroke="#e2c47d" stroke-width="0.7" opacity="0.5"/><g transform="rotate(-42 40 40)"><circle cx="26.5" cy="40" r="7.2" stroke="#e2c47d" stroke-width="2.2"/><circle cx="26.5" cy="40" r="2.6" stroke="#e2c47d" stroke-width="1.1"/><line x1="33.8" y1="40" x2="57.5" y2="40" stroke="#e2c47d" stroke-width="2.3" stroke-linecap="round"/><path d="M48 40 V47.2 H51.5 V43.6 H54 V47.2 H56.8 V40" stroke="#e2c47d" stroke-width="1.9" stroke-linejoin="round"/></g><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#214d38"/><stop offset="100%" stop-color="#0f281c"/></radialGradient></defs></svg>`;
+        case 'confidant':
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#b38f48" stroke-width="2"/><circle cx="40" cy="40" r="27" fill="none" stroke="#e2c47d" stroke-width="0.85" opacity="0.65"/><path d="M29.5 49.5 V30.5 L40 42 L50.5 30.5 V49.5" stroke="#e8cc88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 49.5 H31.5 M48.5 49.5 H52.5 M27.5 30.5 H31 M49 30.5 H52.5" stroke="#e8cc88" stroke-width="1.3" stroke-linecap="round"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#8b2633"/><stop offset="100%" stop-color="#51131b"/></radialGradient></defs></svg>`;
+        case 'heir':
+        default:
+          return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" fill="url(#${u})" stroke="#d2ad5e" stroke-width="2.2"/><circle cx="40" cy="40" r="30.5" stroke="#d2ad5e" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.65"/><path d="M31 27 L33 21 L37 25 L40 19 L43 25 L47 21 L49 27 Z" fill="#e6ca86"/><path d="M29 30 H51 V43 C51 52 40 58 40 58 C40 58 29 52 29 43 Z" fill="#173828" stroke="#e6ca86" stroke-width="1.6"/><path d="M40 35 C40 35 34.5 40 34.5 43.2 C34.5 45.2 36.2 46.2 38 46.2 C39 46.2 39.6 45.6 40 45 C40.4 45.6 41 46.2 42 46.2 C43.8 46.2 45.5 45.2 45.5 43.2 C45.5 40 40 35 40 35 Z" fill="#e6ca86"/><defs><radialGradient id="${u}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#2c261f"/><stop offset="100%" stop-color="#110e0b"/></radialGradient></defs></svg>`;
+      }
+    }
+
+    function getGuestBookStanding(wonCount) {
+      let cur = GUEST_BOOK_TIERS[0];
+      for (let i = 0; i < GUEST_BOOK_TIERS.length; i++) {
+        if (wonCount >= GUEST_BOOK_TIERS[i].req) cur = GUEST_BOOK_TIERS[i];
+      }
+      return cur;
+    }
+
+    function getNextGuestBookStanding(wonCount) {
+      for (let i = 0; i < GUEST_BOOK_TIERS.length; i++) {
+        if (wonCount < GUEST_BOOK_TIERS[i].req) return GUEST_BOOK_TIERS[i];
+      }
+      return null;
+    }
+
+    let currentDealFilter = 'all';
+    let currentDealPage = 1; // 1..10 (20 deals per page)
+    let dealBookRightMode = 'deals'; // 'deals' | 'guestbook' | 'archive'
+
+    function openDealBook(initialMode) {
       saveActiveBoardSnapshot();
+      dealBookRightMode = initialMode || 'deals';
+      if (dealBookRightMode === 'deals' && game && game.mode === 'campaign' && game.dealIdx) {
+        currentDealPage = Math.max(1, Math.min(10, Math.ceil(game.dealIdx / 20)));
+      }
       renderDealBook();
       document.getElementById('deal-book-modal').classList.remove('hidden');
     }
@@ -8036,11 +8450,39 @@
       document.getElementById('deal-book-modal').classList.add('hidden');
     }
 
+    function toggleGuestBookPage() {
+      dealBookRightMode = (dealBookRightMode === 'guestbook') ? 'deals' : 'guestbook';
+      renderDealBook();
+    }
+
+    function setDealBookRightMode(mode) {
+      dealBookRightMode = mode;
+      renderDealBook();
+    }
+
+    function handleDailySecondaryAction() {
+      if (isClubMember()) {
+        dealBookRightMode = (dealBookRightMode === 'archive') ? 'deals' : 'archive';
+        renderDealBook();
+      } else if (isSundayToday()) {
+        launchDailyHandFromBook();
+      } else {
+        closeDealBook();
+        openUpgradeModal('daily_sunday', '', 'Monday to Saturday daily hands are for Milligan Club members. The Sunday Milligan is free for everyone.');
+      }
+    }
+
     function setDealFilter(f) {
       currentDealFilter = f;
-      document.querySelectorAll('.deal-tab').forEach(t => {
-        t.classList.toggle('active', t.getAttribute('data-filter') === f);
-      });
+      dealBookRightMode = 'deals';
+      currentDealPage = 1;
+      renderDealBook();
+    }
+
+    function turnDealBookPage(delta) {
+      const next = currentDealPage + delta;
+      if (next < 1 || next > 10) return;
+      currentDealPage = next;
       renderDealBook();
     }
 
@@ -8049,131 +8491,296 @@
       const attKeys = Object.keys(progress.attempts || {});
       const pausedKeys = Object.keys(progress.savedBoards || {});
       const unfinishedSet = new Set([...attKeys, ...pausedKeys].filter(k => !progress.wonDeals[k]));
+      const wonCount = wonKeys.length;
+      const standing = getGuestBookStanding(wonCount);
+      const nextStanding = getNextGuestBookStanding(wonCount);
+      const club = isClubMember();
 
-      document.getElementById('deal-book-credits').textContent = isClubMember()
+      // 1. Left Page Top Rule
+      const topRule = document.getElementById('ob-left-top-rule');
+      topRule.classList.toggle('club-hdr', club);
+      document.getElementById('ob-left-top-l').textContent = club ? 'The Milligan Club' : 'Miss Milligan';
+      document.getElementById('ob-left-top-r').textContent = club
         ? `Member No. ${progress.memberNo || '00001'}`
-        : `${progress.solveCredits || 0} Rewinds`;
-      document.getElementById('deal-book-stats').textContent =
-        `${wonKeys.length} Won · ${unfinishedSet.size} Unfinished · ${progress.fullUnlocked ? '200 Deals Unlocked' : '5 Free Deals (200 in Full Edition)'}`;
+        : (progress.fullUnlocked ? 'Full Edition · Volume I' : 'Volume I');
 
-      document.getElementById('deal-book-tier-btn').textContent =
-        isClubMember() ? 'The Milligan Club' : (progress.fullUnlocked ? 'Full Edition ✓' : 'Unlock');
-      document.getElementById('deal-book-unlock-btn').textContent =
-        progress.fullUnlocked ? 'Full Edition Active ✓' : 'Own Miss Milligan (£9.99)';
+      // 2. Editorial Standing Trigger opposite "The Deal Book"
+      document.getElementById('ob-standing-med').innerHTML = getGuestMedallionSvg(standing.id);
+      document.getElementById('ob-standing-name').textContent = standing.title;
+      document.getElementById('ob-standing-link-txt').textContent =
+        dealBookRightMode === 'guestbook' ? 'Back to Deals' : 'Open Guest Book';
+      document.getElementById('ob-standing-arrow').innerHTML =
+        dealBookRightMode === 'guestbook' ? '&larr;' : '&rarr;';
 
-      // Daily / Sunday Milligan banner inside Deal Book
+      // 3. The Daily Milligan Card + Today's Honour Roll
+      const todayDate = new Date();
       const todayKey = getTodayDateKey();
       const todayRec = progress.dailyResults && progress.dailyResults[todayKey];
-      const sunFree = isSundayToday() && !isClubMember();
-      document.getElementById('daily-kicker').textContent = sunFree
-        ? `The Sunday Milligan · Free for Everyone`
-        : `The Daily Milligan · ${getTodayPrettyLabel()}`;
+      const sunFree = isSundayToday() && !club;
+
+      document.getElementById('ob-daily-date').textContent = getPrettyLabelFromDate(todayDate, true);
+      document.getElementById('ob-daily-title').textContent = sunFree ? 'The Sunday Milligan' : 'The Daily Milligan';
+
+      const honourEl = document.getElementById('ob-honour-rows');
+      const row3Html = (club || (todayRec && todayRec.won))
+        ? `<div class="ob-honour-row me">
+            <span class="ob-h-left"><span class="ob-h-rank">3.</span><span class="ob-h-seal">${getGuestMedallionSvg(standing.id)}</span><span>You &middot; No. ${progress.memberNo || '00001'}</span></span>
+            <span class="ob-h-stat">${(todayRec && todayRec.won) ? `${formatTime(todayRec.seconds)} &middot; ${todayRec.moves}${todayRec.purist ? '<span class="ob-h-star">★</span>' : ''}` : 'Unplayed today'}</span>
+          </div>`
+        : `<div class="ob-honour-row">
+            <span class="ob-h-left"><span class="ob-h-rank">3.</span><span class="ob-h-seal">${getGuestMedallionSvg('weekend')}</span><span>C. Pemberton</span></span>
+            <span class="ob-h-stat">12:05 &middot; 168</span>
+          </div>`;
+
+      honourEl.innerHTML = `
+        <div class="ob-honour-row">
+          <span class="ob-h-left"><span class="ob-h-rank">1.</span><span class="ob-h-seal">${getGuestMedallionSvg('heir')}</span><span>E. Whitmore</span></span>
+          <span class="ob-h-stat">09:42 &middot; 154<span class="ob-h-star">★</span></span>
+        </div>
+        <div class="ob-honour-row">
+          <span class="ob-h-left"><span class="ob-h-rank">2.</span><span class="ob-h-seal">${getGuestMedallionSvg('confidant')}</span><span>H. Ashworth</span></span>
+          <span class="ob-h-stat">11:18 &middot; 162<span class="ob-h-star">★</span></span>
+        </div>
+        ${row3Html}
+      `;
+
+      const dailyBtn = document.getElementById('ob-daily-btn');
+      const dailyLink = document.getElementById('ob-daily-link');
       if (!canPlayDailyToday()) {
-        document.getElementById('daily-title').textContent = "Today's Shared Hand";
-        document.getElementById('daily-sub').textContent = 'Monday to Saturday in The Milligan Club · Sunday free for everyone';
-        document.getElementById('daily-play-btn').innerHTML = `${LOCK_SVG} <span>Join Club</span>`;
+        dailyBtn.innerHTML = `${LOCK_SVG} <span>Join the Club</span>`;
+        dailyLink.textContent = 'Sunday free for all';
+        dailyLink.classList.remove('static');
       } else if (todayRec && todayRec.won) {
-        document.getElementById('daily-title').textContent = `Conquered Today (${todayRec.moves} moves · ${formatTime(todayRec.seconds)})`;
-        document.getElementById('daily-sub').textContent = todayRec.purist ? '★ Purist Win · Posted to The Honour Roll' : 'Completed · Replay anytime to beat your move count';
-        document.getElementById('daily-play-btn').textContent = 'Replay Today';
-      } else if (todayRec) {
-        document.getElementById('daily-title').textContent = `Revisit Today's Hand (${todayRec.cards}/104 cards)`;
-        document.getElementById('daily-sub').textContent = sunFree ? 'Free every Sunday · Same deal for all players' : 'Same deal for every member · The Honour Roll';
-        document.getElementById('daily-play-btn').textContent = 'Retry Today';
+        dailyBtn.textContent = 'Play Again';
+        dailyLink.innerHTML = club
+          ? (dealBookRightMode === 'archive' ? '&lsaquo; Back to Deals' : 'Past Daily Archive &rsaquo;')
+          : 'Free every Sunday';
+        dailyLink.classList.toggle('static', !club);
       } else {
-        document.getElementById('daily-title').textContent = sunFree ? "Sunday's Shared Hand" : "Today's Shared Hand";
-        document.getElementById('daily-sub').textContent = sunFree ? 'Free every Sunday · Same deal for all players' : 'Same deal for every member · The Honour Roll';
-        document.getElementById('daily-play-btn').textContent = 'Play Today';
+        dailyBtn.textContent = sunFree ? "Play Sunday's Hand" : "Play Today's Hand";
+        dailyLink.innerHTML = club
+          ? (dealBookRightMode === 'archive' ? '&lsaquo; Back to Deals' : 'Past Daily Archive &rsaquo;')
+          : 'Free every Sunday';
+        dailyLink.classList.toggle('static', !club);
       }
 
-      document.getElementById('vol1-banner').style.display = progress.fullUnlocked ? 'none' : 'flex';
-      document.getElementById('vol2-banner').style.display = progress.fullUnlocked ? 'flex' : 'none';
+      // 4. Filter Index & Counts
+      document.getElementById('ob-cnt-all').textContent = '1 to 200';
+      document.getElementById('ob-cnt-unfinished').textContent = String(unfinishedSet.size);
+      document.getElementById('ob-cnt-won').textContent = String(wonCount);
+      document.querySelectorAll('.ob-filter-row').forEach(btn => {
+        btn.classList.toggle('active', dealBookRightMode === 'deals' && btn.getAttribute('data-filter') === currentDealFilter);
+      });
 
-      const grid = document.getElementById('deal-grid');
-      grid.innerHTML = '';
+      // 5. Left Page Footer (Option B: £14.99 first year credit for Full Edition owners)
+      document.getElementById('ob-left-foot-l').textContent =
+        dealBookRightMode === 'guestbook'
+          ? 'Guest Book'
+          : (dealBookRightMode === 'archive'
+              ? 'Archive'
+              : (currentDealFilter === 'all' ? `Page ${currentDealPage}` : 'Filtered'));
 
-      window._dealLeadCache = window._dealLeadCache || {};
-      const getDealLead = (d) => {
-        if (!window._dealLeadCache[d]) {
-          const dk = shuffleDeck(createDoubleDeck(), getDealSeed(d));
-          const c = dk[dk.length - 1];
-          window._dealLeadCache[d] = { rank: RANK_LABELS[c.rank], suit: c.suit, red: isRedSuit(c.suit) };
-        }
-        return window._dealLeadCache[d];
-      };
+      const leftFootR = document.getElementById('ob-left-foot-r');
+      if (club) {
+        leftFootR.innerHTML = `<span>Founding Member &middot; Since ${progress.memberSince || 'Jan 2027'}</span>`;
+      } else if (progress.fullUnlocked) {
+        leftFootR.innerHTML = `<button type="button" class="ob-foot-btn accent" onclick="closeDealBook(); openUpgradeModal('deal_book_footer')">Join Club &middot; &pound;14.99 First Year</button>`;
+      } else {
+        leftFootR.innerHTML = `<button type="button" class="ob-foot-btn accent" onclick="closeDealBook(); openUpgradeModal('deal_book_footer')">Own &pound;9.99 &middot; Club &pound;24.99/yr</button>`;
+      }
 
-      let rendered = 0;
-      for (let d = 1; d <= TOTAL_DEALS; d++) {
-        const key = String(d);
-        const won = progress.wonDeals && progress.wonDeals[key];
-        const att = progress.attempts && progress.attempts[key];
-        const paused = progress.savedBoards && progress.savedBoards[key];
-        const locked = !progress.fullUnlocked && d > FREE_DEALS;
+      // 6. Right Page Content
+      const rTopL = document.getElementById('ob-right-top-l');
+      const rTopR = document.getElementById('ob-right-top-r');
+      const rBody = document.getElementById('ob-right-body');
+      const rFoot = document.getElementById('ob-right-foot');
 
-        if (currentDealFilter === 'won' && !won) continue;
-        if (currentDealFilter === 'unfinished' && !(att || paused)) continue;
-        if (currentDealFilter === 'unfinished' && won) continue;
-
-        rendered++;
-        const tile = document.createElement('button');
-        let cls = 'deal-tile';
-        if (game.mode === 'campaign' && game.dealIdx === d) cls += ' current';
-        if (locked) cls += ' locked';
-        else if (won) cls += ' won';
-        else if (paused) cls += ' paused';
-        else if (att) cls += ' attempted';
-        tile.className = cls;
-
-        if (locked) {
-          tile.innerHTML = `
-            <div class="deal-sealed-medallion">
-              <span class="deal-tile-num">${d}</span>
-              <span class="deal-sealed-lock" aria-label="Locked" style="color:rgba(226,204,156,0.68);">${LOCK_SVG}</span>
+      if (dealBookRightMode === 'guestbook') {
+        rTopL.textContent = 'The Guest Book';
+        rTopR.textContent = `${wonCount} / 200 Solved`;
+        const cells = GUEST_BOOK_TIERS.map(t => {
+          const isCur = t.id === standing.id;
+          const isFuture = wonCount < t.req;
+          const cls = `ob-gb-cell${isCur ? ' current' : ''}${isFuture ? ' future' : ''}`;
+          return `
+            <div class="${cls}">
+              ${isCur ? '<div class="ob-gb-cur-tag">Current</div>' : ''}
+              <div class="ob-gb-med">${getGuestMedallionSvg(t.id)}</div>
+              <div class="ob-gb-name">${t.title}</div>
+              <div class="ob-gb-req">${t.req} ${t.req === 1 ? 'Deal' : 'Deals'}</div>
             </div>
           `;
-        } else {
-          const lead = getDealLead(d);
-          let status = 'Play';
-          let meta = '';
-          if (won) {
-            status = won.purist ? '★ Purist' : 'Won';
-            meta = `${won.moves}m · ${formatTime(won.seconds)}`;
-          } else if (paused) {
-            const pc = paused.foundations.reduce((s, f) => s + f.length, 0);
-            status = 'Resume';
-            meta = `${pc}/104`;
-          } else if (att) {
-            status = 'Revisit';
-            meta = `${att.bestCards}/104`;
-          } else if (game.mode === 'campaign' && game.dealIdx === d) {
-            status = 'Active';
-          }
-
-          tile.innerHTML = `
-            <span class="deal-card-corner ${lead.red ? 'red' : ''}">
-              <span>${lead.suit}</span>
-              <span class="lead-sig">${lead.rank}${lead.suit}</span>
-            </span>
-            <span class="deal-card-center">
-              <span class="deal-tile-num">${d}</span>
-              <span class="deal-tile-status">${status}</span>
-            </span>
-            <span class="deal-tile-meta">${meta}</span>
-          `;
-        }
-        tile.onclick = () => selectDealFromBook(d, locked);
-        grid.appendChild(tile);
+        }).join('');
+        rBody.innerHTML = `<div class="ob-gb-grid">${cells}</div>`;
+        const remText = nextStanding
+          ? `${nextStanding.req - wonCount} to ${nextStanding.title}`
+          : 'Every hand mastered';
+        rFoot.innerHTML = `
+          <button type="button" class="ob-foot-btn" onclick="setDealBookRightMode('deals')">&lsaquo; Back to Deals</button>
+          <span>${remText}</span>
+        `;
+        return;
       }
 
-      if (rendered === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; color:#6b5b45; font-size:13px;">No deals in this view yet.</div>';
+      if (dealBookRightMode === 'archive') {
+        rTopL.textContent = 'Past Daily Archive';
+        rTopR.textContent = 'Last 10 Days';
+        const rows = [];
+        for (let offset = 1; offset <= 10; offset++) {
+          const dt = new Date();
+          dt.setDate(dt.getDate() - offset);
+          const dk = getDateKeyFromDate(dt);
+          const longLbl = getPrettyLabelFromDate(dt, true);
+          const shortLbl = getPrettyLabelFromDate(dt, false);
+          const rec = progress.dailyResults && progress.dailyResults[dk];
+          const meta = (rec && rec.won)
+            ? `<span class="ob-arc-meta won">Solved &middot; ${formatTime(rec.seconds)} &middot; ${rec.moves}${rec.purist ? ' ★' : ''}</span>`
+            : `<span class="ob-arc-meta">Play Hand &rarr;</span>`;
+          rows.push(`
+            <button type="button" class="ob-archive-row" onclick="closeDealBook(); launchDailyHand('${dk}', '${shortLbl.replace(/'/g, '')}')">
+              <span class="ob-arc-date">${longLbl}</span>
+              ${meta}
+            </button>
+          `);
+        }
+        rBody.innerHTML = `<div class="ob-archive-list">${rows.join('')}</div>`;
+        rFoot.innerHTML = `
+          <button type="button" class="ob-foot-btn" onclick="setDealBookRightMode('deals')">&lsaquo; Back to Deals</button>
+          <span>The Milligan Club</span>
+        `;
+        return;
+      }
+
+      // Default Right Page: Card Packs (5x4 grid)
+      let dealNums = [];
+      if (currentDealFilter === 'all') {
+        const start = (currentDealPage - 1) * 20 + 1;
+        const end = Math.min(TOTAL_DEALS, start + 19);
+        rTopL.textContent = `Deals ${start} to ${end}`;
+        rTopR.textContent = `${currentDealPage} / 10`;
+        for (let d = start; d <= end; d++) dealNums.push(d);
+      } else if (currentDealFilter === 'won') {
+        rTopL.textContent = 'Solved Deals';
+        rTopR.textContent = `${wonCount} Solved`;
+        for (let d = 1; d <= TOTAL_DEALS; d++) {
+          if (progress.wonDeals && progress.wonDeals[String(d)]) dealNums.push(d);
+        }
+      } else {
+        rTopL.textContent = 'Saved & Unfinished';
+        rTopR.textContent = `${unfinishedSet.size} Hands`;
+        for (let d = 1; d <= TOTAL_DEALS; d++) {
+          const k = String(d);
+          if (!progress.wonDeals[k] && ((progress.savedBoards && progress.savedBoards[k]) || (progress.attempts && progress.attempts[k]))) {
+            dealNums.push(d);
+          }
+        }
+      }
+
+      const gridEl = document.createElement('div');
+      gridEl.className = 'ob-deck-grid';
+
+      if (dealNums.length === 0) {
+        gridEl.innerHTML = `<div class="ob-empty-msg">${currentDealFilter === 'won' ? 'No solved deals yet.' : 'No saved or unfinished deals.'}</div>`;
+      } else {
+        dealNums.forEach(d => {
+          const key = String(d);
+          const won = progress.wonDeals && progress.wonDeals[key];
+          const att = progress.attempts && progress.attempts[key];
+          const paused = progress.savedBoards && progress.savedBoards[key];
+          const locked = !progress.fullUnlocked && d > FREE_DEALS;
+          const isCur = (game && game.mode === 'campaign' && game.dealIdx === d);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'ob-deck';
+          if (isCur) cls += ' current-playing';
+          if (locked) {
+            cls += ' locked';
+            btn.className = cls;
+            btn.innerHTML = `
+              <div class="ob-back-face">
+                <div class="ob-back-med">
+                  <span class="ob-bnum">${d}</span>
+                  <span class="ob-block" aria-label="Locked">${LOCK_SVG}</span>
+                </div>
+              </div>
+            `;
+          } else if (won) {
+            cls += ' won';
+            btn.className = cls;
+            btn.innerHTML = `
+              ${won.purist ? '<span class="ob-star" title="Purist Win">★</span>' : ''}
+              <div class="cframe">
+                <div class="ob-cnum">${d}</div>
+                <div class="ob-clbl ob-clbl-rest">Solved</div>
+                <div class="ob-clbl-hover">Replay</div>
+                <div class="ob-cmeta">${formatTime(won.seconds)} &middot; ${won.moves}</div>
+              </div>
+            `;
+          } else if (paused) {
+            cls += ' saved';
+            btn.className = cls;
+            const pc = paused.foundations.reduce((s, f) => s + f.length, 0);
+            btn.innerHTML = `
+              <span class="ob-rib navy" aria-hidden="true"></span>
+              <div class="cframe">
+                <div class="ob-cnum">${d}</div>
+                <div class="ob-clbl ob-clbl-rest">Saved</div>
+                <div class="ob-clbl-hover">Resume</div>
+                <div class="ob-cmeta">${pc} / 104</div>
+              </div>
+            `;
+          } else if (att) {
+            cls += ' unfinished';
+            btn.className = cls;
+            btn.innerHTML = `
+              <span class="ob-rib crimson" aria-hidden="true"></span>
+              <div class="cframe">
+                <div class="ob-cnum">${d}</div>
+                <div class="ob-clbl ob-clbl-rest">Unfinished</div>
+                <div class="ob-clbl-hover">Try Again</div>
+                <div class="ob-cmeta">${att.bestCards} / 104</div>
+              </div>
+            `;
+          } else {
+            cls += ' open';
+            btn.className = cls;
+            btn.innerHTML = `
+              <div class="cframe">
+                <div class="ob-cnum">${d}</div>
+                <div class="ob-clbl-hover">Deal</div>
+              </div>
+            `;
+          }
+          btn.onclick = () => selectDealFromBook(d, locked);
+          gridEl.appendChild(btn);
+        });
+      }
+
+      rBody.innerHTML = '';
+      rBody.appendChild(gridEl);
+
+      if (currentDealFilter === 'all') {
+        const prevStart = (currentDealPage - 2) * 20 + 1;
+        const prevEnd = prevStart + 19;
+        const nextStart = currentDealPage * 20 + 1;
+        const nextEnd = Math.min(TOTAL_DEALS, nextStart + 19);
+        rFoot.innerHTML = `
+          <button type="button" class="ob-foot-btn" ${currentDealPage <= 1 ? 'disabled' : ''} onclick="turnDealBookPage(-1)">&lsaquo; ${currentDealPage <= 1 ? 'Previous' : `Deals ${prevStart} to ${prevEnd}`}</button>
+          <button type="button" class="ob-foot-btn" ${currentDealPage >= 10 ? 'disabled' : ''} onclick="turnDealBookPage(1)">${currentDealPage >= 10 ? 'End of Volume I' : `Deals ${nextStart} to ${nextEnd}`} &rsaquo;</button>
+        `;
+      } else {
+        rFoot.innerHTML = `
+          <button type="button" class="ob-foot-btn" onclick="setDealFilter('all')">&lsaquo; All 200 Deals</button>
+          <span>${dealNums.length} Shown</span>
+        `;
       }
     }
 
     function selectDealFromBook(dealIdx, locked) {
       if (locked) {
         closeDealBook();
-        openUpgradeModal('deal_' + dealIdx, `Unlock Deal ${dealIdx} & Full Edition`, 'Deals 6 to 200, Daily Miss Milligan, all 5 Edwardian Rooms, the 1890s soundtrack, and 10 Solve Credits are included in the single £9.99 Full Edition.');
+        openUpgradeModal('deal_' + dealIdx, '', `Deals 4 to 200, all five Edwardian rooms, Night Cards, and 1890s music are included in the £9.99 Full Edition (credited in full if you later join The Milligan Club).`);
         return;
       }
       closeDealBook();
@@ -8296,6 +8903,7 @@
       else if (e.key === 'Escape') {
         selected = null; hintHighlight = null;
         closeAudioDropdown();
+        closeDealBook();
         renderAll();
       }
     });
