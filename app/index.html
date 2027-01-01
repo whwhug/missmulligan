@@ -2155,11 +2155,37 @@
       display: none !important;
     }
 
+    /* COMPRESSED, SLEEK TABLEAU & UNCLIPPED TOP-ROW INDICES */
+    .card {
+      padding: 3px var(--card-pad) var(--card-pad);
+    }
+
+    .card.tight-stack {
+      padding-top: 2px;
+    }
+
+    .card.tight-stack .card-rank {
+      font-size: calc(var(--rank-sz) - 1.5px);
+    }
+
+    .card.tight-stack .card-suit-sm {
+      font-size: calc(var(--suit-sz) - 1.5px);
+    }
+
+    .card-rank {
+      line-height: 1.05;
+    }
+
+    .top-zone {
+      padding-bottom: 11px;
+      margin-bottom: 11px;
+    }
+
     .table-head-row {
       width: 100%;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 68px 56px 8px;
+      padding: 58px 56px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -6202,48 +6228,48 @@
     function syncCardMetrics() {
       const vw = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 1024);
       const CARD_RATIO = 1.40;
-      let padX = 18;
-      let colGap = 12;
+      let padX = 16;
+      let colGap = 9;
       if (vw <= 560) { padX = 6; colGap = 3; }
-      else if (vw <= 720) { padX = 10; colGap = 6; }
-      else if (vw <= 900) { padX = 14; colGap = 8; }
+      else if (vw <= 720) { padX = 10; colGap = 5; }
+      else if (vw <= 900) { padX = 14; colGap = 7; }
 
-      const availW = Math.min(1040, vw) - padX * 2;
-      const cardW = Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap) / 8)));
+      const availW = Math.min(920, vw) - padX * 2;
+      const cardW = Math.max(36, Math.min(84, Math.floor((availW - 7 * colGap) / 8)));
       const cardH = Math.round(cardW * CARD_RATIO);
       const boardW = cardW * 8 + colGap * 7;
 
       let stockW, stockH, weaveMinW, foundW, foundH;
       if (vw > 860) {
-        stockW = Math.min(76, Math.round(cardW * 0.80));
+        stockW = Math.min(68, Math.round(cardW * 0.81));
         stockH = Math.round(stockW * CARD_RATIO);
-        weaveMinW = stockW + 14;
-        const foundGaps = 4 * 4 + 3 * 10; // 4 intra-pair (4px) + 3 inter-pair (10px)
-        const sideGaps = 44; // 20px grid gaps on both sides of Foundations
-        foundW = Math.max(54, Math.min(72, Math.floor((boardW - stockW - weaveMinW - foundGaps - sideGaps) / 8)));
+        weaveMinW = stockW + 12;
+        const foundGaps = 4 * 4 + 3 * 9;
+        const sideGaps = 38;
+        foundW = Math.max(50, Math.min(64, Math.floor((boardW - stockW - weaveMinW - foundGaps - sideGaps) / 8)));
         foundH = Math.round(foundW * CARD_RATIO);
       } else {
         const pairInner = vw <= 560 ? 2 : 4;
-        const pairOuter = vw <= 560 ? 5 : 10;
+        const pairOuter = vw <= 560 ? 5 : 9;
         const foundGaps = 4 * pairInner + 3 * pairOuter;
         foundW = Math.max(35, Math.min(cardW, Math.floor((boardW - foundGaps) / 8)));
         foundH = Math.round(foundW * CARD_RATIO);
-        stockW = Math.max(54, Math.min(82, cardW));
+        stockW = Math.max(52, Math.min(74, cardW));
         stockH = Math.round(stockW * CARD_RATIO);
-        weaveMinW = stockW + 14;
+        weaveMinW = stockW + 12;
       }
 
-      const cardPad = cardW <= 54 ? 3 : (cardW <= 76 ? 4 : 6);
-      const rankSz = Math.max(11, Math.round(cardW * 0.205));
-      const suitSz = Math.max(10, Math.round(cardW * 0.185));
-      const pipSz = Math.max(16, Math.round(cardW * 0.39));
-      const courtSz = Math.max(12, Math.round(cardW * 0.29));
+      const cardPad = cardW <= 54 ? 3 : (cardW <= 74 ? 4 : 5);
+      const rankSz = Math.max(11, Math.round(cardW * 0.195));
+      const suitSz = Math.max(10, Math.round(cardW * 0.175));
+      const pipSz = Math.max(16, Math.round(cardW * 0.38));
+      const courtSz = Math.max(12, Math.round(cardW * 0.28));
       const botSz = Math.max(9, Math.round(cardW * 0.125));
 
-      const fRankSz = Math.max(10, Math.round(foundW * 0.215));
-      const fSuitSz = Math.max(9, Math.round(foundW * 0.195));
-      const fPipSz = Math.max(15, Math.round(foundW * 0.39));
-      const fCourtSz = Math.max(11, Math.round(foundW * 0.29));
+      const fRankSz = Math.max(10, Math.round(foundW * 0.21));
+      const fSuitSz = Math.max(9, Math.round(foundW * 0.19));
+      const fPipSz = Math.max(14, Math.round(foundW * 0.38));
+      const fCourtSz = Math.max(11, Math.round(foundW * 0.28));
 
       const root = document.documentElement;
       root.style.setProperty('--board-w', boardW + 'px');
@@ -6350,15 +6376,16 @@
       } else {
         const stackWrap = document.createElement('div');
         stackWrap.className = 'weave-stack';
-        const wStep = game.weave.length > 5
-          ? Math.max(12, Math.round(cardMetrics.stockH * 0.16))
-          : Math.max(15, Math.round(cardMetrics.stockH * 0.21));
+        const wStep = game.weave.length > 4
+          ? Math.max(14, Math.round(cardMetrics.stockH * 0.16))
+          : Math.max(17, Math.round(cardMetrics.stockH * 0.19));
         stackWrap.style.height = (cardMetrics.stockH + (game.weave.length - 1) * wStep) + 'px';
         const isSel = selected && selected.source === 'weave';
         const isDrg = dragState && dragState.dragging && dragState.source === 'weave';
         const isHnt = hintHighlight && hintHighlight.type === 'weave';
         game.weave.forEach((card, i) => {
           const cEl = createCardElement(card, { movable: true, selected: isSel, draggingSource: isDrg, hint: isHnt });
+          if (i < game.weave.length - 1) cEl.classList.add('tight-stack');
           cEl.style.top = (i * wStep) + 'px';
           cEl.style.zIndex = i + 1;
           bindCardInput(cEl, 'weave', -1, 0, true);
@@ -6397,10 +6424,15 @@
           let movableStart = col.length - 1;
           while (movableStart > 0 && isValidSequence(col.slice(movableStart - 1))) movableStart--;
           const isCompact = cardMetrics.cardW <= 54;
-          const maxStep = isCompact ? Math.max(19, Math.round(cardMetrics.cardH * 0.31)) : Math.max(20, Math.round(cardMetrics.cardH * 0.24));
-          const minStep = isCompact ? 16 : Math.max(15, Math.round(cardMetrics.cardH * 0.17));
-          const targetSpan = Math.round(cardMetrics.cardH * (isCompact ? 3.8 : 2.8));
-          const step = Math.max(minStep, Math.min(maxStep, Math.floor(targetSpan / Math.max(1, col.length))));
+          const vh = Math.max(560, window.innerHeight || 820);
+          const availColSpan = Math.max(190, vh - 330 - cardMetrics.cardH);
+          const maxStep = isCompact ? Math.max(18, Math.round(cardMetrics.cardH * 0.28)) : Math.min(24, Math.max(19, Math.round(cardMetrics.cardH * 0.205)));
+          const minStep = isCompact ? 15 : 19;
+          const buriedMax = isCompact ? maxStep : Math.min(21, maxStep - 2);
+          const n = Math.max(1, col.length - 1);
+          const step = Math.max(minStep, Math.min(maxStep, Math.floor(availColSpan / n)));
+          const buriedStep = Math.max(minStep, Math.min(buriedMax, step - 2));
+          const isTightStack = !isCompact && (buriedStep <= 20 || col.length >= 12);
           let y = 0;
           col.forEach((card, idx) => {
             const isMovable = idx >= movableStart;
@@ -6412,14 +6444,15 @@
               hint: hintHighlight && hintHighlight.type === 'tableau' && hintHighlight.col === c && idx >= hintHighlight.index,
               dropTarget: idx === col.length - 1 && (canDropHere || (hintHighlight && hintHighlight.targetType === 'tableau' && hintHighlight.targetCol === c)),
             });
+            if (isTightStack && idx < col.length - 1) cEl.classList.add('tight-stack');
             cEl.style.top = y + 'px';
             cEl.style.zIndex = idx + 1;
             if (isMovable) bindCardInput(cEl, 'tableau', c, idx, false);
             else cEl.addEventListener('click', () => { if (selected) executeMoveToColumn(selected, c); });
             colWrap.appendChild(cEl);
-            y += isMovable ? step : Math.max(minStep, step - 2);
+            y += isMovable ? step : buriedStep;
           });
-          colWrap.style.minHeight = (y + cardMetrics.cardH + 18) + 'px';
+          colWrap.style.minHeight = (y + cardMetrics.cardH + 10) + 'px';
         }
         tableauEl.appendChild(colWrap);
       }
