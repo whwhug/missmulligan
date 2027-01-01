@@ -5363,7 +5363,8 @@
         activeAmbience: 'off',
         ambienceCustom: false,
         cardTheme: 'classic',
-        cardStyle: 'classic',
+        cardStyle: 'silk',
+        cardStyleSilkDefaultV1: true,
         objectOverride: 'auto',
         logoStyle: 'opt1',
         musicTrack: 'off',
@@ -5377,7 +5378,12 @@
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const p = raw ? Object.assign(defaultProgress(), JSON.parse(raw)) : defaultProgress();
+        const parsed = raw ? JSON.parse(raw) : null;
+        const p = parsed ? Object.assign(defaultProgress(), parsed) : defaultProgress();
+        if (parsed && !parsed.cardStyleSilkDefaultV1) {
+          p.cardStyle = 'silk';
+          p.cardStyleSilkDefaultV1 = true;
+        }
         if (!p.tier) p.tier = p.fullUnlocked ? 'full' : 'free';
         p.fullUnlocked = (p.tier !== 'free');
         if (p.tier === 'full') p.ownedFull = true;
@@ -7324,7 +7330,7 @@
       const el = document.createElement('div');
       const isCourt = card.rank >= 11;
       const rLabel = RANK_LABELS[card.rank];
-      const styleId = (progress && progress.cardStyle) || 'classic';
+      const styleId = (progress && progress.cardStyle) || 'silk';
       el.className = 'card'
         + (card.red ? ' red' : '')
         + (isCourt ? ' is-court' : '')
@@ -9195,11 +9201,11 @@
     }
 
     const CARD_STYLE_STUDIES = [
-      { id: 'classic',   name: 'Classic Heritage (Current)', sub: 'Bold Georgia serif & court cartouche' },
-      { id: 'liberty',   name: '1. Liberty Botanical',       sub: 'Refined serif, sage rule & oval medallion' },
-      { id: 'porcelain', name: '2. Kew Porcelain',           sub: 'Alabaster stock, Didot & rose-gilt cameo' },
-      { id: 'silk',      name: '3. Smythson Silk',           sub: 'Airy silk-ivory & calligraphic italic courts' },
-      { id: 'engraved',  name: '4. Botanical Court Art',     sub: 'Clean numbers + rose, crown & fleur-de-lis' }
+      { id: 'silk',      name: 'Smythson Silk (Default)', sub: 'Airy silk-ivory & calligraphic italic courts' },
+      { id: 'classic',   name: 'Classic Heritage',        sub: 'Bold Georgia serif & court cartouche' },
+      { id: 'liberty',   name: 'Liberty Botanical',       sub: 'Refined serif, sage rule & oval medallion' },
+      { id: 'porcelain', name: 'Kew Porcelain',           sub: 'Alabaster stock, Didot & rose-gilt cameo' },
+      { id: 'engraved',  name: 'Botanical Court Art',     sub: 'Clean numbers + rose, crown & fleur-de-lis' }
     ];
 
     function applyCardStyle(styleId, announce) {
@@ -9227,7 +9233,7 @@
           </button>
         `).join('');
       }
-      const curStyle = progress.cardStyle || 'classic';
+      const curStyle = progress.cardStyle || 'silk';
       const cList = document.getElementById('founder-cardstyle-list');
       if (cList) {
         cList.innerHTML = CARD_STYLE_STUDIES.map(c => `
@@ -9280,7 +9286,7 @@
     syncCardMetrics();
     applyRoomVisual(progress.activeRoom || 'card_room');
     applyCardTheme(progress.cardTheme || 'classic');
-    applyCardStyle(progress.cardStyle || 'classic', false);
+    applyCardStyle(progress.cardStyle || 'silk', false);
     applyLogoStyle(progress.logoStyle || 'opt1', false);
     updateHomeUI();
     syncReminderRowUI();

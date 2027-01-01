@@ -8,6 +8,7 @@ This document is the single source of truth for turning the `/app/` web prototyp
 
 - **Identity:** Quiet 1890s British country-house luxury (Savile Row, Smythson, Asprey, De La Rue). Zero ads, zero glassmorphism, zero cartoon gamification, zero XP bars, zero AI filler copy.
 - **Logotype:** Option 1 (**1890 Bookplate** tall Chiswick serif with spade and `1890`) as default.
+- **Default Card Face Design:** **Smythson Silk** (airy silk-ivory stock with refined calligraphic italic courts and clean stacked legibility, paired with high-legibility Night Cards).
 - **Typography:**
   - Open Deal Book & Guest Book: **Bellefair** (unified across headings, tracked uppercase headers, and tall numerals).
   - Tabletop menus & sheets: **EB Garamond / Cormorant Garamond** (with Baskerville fallback).
