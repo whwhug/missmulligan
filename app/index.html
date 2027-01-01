@@ -2190,6 +2190,7 @@
       justify-content: flex-start;
       align-items: flex-start;
       padding: 0;
+      border-color: rgba(226, 204, 156, 0.28);
     }
 
     .weave-box:not(.has-cards) {
@@ -7613,14 +7614,14 @@
           while (movableStart > 0 && isValidSequence(col.slice(movableStart - 1))) movableStart--;
           const isCompact = cardMetrics.cardW <= 54;
           const vh = Math.max(560, window.innerHeight || 820);
-          const availColSpan = Math.max(190, vh - 330 - cardMetrics.cardH);
-          const maxStep = isCompact ? Math.max(18, Math.round(cardMetrics.cardH * 0.28)) : Math.min(24, Math.max(19, Math.round(cardMetrics.cardH * 0.205)));
+          const availColSpan = Math.max(210, vh - 310 - cardMetrics.cardH);
+          const maxStep = isCompact ? Math.max(19, Math.round(cardMetrics.cardH * 0.31)) : Math.max(28, Math.round(cardMetrics.cardH * 0.24));
           const minStep = isCompact ? 15 : 19;
-          const buriedMax = isCompact ? maxStep : Math.min(21, maxStep - 2);
+          const buriedMax = isCompact ? maxStep : Math.max(26, maxStep - 2);
           const n = Math.max(1, col.length - 1);
           const step = Math.max(minStep, Math.min(maxStep, Math.floor(availColSpan / n)));
           const buriedStep = Math.max(minStep, Math.min(buriedMax, step - 2));
-          const isTightStack = !isCompact && (buriedStep <= 20 || col.length >= 12);
+          const isTightStack = !isCompact && buriedStep <= 21;
           let y = 0;
           col.forEach((card, idx) => {
             const isMovable = idx >= movableStart;
