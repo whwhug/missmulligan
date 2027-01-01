@@ -3227,8 +3227,8 @@
 
     .founder-pop-seg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
       margin-bottom: 12px;
     }
 
@@ -3980,6 +3980,121 @@
 
     .founder-toggle-bar strong { color: #f3dea9; }
 
+    /* RESTRAINED TWO-COLUMN PRINTED INVITATION (OWN VS THE MILLIGAN CLUB) */
+    .tier-sheet {
+      max-width: 630px;
+      width: 94vw;
+      text-align: center;
+    }
+
+    .club-member-card {
+      margin: 0 auto 18px;
+      max-width: 340px;
+      padding: 13px 18px;
+      border: 1px solid rgba(206, 178, 122, 0.44);
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(24, 54, 38, 0.42) 0%, rgba(14, 34, 24, 0.56) 100%);
+      box-shadow: inset 0 0 0 3px rgba(14, 24, 18, 0.6), inset 0 0 0 4px rgba(206, 178, 122, 0.16);
+    }
+
+    .club-member-card.hidden { display: none; }
+
+    .club-card-title {
+      font-family: var(--font-book);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e8cfa0;
+      margin-bottom: 4px;
+    }
+
+    .club-card-num {
+      font-family: var(--font-display);
+      font-size: 21px;
+      color: #f7f0e0;
+      letter-spacing: 0.04em;
+    }
+
+    .club-card-since {
+      font-size: 12.5px;
+      font-style: italic;
+      color: rgba(214, 196, 162, 0.7);
+      margin-top: 2px;
+    }
+
+    .tier-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0 18px;
+      text-align: left;
+    }
+
+    @media (max-width: 580px) {
+      .tier-columns { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    .tier-col {
+      border: 1px solid rgba(184, 152, 92, 0.24);
+      border-radius: 3px;
+      padding: 20px 20px 18px;
+      background: rgba(255, 250, 240, 0.015);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-col.club-col {
+      border-color: rgba(206, 178, 122, 0.44);
+      background: linear-gradient(180deg, rgba(24, 52, 37, 0.24) 0%, rgba(16, 22, 18, 0.14) 100%);
+    }
+
+    .tier-col-name {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 400;
+      color: #f6efe0;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .tier-col-price {
+      font-family: var(--font-book);
+      font-size: 18px;
+      color: #e6cca0;
+      margin-bottom: 2px;
+    }
+
+    .tier-col-note {
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(202, 184, 150, 0.66);
+      margin-bottom: 14px;
+      min-height: 18px;
+    }
+
+    .tier-lines {
+      border-top: 1px solid rgba(184, 152, 92, 0.15);
+      margin-bottom: 18px;
+    }
+
+    .tier-line {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(184, 152, 92, 0.13);
+      font-size: 14px;
+      color: rgba(240, 229, 206, 0.84);
+      line-height: 1.35;
+    }
+
+    .tier-col-btn {
+      width: 100%;
+      padding: 11px 12px;
+      font-family: var(--font-book);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
     .founder-pill-group {
       display: inline-flex;
       margin-top: 4px;
@@ -3991,13 +4106,14 @@
       border: 1px solid rgba(196, 158, 88, 0.42);
       color: rgba(240, 229, 206, 0.76);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 5px 10px;
       cursor: pointer;
     }
 
     .founder-pill:first-child { border-radius: 3px 0 0 3px; }
-    .founder-pill:last-child { border-radius: 0 3px 3px 0; border-left: none; }
+    .founder-pill:last-child { border-radius: 0 3px 3px 0; }
+    .founder-pill + .founder-pill { border-left: none; }
     .founder-pill.active { background: #1a4733; color: #faf2df; border-color: #d6b267; }
 
     .credits-chip {
@@ -4470,6 +4586,7 @@
 
       <div id="resign-confirm-actions" class="sheet-actions" style="justify-content:center;">
         <button class="sheet-btn-primary" onclick="confirmResignDeal()">Save &amp; Resign</button>
+        <button class="sheet-btn-quiet" onclick="closeResignModal(); checkCurrentHand();">Check Hand</button>
         <button class="sheet-btn-quiet" onclick="closeResignModal()">Keep Playing</button>
       </div>
 
@@ -4491,39 +4608,72 @@
     </div>
   </div>
 
-  <!-- FULL EDITION (£9.99) UPGRADE SHEET -->
+  <!-- DEAD-END / NO PRODUCTIVE MOVES SHEET (ON-DEMAND VIA MENU CHECK HAND) -->
+  <div id="deadend-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDeadendModal()">
+    <div class="paper-sheet victory-sheet" style="max-width: 470px;">
+      <div class="sheet-emblem" aria-hidden="true">♠</div>
+      <h2 class="sheet-title serif" style="font-size: 27px;">No Moves Remain</h2>
+      <p class="sheet-sub" id="deadend-sub">No productive moves remain from this position, even if cards can still be shuffled.</p>
+      <div class="sheet-actions" style="flex-direction:column; align-items:stretch; gap:8px; margin-top:16px;">
+        <button class="sheet-btn-primary" id="btn-deadend-rewind" style="padding:11px 14px;" onclick="rewindToLastValidMove()">Rewind to Last Valid Move</button>
+        <button class="sheet-btn-quiet" style="padding:10px 14px;" onclick="closeDeadendModal(); undoMove();">Undo Last Move (Free)</button>
+        <button class="sheet-btn-quiet" style="padding:10px 14px;" onclick="closeDeadendModal(); openResignModal();">Resign &amp; Save to Deal Book</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESTRAINED TWO-COLUMN UPGRADE SHEET (OWN MISS MILLIGAN VS THE MILLIGAN CLUB) -->
   <div id="upgrade-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUpgradeModal()">
-    <div class="paper-sheet" style="max-width: 520px; text-align: center;">
+    <div class="paper-sheet tier-sheet">
       <img class="sheet-logo-hdr" src="logos/opt1_bar.png" alt="Miss Milligan" />
-      <h2 class="sheet-title serif" id="upgrade-title">Full Edition</h2>
-      <p class="upgrade-kicker" id="upgrade-sub">£9.99 · One-Time Purchase · Zero Ads · No Subscription</p>
+      <p class="drawer-sub" id="upgrade-sub" style="margin-bottom:14px;">Own the game permanently, or join the daily members' club.</p>
 
-      <div class="upgrade-room-strip">
-        <div class="upgrade-room-thumb" style="background-image:url('rooms/card_room.jpg');"><span>Card Room</span></div>
-        <div class="upgrade-room-thumb" style="background-image:url('rooms/kitchen.jpg');"><span>Kitchen</span></div>
-        <div class="upgrade-room-thumb" style="background-image:url('rooms/conservatory.jpg');"><span>Conservatory</span></div>
-        <div class="upgrade-room-thumb" style="background-image:url('rooms/library.jpg');"><span>Library</span></div>
-        <div class="upgrade-room-thumb" style="background-image:url('rooms/express.jpg');"><span>Express</span></div>
+      <div id="club-member-card" class="club-member-card hidden">
+        <div class="club-card-title">The Milligan Club</div>
+        <div class="club-card-num" id="club-card-num">Member No. 00001</div>
+        <div class="club-card-since" id="club-card-since">Since January 2027</div>
       </div>
 
-      <div class="upgrade-rows">
-        <div class="upgrade-row"><strong>200 Hand-Verified Deals</strong> Every shuffle proven solvable, with Resign &amp; Revisit history.</div>
-        <div class="upgrade-row"><strong>Five Rooms &amp; Night Cards</strong> Bespoke card tables, matching card backs, low-glare Night Cards, and room ambience.</div>
-        <div class="upgrade-row"><strong>Daily Miss Milligan</strong> One shared hand each morning with Apple Game Center leaderboards.</div>
-        <div class="upgrade-row"><strong>Complete 1890s Soundtrack</strong> Elgar (<em>Salut d'Amour</em> &amp; <em>Nimrod</em>), Debussy, and Rachmaninoff.</div>
-        <div class="upgrade-row"><strong>10 Solve Credits Included</strong> Step-by-step rescue paths when stuck, plus iCloud sync across devices.</div>
+      <div class="tier-columns">
+        <div class="tier-col">
+          <div>
+            <div class="tier-col-name">Own Miss Milligan</div>
+            <div class="tier-col-price">£9.99</div>
+            <div class="tier-col-note">Once, yours to keep</div>
+            <div class="tier-lines">
+              <div class="tier-line">200 hand-verified deals</div>
+              <div class="tier-line">All five rooms &amp; Night Cards</div>
+              <div class="tier-line">1890s music &amp; 10 Rewinds</div>
+            </div>
+          </div>
+          <button id="btn-upgrade-full" class="sheet-btn-quiet tier-col-btn" onclick="simulateSelectTier('full')">Own Miss Milligan</button>
+        </div>
+
+        <div class="tier-col club-col">
+          <div>
+            <div class="tier-col-name">The Milligan Club</div>
+            <div class="tier-col-price" id="club-price-line">£24.99 / year</div>
+            <div class="tier-col-note" id="club-note-line">Founding Member · £3.99 monthly</div>
+            <div class="tier-lines">
+              <div class="tier-line">Everything in Full Edition</div>
+              <div class="tier-line">Daily Milligan, Archive &amp; Honour Roll</div>
+              <div class="tier-line">Unlimited Hints &amp; Rewinds</div>
+            </div>
+          </div>
+          <button id="btn-upgrade-club" class="sheet-btn-primary tier-col-btn" onclick="simulateSelectTier('club')">Join the Club</button>
+        </div>
       </div>
 
-      <div class="sheet-actions">
-        <button id="btn-upgrade-buy" class="sheet-btn-primary" onclick="simulatePurchaseUpgrade()">Unlock Full Edition · £9.99</button>
+      <div class="sheet-actions" style="justify-content:center; margin-top:4px;">
         <button class="sheet-btn-quiet" onclick="closeUpgradeModal()">Not Now</button>
       </div>
 
       <div class="founder-toggle-bar">
-        <span><strong>Founder Preview Mode</strong> (Hugo &amp; Jules):</span>
+        <span><strong>Founder Preview</strong> (Hugo &amp; Jules):</span>
         <div class="founder-pill-group">
-          <button id="founder-pill-free" class="founder-pill active" onclick="setFounderUnlock(false)">Free (5 Deals)</button>
-          <button id="founder-pill-paid" class="founder-pill" onclick="setFounderUnlock(true)">Unlocked (£9.99)</button>
+          <button id="founder-pill-free" class="founder-pill active" onclick="setFounderTier('free')">Free</button>
+          <button id="founder-pill-full" class="founder-pill" onclick="setFounderTier('full')">Full £9.99</button>
+          <button id="founder-pill-club" class="founder-pill" onclick="setFounderTier('club')">Club</button>
         </div>
       </div>
     </div>
@@ -4556,6 +4706,14 @@
             <span class="folio-ledger-title">Restart Deal</span>
             <span class="folio-ledger-right">
               <span class="folio-ledger-whisper">Same shuffle from the start</span>
+              <span class="folio-ledger-arrow"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span>
+            </span>
+          </button>
+
+          <button type="button" class="folio-ledger-row" onclick="closeLedgerDrawer(); checkCurrentHand();">
+            <span class="folio-ledger-title">Check Hand</span>
+            <span class="folio-ledger-right">
+              <span class="folio-ledger-whisper">Check if a way through remains</span>
               <span class="folio-ledger-arrow"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span>
             </span>
           </button>
@@ -4631,8 +4789,9 @@
       <button type="button" onclick="closeFounderPopover()" style="appearance:none;background:none;border:none;color:rgba(243,234,212,0.6);cursor:pointer;font-size:13px;padding:0 2px;">✕</button>
     </div>
     <div class="founder-pop-seg">
-      <button type="button" id="fp-btn-free" class="founder-pop-btn active" onclick="setFounderUnlock(false)">Free (5 Deals)</button>
-      <button type="button" id="fp-btn-paid" class="founder-pop-btn" onclick="setFounderUnlock(true)">Unlocked (£9.99)</button>
+      <button type="button" id="fp-btn-free" class="founder-pop-btn active" onclick="setFounderTier('free')">Free</button>
+      <button type="button" id="fp-btn-full" class="founder-pop-btn" onclick="setFounderTier('full')">Full £9.99</button>
+      <button type="button" id="fp-btn-club" class="founder-pop-btn" onclick="setFounderTier('club')">Club</button>
     </div>
     <div class="audio-sec-head" style="margin-bottom:5px;">
       <span class="audio-sec-title">Brand Logotype</span>
@@ -4741,7 +4900,11 @@
         savedBoards: {},
         dailyResults: {},
         tutorialDone: false,
+        tier: 'free',
+        ownedFull: false,
         fullUnlocked: false,
+        memberNo: '00001',
+        memberSince: 'January 2027',
         bonusCreditsGranted: false,
         solveCredits: 3,
         activeRoom: 'card_room',
@@ -4760,13 +4923,21 @@
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? Object.assign(defaultProgress(), JSON.parse(raw)) : defaultProgress();
+        const p = raw ? Object.assign(defaultProgress(), JSON.parse(raw)) : defaultProgress();
+        if (!p.tier) p.tier = p.fullUnlocked ? 'full' : 'free';
+        p.fullUnlocked = (p.tier !== 'free');
+        if (p.tier === 'full') p.ownedFull = true;
+        return p;
       } catch (e) {
         return defaultProgress();
       }
     }
 
     let progress = loadProgress();
+
+    function isClubMember() { return progress.tier === 'club'; }
+    function isSundayToday() { return new Date().getDay() === 0; }
+    function canPlayDailyToday() { return isClubMember() || isSundayToday(); }
 
     function getUnlockedLimit() {
       return progress.fullUnlocked ? TOTAL_DEALS : FREE_DEALS;
@@ -4801,9 +4972,13 @@
 
       const lblEl = document.getElementById('home-progress-label');
       if (lblEl) {
-        lblEl.textContent = progress.fullUnlocked
-          ? `Full Edition · Deal ${shownDeal} of 200 (${wonCount} Won)`
-          : `Free Edition · Deal ${shownDeal} of ${FREE_DEALS} (${wonCount} Won)`;
+        if (isClubMember()) {
+          lblEl.textContent = `The Milligan Club · Member No. ${progress.memberNo || '00001'} · ${wonCount} Won`;
+        } else if (progress.fullUnlocked) {
+          lblEl.textContent = `Full Edition · Deal ${shownDeal} of 200 (${wonCount} Won)`;
+        } else {
+          lblEl.textContent = `Free Edition · Deal ${shownDeal} of ${FREE_DEALS} (${wonCount} Won)`;
+        }
       }
 
       const playBtn = document.getElementById('btn-home-play');
@@ -4815,25 +4990,62 @@
       const dailyHomeBtn = document.getElementById('btn-home-daily');
       if (dailyHomeBtn) {
         const todayDone = progress.dailyResults && progress.dailyResults[getTodayDateKey()] && progress.dailyResults[getTodayDateKey()].won;
-        if (!progress.fullUnlocked) dailyHomeBtn.innerHTML = 'Daily Hand <svg class="ico-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left:3px;opacity:0.65;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-        else dailyHomeBtn.textContent = todayDone ? 'Daily Hand ★' : 'Daily Hand';
+        if (isSundayToday() && !isClubMember()) {
+          dailyHomeBtn.textContent = todayDone ? 'Sunday Milligan ★' : 'Sunday Milligan';
+        } else if (!isClubMember()) {
+          dailyHomeBtn.innerHTML = 'Daily Hand <svg class="ico-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left:3px;opacity:0.65;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        } else {
+          dailyHomeBtn.textContent = todayDone ? 'Daily Hand ★' : 'Daily Hand';
+        }
       }
 
       const upgBtn = document.getElementById('btn-home-upgrade');
       if (upgBtn) {
-        upgBtn.textContent = progress.fullUnlocked ? 'Full Edition ✓' : 'Unlock £9.99';
+        if (isClubMember()) upgBtn.textContent = 'Milligan Club';
+        else if (progress.fullUnlocked) upgBtn.textContent = 'Join Club';
+        else upgBtn.textContent = 'Unlock';
       }
 
-      const pillFree = document.getElementById('founder-pill-free');
-      const pillPaid = document.getElementById('founder-pill-paid');
-      if (pillFree && pillPaid) {
-        pillFree.classList.toggle('active', !progress.fullUnlocked);
-        pillPaid.classList.toggle('active', !!progress.fullUnlocked);
+      const pFree = document.getElementById('founder-pill-free');
+      const pFull = document.getElementById('founder-pill-full');
+      const pClub = document.getElementById('founder-pill-club');
+      if (pFree && pFull && pClub) {
+        pFree.classList.toggle('active', progress.tier === 'free');
+        pFull.classList.toggle('active', progress.tier === 'full');
+        pClub.classList.toggle('active', progress.tier === 'club');
       }
 
-      const buyBtn = document.getElementById('btn-upgrade-buy');
-      if (buyBtn) {
-        buyBtn.textContent = progress.fullUnlocked ? 'Full Edition Active ✓' : 'Unlock Full Edition (£9.99)';
+      const memberCard = document.getElementById('club-member-card');
+      if (memberCard) {
+        memberCard.classList.toggle('hidden', !isClubMember());
+        const numEl = document.getElementById('club-card-num');
+        const sinceEl = document.getElementById('club-card-since');
+        if (numEl) numEl.textContent = `Member No. ${progress.memberNo || '00001'}`;
+        if (sinceEl) sinceEl.textContent = `Since ${progress.memberSince || 'January 2027'}`;
+      }
+
+      const btnFull = document.getElementById('btn-upgrade-full');
+      if (btnFull) {
+        btnFull.textContent = progress.ownedFull ? 'Owned ✓' : 'Own Miss Milligan';
+      }
+
+      const priceClub = document.getElementById('club-price-line');
+      const noteClub = document.getElementById('club-note-line');
+      const btnClub = document.getElementById('btn-upgrade-club');
+      if (priceClub && noteClub && btnClub) {
+        if (isClubMember()) {
+          priceClub.textContent = '£24.99 / year';
+          noteClub.textContent = `Founding Member · No. ${progress.memberNo || '00001'}`;
+          btnClub.textContent = 'Active Member ✓';
+        } else if (progress.ownedFull) {
+          priceClub.textContent = '£14.99 first year';
+          noteClub.textContent = 'Your £9.99 credited in full, then £24.99/yr';
+          btnClub.textContent = 'Upgrade to Club · £14.99';
+        } else {
+          priceClub.textContent = '£24.99 / year';
+          noteClub.textContent = 'Founding Member · £3.99 monthly';
+          btnClub.textContent = 'Join the Club';
+        }
       }
     }
 
@@ -5393,11 +5605,11 @@
     }
 
     function launchDailyHand() {
-      if (!progress.fullUnlocked) {
+      if (!canPlayDailyToday()) {
         openUpgradeModal(
           'daily_hand',
-          'Unlock Daily Miss Milligan',
-          `Today's shared hand (${getTodayPrettyLabel()}) and Apple Game Center leaderboards are included in the £9.99 Full Edition, alongside 200 deals, all 5 Edwardian Rooms, and 10 Solve Credits.`
+          '',
+          `Monday to Saturday daily hands are for Milligan Club members. The Sunday Milligan is free for everyone.`
         );
         return;
       }
@@ -5651,7 +5863,8 @@
       if (!from) return null;
       let el = null;
       if (from.source === 'weave') {
-        el = document.querySelector('#weave-box .card');
+        const wCards = document.querySelectorAll('#weave-box .card');
+        el = wCards.length ? wCards[wCards.length - 1] : null;
       } else if (from.source === 'tableau') {
         const colEl = document.querySelector(`.tableau-col[data-col-idx="${from.col}"]`);
         if (colEl) {
@@ -5760,13 +5973,15 @@
     }
 
     function executeMoveToFoundation(from, fIdx) {
-      const moving = from.source === 'weave' ? game.weave.slice() : game.tableau[from.col].slice(from.index);
+      const cameFromWeave = from.source === 'weave';
+      const moving = cameFromWeave
+        ? (game.weave.length > 0 ? [game.weave[game.weave.length - 1]] : [])
+        : game.tableau[from.col].slice(from.index);
       if (moving.length !== 1 || !canPlaceOnFoundation(moving[0], fIdx)) return false;
 
       const origin = captureSourceRect(from);
-      const cameFromWeave = from.source === 'weave';
       pushHistory();
-      if (cameFromWeave) game.weave = [];
+      if (cameFromWeave) game.weave.pop();
       else game.tableau[from.col].pop();
       game.foundations[fIdx].push(moving[0]);
       game.moves++;
@@ -6043,13 +6258,14 @@
     }
 
     function findSmartHint() {
-      // 1. Direct Foundation move from Weave
-      if (game.weave.length === 1) {
-        const fIdx = findBestFoundationForCard(game.weave[0]);
+      // 1. Direct Foundation move from exposed front card of The Weave
+      if (game.weave.length > 0) {
+        const wTop = game.weave[game.weave.length - 1];
+        const fIdx = findBestFoundationForCard(wTop);
         if (fIdx !== -1) {
           return {
             highlight: { type: 'weave', targetType: 'foundation', fIdx },
-            text: `Move ${RANK_LABELS[game.weave[0].rank]}${game.weave[0].suit} from The Weave to Foundation.`
+            text: `Move ${RANK_LABELS[wTop.rank]}${wTop.suit} from The Weave to Foundation.`
           };
         }
       }
@@ -6209,13 +6425,14 @@
       if (autoCompleting || game.won) return;
       hintHighlight = null; selected = null;
       const used = game.hintsUsed || 0;
-      if (used >= MAX_HINTS_PER_DEAL) {
-        showToast('All 3 hints used on this deal. Restart anytime or Resign to view a Solve.');
+      const unlimited = isClubMember();
+      if (!unlimited && used >= MAX_HINTS_PER_DEAL) {
+        showToast('All 3 hints used on this deal. Unlimited Hints are included in The Milligan Club.');
         return;
       }
       const res = findSmartHint();
       if (!res) {
-        showToast('No moves left on this branch. Try Undo, Restart, or Resign for How to Solve.');
+        showToast('No productive moves left here. Open Menu to Check Hand or Rewind.');
         return;
       }
       game.hintsUsed = used + 1;
@@ -6223,6 +6440,168 @@
       showToast(res.text);
       updateStatsUI();
       renderAll();
+    }
+
+    /* =========================================================================
+       ON-DEMAND MENU "CHECK HAND" (FREE, ZERO SPOILER, 3-MOVE LOOKAHEAD)
+       + "REWIND TO LAST VALID MOVE"
+    ========================================================================= */
+    function hasProductiveMove(snap) {
+      if (!snap) return false;
+      if (snap.stock && snap.stock.length > 0) return true;
+
+      const initFLens = snap.foundations.map(f => f.length);
+      const initTab = snap.tableau.map(col => col.slice());
+      const initWeave = (snap.weave || []).slice();
+      const startEmpties = initTab.filter(c => c.length === 0).length;
+      const startWeaveLen = initWeave.length;
+
+      // Fast check: immediate Foundation move from Tableau or exposed front card of Weave
+      if (initWeave.length > 0 && simBestFoundation(initWeave[initWeave.length - 1], initFLens) !== -1) return true;
+      for (let c = 0; c < 8; c++) {
+        const col = initTab[c];
+        if (col.length > 0 && simBestFoundation(col[col.length - 1], initFLens) !== -1) return true;
+      }
+
+      // Bounded 3-move BFS checking if ANY non-looping move sequence achieves forward progress:
+      // reaching a Foundation, creating a new empty column, or landing a parked Weave stack
+      const keyOf = (tab, wv) => wv.map(c => c.rank + c.suit).join('') + '|' + tab.map(col => col.map(c => c.rank + c.suit).join('.')).sort().join('/');
+      const seen = new Set([keyOf(initTab, initWeave)]);
+      let frontier = [{ tab: initTab, weave: initWeave }];
+      let visited = 0;
+
+      for (let depth = 0; depth < 3 && frontier.length > 0 && visited < 380; depth++) {
+        const next = [];
+        for (const st of frontier) {
+          if (visited >= 380) break;
+          // A. Weave -> Tableau (clears parked Weave = genuine progress!)
+          if (st.weave.length > 0) {
+            const lead = st.weave[0];
+            for (let tc = 0; tc < 8; tc++) {
+              const dst = st.tab[tc];
+              const ok = dst.length === 0 ? lead.rank === 13 : (dst[dst.length - 1].red !== lead.red && dst[dst.length - 1].rank === lead.rank + 1);
+              if (ok) {
+                if (startWeaveLen > 0) return true;
+                const nt = st.tab.map(col => col.slice());
+                nt[tc].push(...st.weave);
+                const k = keyOf(nt, []);
+                if (!seen.has(k)) { seen.add(k); visited++; next.push({ tab: nt, weave: [] }); }
+              }
+            }
+          }
+          // B. Tableau -> Tableau
+          for (let c = 0; c < 8; c++) {
+            const col = st.tab[c];
+            if (!col.length) continue;
+            let mStart = col.length - 1;
+            while (mStart > 0 && isValidSequence(col.slice(mStart - 1))) mStart--;
+            for (let idx = mStart; idx < col.length; idx++) {
+              const lead = col[idx];
+              const parent = idx > 0 ? col[idx - 1] : null;
+              for (let tc = 0; tc < 8; tc++) {
+                if (tc === c) continue;
+                const dst = st.tab[tc];
+                if (!dst.length) {
+                  if (idx === 0 && lead.rank === 13) continue;
+                  if (lead.rank !== 13) continue;
+                } else {
+                  const top = dst[dst.length - 1];
+                  if (top.red === lead.red || top.rank !== lead.rank + 1) continue;
+                  if (parent && parent.rank === top.rank && parent.red === top.red && simBestFoundation(parent, initFLens) === -1) continue;
+                }
+                const nt = st.tab.map(x => x.slice());
+                const mv = nt[c].splice(idx);
+                nt[tc].push(...mv);
+                // Did we expose a Foundation card or create a brand-new empty column?
+                if (nt[c].length > 0 && simBestFoundation(nt[c][nt[c].length - 1], initFLens) !== -1) return true;
+                if (nt[c].length === 0 && nt.filter(x => x.length === 0).length > startEmpties) return true;
+                const k = keyOf(nt, st.weave);
+                if (!seen.has(k)) { seen.add(k); visited++; next.push({ tab: nt, weave: st.weave }); }
+              }
+            }
+          }
+          // C. Tableau -> Weave (if Weave currently empty)
+          if (st.weave.length === 0) {
+            for (let c = 0; c < 8; c++) {
+              const col = st.tab[c];
+              if (col.length < 2) continue;
+              let mStart = col.length - 1;
+              while (mStart > 0 && isValidSequence(col.slice(mStart - 1))) mStart--;
+              for (let idx = mStart; idx < col.length; idx++) {
+                const nt = st.tab.map(x => x.slice());
+                const wv = nt[c].splice(idx);
+                if (nt[c].length > 0 && simBestFoundation(nt[c][nt[c].length - 1], initFLens) !== -1) return true;
+                if (nt[c].length === 0 && nt.filter(x => x.length === 0).length > startEmpties) return true;
+                const k = keyOf(nt, wv);
+                if (!seen.has(k)) { seen.add(k); visited++; next.push({ tab: nt, weave: wv }); }
+              }
+            }
+          }
+        }
+        frontier = next;
+      }
+      return false;
+    }
+
+    function openDeadendModal() {
+      const btnRew = document.getElementById('btn-deadend-rewind');
+      if (btnRew) {
+        if (isClubMember()) btnRew.textContent = 'Rewind to Last Valid Move (Club)';
+        else if ((progress.solveCredits || 0) > 0) btnRew.textContent = `Rewind to Last Valid Move (${progress.solveCredits} Left)`;
+        else btnRew.textContent = 'Unlock Rewinds (Full Edition or Club)';
+      }
+      document.getElementById('deadend-modal').classList.remove('hidden');
+    }
+
+    function closeDeadendModal() {
+      document.getElementById('deadend-modal').classList.add('hidden');
+    }
+
+    function checkCurrentHand() {
+      if (!game || !game.started || game.won) return;
+      if (hasProductiveMove(game)) {
+        showToast('There is still a way through.');
+      } else {
+        openDeadendModal();
+      }
+    }
+
+    function rewindToLastValidMove() {
+      closeDeadendModal();
+      if (!isClubMember() && (progress.solveCredits || 0) <= 0) {
+        openUpgradeModal('rewind', '', 'Get 10 Rewinds in the £9.99 Full Edition, or Unlimited Rewinds in The Milligan Club.');
+        return;
+      }
+      if (!game.history || game.history.length === 0) {
+        showToast('No earlier turn saved on this attempt. Open Resign to step through a Solve from Move 1.');
+        return;
+      }
+      let targetIdx = -1;
+      for (let i = game.history.length - 1; i >= 0; i--) {
+        if (hasProductiveMove(game.history[i])) { targetIdx = i; break; }
+      }
+      if (targetIdx === -1) {
+        showToast('Earlier moves on this branch are also locked. Try Resign for Guided Solve from Move 1.');
+        return;
+      }
+      const stepsBack = game.history.length - targetIdx;
+      const snap = game.history[targetIdx];
+      game.history = game.history.slice(0, targetIdx);
+      game.stock = snap.stock;
+      game.foundations = snap.foundations;
+      game.tableau = snap.tableau;
+      game.weave = snap.weave;
+      game.moves = snap.moves;
+      game.weaveUses = snap.weaveUses;
+      game.undosUsed += stepsBack;
+      selected = null; hintHighlight = null;
+      if (!isClubMember()) {
+        progress.solveCredits = Math.max(0, (progress.solveCredits || 0) - 1);
+        saveProgress();
+      }
+      playCardPlace(0.8);
+      renderAll();
+      showToast(`Rewound ${stepsBack} ${stepsBack === 1 ? 'move' : 'moves'} to your last open turn.`);
     }
 
     /* =========================================================================
@@ -6376,9 +6755,9 @@
 
     function trySendTopCardToFoundation(source, col, index) {
       const isTopTableau = source === 'tableau' && index === game.tableau[col].length - 1;
-      const isSingleWeave = source === 'weave' && game.weave.length === 1;
-      if (!isTopTableau && !isSingleWeave) return false;
-      const card = isSingleWeave ? game.weave[0] : game.tableau[col][index];
+      const isWeaveExposed = source === 'weave' && game.weave.length > 0;
+      if (!isTopTableau && !isWeaveExposed) return false;
+      const card = isWeaveExposed ? game.weave[game.weave.length - 1] : game.tableau[col][index];
       const fIdx = findBestFoundationForCard(card);
       return fIdx !== -1 ? executeMoveToFoundation({ source, col, index }, fIdx) : false;
     }
@@ -6601,9 +6980,14 @@
       if (undoBtn) undoBtn.disabled = game.history.length === 0;
       const hintBtn = document.getElementById('btn-hint');
       if (hintBtn) {
-        const left = Math.max(0, MAX_HINTS_PER_DEAL - (game.hintsUsed || 0));
-        hintBtn.textContent = `Hint · ${left}`;
-        hintBtn.disabled = (left === 0);
+        if (isClubMember()) {
+          hintBtn.textContent = 'Hint';
+          hintBtn.disabled = false;
+        } else {
+          const left = Math.max(0, MAX_HINTS_PER_DEAL - (game.hintsUsed || 0));
+          hintBtn.textContent = `Hint · ${left}`;
+          hintBtn.disabled = (left === 0);
+        }
       }
     }
 
@@ -6636,7 +7020,9 @@
         const slot = document.createElement('div');
         slot.className = 'found-slot';
         slot.setAttribute('data-foundation-idx', f);
-        if ((activeMoving && activeMoving.length === 1 && canPlaceOnFoundation(activeMoving[0], f)) || (hintHighlight && hintHighlight.targetType === 'foundation' && hintHighlight.fIdx === f)) {
+        const weaveActive = (dragState && dragState.dragging && dragState.source === 'weave') || (selected && selected.source === 'weave');
+        const weaveTopCanFound = weaveActive && game.weave.length > 0 && canPlaceOnFoundation(game.weave[game.weave.length - 1], f);
+        if ((activeMoving && activeMoving.length === 1 && canPlaceOnFoundation(activeMoving[0], f)) || weaveTopCanFound || (hintHighlight && hintHighlight.targetType === 'foundation' && hintHighlight.fIdx === f)) {
           slot.classList.add('drop-valid');
         }
         slot.onclick = () => handleFoundationClick(f);
@@ -7554,10 +7940,15 @@
       const btnStep = document.getElementById('btn-how-to-solve-step');
       const btnFull = document.getElementById('btn-how-to-solve-full');
       const left = progress.solveCredits || 0;
+      if (isClubMember()) {
+        if (btnStep) btnStep.textContent = 'Step 1 Move (Club)';
+        if (btnFull) btnFull.style.display = 'inline-block';
+        return;
+      }
       if (btnStep) {
         btnStep.textContent = left > 0
           ? `Step 1 Move (${left} Left)`
-          : 'Get Solve Credits (£2.99)';
+          : 'Unlock Unlimited (Club)';
       }
       if (btnFull) {
         btnFull.style.display = left > 0 ? 'inline-block' : 'none';
@@ -7565,15 +7956,17 @@
     }
 
     function useHowToSolve(mode) {
-      if ((progress.solveCredits || 0) <= 0) {
+      if (!isClubMember() && (progress.solveCredits || 0) <= 0) {
         closeResignModal();
-        openCreditsModal();
+        openUpgradeModal('solve_empty', '', 'Get 10 Rewinds & Solves in Full Edition, or Unlimited in The Milligan Club.');
         return;
       }
       const dealKey = String(game.dealIdx || 1);
       const path = (game.mode === 'campaign' && SOLVED_DEAL_PATHS[dealKey]) ? SOLVED_DEAL_PATHS[dealKey] : null;
-      progress.solveCredits--;
-      saveProgress();
+      if (!isClubMember()) {
+        progress.solveCredits--;
+        saveProgress();
+      }
       updateSolveBtnLabel();
       closeResignModal();
 
@@ -7582,7 +7975,7 @@
         else initCampaignDeal(game.dealIdx, false);
         const h = findSmartHint();
         if (h) { hintHighlight = h.highlight; renderAll(); }
-        showToast(`1 Solve Credit used (${progress.solveCredits} left). Pre-recorded paths for Deals 6 to 200 arrive in the full app.`);
+        showToast('Pre-recorded paths for Deals 6 to 200 arrive in the full app.');
         return;
       }
 
@@ -7594,11 +7987,11 @@
       updateSolveBarUI();
 
       if (mode === 'full') {
-        showToast(`Guided Solve started (${progress.solveCredits} credits left). Tap Take Over anytime.`);
+        showToast('Guided Solve started. Tap Take Over anytime.');
         toggleAutoGuidedSolve();
       } else {
         stepGuidedSolve();
-        showToast(`Step 1 shown (${progress.solveCredits} credits left). Tap Next Move or Take Over.`);
+        showToast('Step 1 shown. Tap Next Move or Take Over.');
       }
     }
 
@@ -7657,34 +8050,39 @@
       const pausedKeys = Object.keys(progress.savedBoards || {});
       const unfinishedSet = new Set([...attKeys, ...pausedKeys].filter(k => !progress.wonDeals[k]));
 
-      document.getElementById('deal-book-credits').textContent = `${progress.solveCredits || 0} Solve Credits`;
+      document.getElementById('deal-book-credits').textContent = isClubMember()
+        ? `Member No. ${progress.memberNo || '00001'}`
+        : `${progress.solveCredits || 0} Rewinds`;
       document.getElementById('deal-book-stats').textContent =
         `${wonKeys.length} Won · ${unfinishedSet.size} Unfinished · ${progress.fullUnlocked ? '200 Deals Unlocked' : '5 Free Deals (200 in Full Edition)'}`;
 
       document.getElementById('deal-book-tier-btn').textContent =
-        progress.fullUnlocked ? 'Full Edition ✓' : 'Free Edition (5 Deals)';
+        isClubMember() ? 'The Milligan Club' : (progress.fullUnlocked ? 'Full Edition ✓' : 'Unlock');
       document.getElementById('deal-book-unlock-btn').textContent =
-        progress.fullUnlocked ? 'Full Edition Active ✓' : 'Unlock All 200 (£9.99)';
+        progress.fullUnlocked ? 'Full Edition Active ✓' : 'Own Miss Milligan (£9.99)';
 
-      // Daily Miss Milligan card inside Deal Book
+      // Daily / Sunday Milligan banner inside Deal Book
       const todayKey = getTodayDateKey();
       const todayRec = progress.dailyResults && progress.dailyResults[todayKey];
-      document.getElementById('daily-kicker').textContent = `Daily Miss Milligan · ${getTodayPrettyLabel()}`;
-      if (!progress.fullUnlocked) {
-        document.getElementById('daily-title').textContent = "Today's Shared Hand (Full Edition)";
-        document.getElementById('daily-sub').textContent = 'One shared hand every morning · Apple Game Center Leaderboard';
-        document.getElementById('daily-play-btn').innerHTML = `${LOCK_SVG} <span>Unlock £9.99</span>`;
+      const sunFree = isSundayToday() && !isClubMember();
+      document.getElementById('daily-kicker').textContent = sunFree
+        ? `The Sunday Milligan · Free for Everyone`
+        : `The Daily Milligan · ${getTodayPrettyLabel()}`;
+      if (!canPlayDailyToday()) {
+        document.getElementById('daily-title').textContent = "Today's Shared Hand";
+        document.getElementById('daily-sub').textContent = 'Monday to Saturday in The Milligan Club · Sunday free for everyone';
+        document.getElementById('daily-play-btn').innerHTML = `${LOCK_SVG} <span>Join Club</span>`;
       } else if (todayRec && todayRec.won) {
         document.getElementById('daily-title').textContent = `Conquered Today (${todayRec.moves} moves · ${formatTime(todayRec.seconds)})`;
-        document.getElementById('daily-sub').textContent = todayRec.purist ? '★ Purist Daily Win · Posted to Game Center' : 'Completed · Replay anytime to beat your move count';
+        document.getElementById('daily-sub').textContent = todayRec.purist ? '★ Purist Win · Posted to The Honour Roll' : 'Completed · Replay anytime to beat your move count';
         document.getElementById('daily-play-btn').textContent = 'Replay Today';
       } else if (todayRec) {
         document.getElementById('daily-title').textContent = `Revisit Today's Hand (${todayRec.cards}/104 cards)`;
-        document.getElementById('daily-sub').textContent = 'Everyone plays the exact same deal today · Apple Game Center Leaderboard';
+        document.getElementById('daily-sub').textContent = sunFree ? 'Free every Sunday · Same deal for all players' : 'Same deal for every member · The Honour Roll';
         document.getElementById('daily-play-btn').textContent = 'Retry Today';
       } else {
-        document.getElementById('daily-title').textContent = "Today's Shared Hand";
-        document.getElementById('daily-sub').textContent = 'Everyone plays the exact same deal today · Apple Game Center Leaderboard';
+        document.getElementById('daily-title').textContent = sunFree ? "Sunday's Shared Hand" : "Today's Shared Hand";
+        document.getElementById('daily-sub').textContent = sunFree ? 'Free every Sunday · Same deal for all players' : 'Same deal for every member · The Honour Roll';
         document.getElementById('daily-play-btn').textContent = 'Play Today';
       }
 
@@ -7788,11 +8186,11 @@
     }
 
     /* =========================================================================
-       £9.99 FULL EDITION UPGRADE & FOUNDER PREVIEW TOGGLE
+       THREE-TIER MODEL (FREE / OWN £9.99 / THE MILLIGAN CLUB) & FOUNDER TOGGLE
     ========================================================================= */
     function openUpgradeModal(source, customTitle, customSub) {
-      document.getElementById('upgrade-title').textContent = customTitle || 'Full Edition';
-      document.getElementById('upgrade-sub').textContent = customSub || 'Pay once, keep forever. Zero ads, unlimited free Undos, no subscription.';
+      const subEl = document.getElementById('upgrade-sub');
+      if (subEl) subEl.textContent = customSub || "Own the game permanently, or join the daily members' club.";
       updateHomeUI();
       document.getElementById('upgrade-modal').classList.remove('hidden');
     }
@@ -7801,20 +8199,27 @@
       document.getElementById('upgrade-modal').classList.add('hidden');
     }
 
-    function simulatePurchaseUpgrade() {
-      setFounderUnlock(true);
+    function simulateSelectTier(tier) {
+      setFounderTier(tier);
       closeUpgradeModal();
-      showToast('Full Edition (£9.99) unlocked + 10 Solve Credits added!');
+      if (tier === 'club') showToast(`Welcome to The Milligan Club · Member No. ${progress.memberNo || '00001'}`);
+      else if (tier === 'full') showToast('Full Edition (£9.99) unlocked + 10 Rewinds added.');
     }
 
-    function setFounderUnlock(isUnlocked) {
-      progress.fullUnlocked = !!isUnlocked;
+    function simulatePurchaseUpgrade() { simulateSelectTier('full'); }
+
+    function setFounderTier(tier) {
+      const t = (tier === 'club' || tier === 'full') ? tier : 'free';
+      progress.tier = t;
+      progress.fullUnlocked = (t !== 'free');
+      if (t === 'full') progress.ownedFull = true;
+      if (t === 'free') progress.ownedFull = false;
       if (progress.fullUnlocked && !progress.bonusCreditsGranted) {
         progress.solveCredits = (progress.solveCredits || 0) + 10;
         progress.bonusCreditsGranted = true;
       }
       if (!progress.fullUnlocked) {
-        const mItem = MUSIC_TRACKS.find(t => t.id === progress.musicTrack);
+        const mItem = MUSIC_TRACKS.find(x => x.id === progress.musicTrack);
         if (mItem && !mItem.free) { progress.musicTrack = 'off'; stopMusicAudio(); }
         const rItem = ROOM_OPTIONS.find(r => r.id === progress.activeRoom);
         if (rItem && !rItem.free) {
@@ -7834,7 +8239,12 @@
       saveProgress();
       renderRoomAndSoundMenus();
       syncFounderPopover();
+      if (typeof updateStatsUI === 'function' && game && game.started) updateStatsUI();
       if (!document.getElementById('deal-book-modal').classList.contains('hidden')) renderDealBook();
+    }
+
+    function setFounderUnlock(isUnlocked) {
+      setFounderTier(isUnlocked ? 'full' : 'free');
     }
 
     function openStoryModal() { document.getElementById('story-modal').classList.remove('hidden'); }
@@ -7971,9 +8381,11 @@
         `).join('');
       }
       const fpFree = document.getElementById('fp-btn-free');
-      const fpPaid = document.getElementById('fp-btn-paid');
-      if (fpFree) fpFree.classList.toggle('active', !progress.fullUnlocked);
-      if (fpPaid) fpPaid.classList.toggle('active', !!progress.fullUnlocked);
+      const fpFull = document.getElementById('fp-btn-full');
+      const fpClub = document.getElementById('fp-btn-club');
+      if (fpFree) fpFree.classList.toggle('active', progress.tier === 'free');
+      if (fpFull) fpFull.classList.toggle('active', progress.tier === 'full');
+      if (fpClub) fpClub.classList.toggle('active', progress.tier === 'club');
       const curObj = progress.objectOverride || 'auto';
       document.querySelectorAll('#founder-obj-row .founder-obj-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-obj') === curObj);
