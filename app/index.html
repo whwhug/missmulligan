@@ -4685,10 +4685,16 @@
       { text: 'Now play your uncovered cards, then move the whole Weave stack back onto a legal column.', focus: 'weave' },
     ];
 
-    let coach = { active: false, step: 0, waitingForWeave: false };
+    let coach = { active: false, step: 0, waitingForWeave: false, lastShownStep: -1, autoHidden: false };
+    let coachAutoTimer = null;
+
+    function clearCoachAutoTimer() {
+      if (coachAutoTimer) { clearTimeout(coachAutoTimer); coachAutoTimer = null; }
+    }
 
     function startCoach(stepIdx) {
-      coach = { active: true, step: stepIdx || 0, waitingForWeave: false };
+      clearCoachAutoTimer();
+      coach = { active: true, step: stepIdx || 0, waitingForWeave: false, lastShownStep: -1, autoHidden: false };
       renderCoach();
       if (game.mode === 'campaign' && game.started && !game.won && game.moves > 0) {
         progress.savedBoards = progress.savedBoards || {};
@@ -4707,8 +4713,10 @@
     }
 
     function dismissCoach() {
+      clearCoachAutoTimer();
       coach.active = false;
       coach.waitingForWeave = false;
+      coach.autoHidden = true;
       progress.tutorialDone = true;
       saveProgress();
       renderCoach();
@@ -4727,12 +4735,20 @@
       clearFocusRings();
 
       if (!coach.active || coach.waitingForWeave || homeVisible || game.won) {
+        clearCoachAutoTimer();
         dock.classList.remove('visible');
         return;
       }
 
       const item = COACH_LINES[coach.step];
       if (!item) {
+        clearCoachAutoTimer();
+        dock.classList.remove('visible');
+        return;
+      }
+
+      // If this step already faded out automatically, keep it tucked away until a new step triggers
+      if (coach.autoHidden && coach.lastShownStep === coach.step) {
         dock.classList.remove('visible');
         return;
       }
@@ -4747,6 +4763,17 @@
         const w = document.getElementById('weave-box');
         if (w) w.classList.add('coach-focus');
       }
+
+      if (coach.lastShownStep !== coach.step) {
+        coach.lastShownStep = coach.step;
+        coach.autoHidden = false;
+        clearCoachAutoTimer();
+        coachAutoTimer = setTimeout(() => {
+          coach.autoHidden = true;
+          dock.classList.remove('visible');
+          clearFocusRings();
+        }, 6500);
+      }
     }
 
     function onCoachEvent(evt) {
@@ -4755,6 +4782,8 @@
           coach.active = true;
           coach.waitingForWeave = false;
           coach.step = 5;
+          coach.lastShownStep = -1;
+          coach.autoHidden = false;
           renderCoach();
         }
         return;
@@ -4762,22 +4791,22 @@
       if (!coach.active || coach.waitingForWeave) return;
 
       if (evt === 'tableau_move') {
-        if (coach.step === 0) { coach.step = 1; renderCoach(); }
-        else if (coach.step === 2) { coach.step = 3; renderCoach(); }
+        if (coach.step === 0) { coach.step = 1; coach.autoHidden = false; renderCoach(); }
+        else if (coach.step === 2) { coach.step = 3; coach.autoHidden = false; renderCoach(); }
       } else if (evt === 'foundation_move') {
-        if (coach.step <= 1) { coach.step = 2; renderCoach(); }
-        else if (coach.step === 2) { coach.step = 3; renderCoach(); }
+        if (coach.step <= 1) { coach.step = 2; coach.autoHidden = false; renderCoach(); }
+        else if (coach.step === 2) { coach.step = 3; coach.autoHidden = false; renderCoach(); }
       } else if (evt === 'stock_deal') {
         if (coach.step <= 3 && game.stock.length > 0) {
           coach.step = 4;
+          coach.autoHidden = false;
           renderCoach();
         } else if (coach.step === 4 && game.stock.length > 0) {
-          // Quietly step aside until the Stock actually empties and The Weave opens
           coach.waitingForWeave = true;
           renderCoach();
         }
       } else if (evt === 'weave_in') {
-        if (coach.step === 5) { coach.step = 6; renderCoach(); }
+        if (coach.step === 5) { coach.step = 6; coach.autoHidden = false; renderCoach(); }
       } else if (evt === 'weave_out') {
         if (coach.step === 6) {
           dismissCoach();
