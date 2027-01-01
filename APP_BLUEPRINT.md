@@ -14,13 +14,13 @@ This document is the single source of truth for turning the `/app/` web prototyp
   - Tabletop menus & sheets: **EB Garamond / Cormorant Garamond** (with Baskerville fallback).
 - **Playing Table & Ergonomics:**
   - Crisp `96px` desktop/iPad card scale with compressed vertical column overlap and unclipped `Q` tails up to 19+ cards deep.
-  - **Dedicated Top-Right Vertical Weave Lane (Option A):** On desktop and iPad landscape, The Weave sits in its own dedicated vertical reserve lane to the right of Column 8 (separated by a faint vertical hairline), cascading full-size cards cleanly top-to-bottom with zero vertical board jump and zero overlap on Column 8. On narrow iPhone portrait, it gracefully uses a compact left-fan into the open gap beside Stock.
+  - **Unbroken Tabletop & Top-Right Vertical Weave Lane (Option A):** Zero drawn grid lines on the felt (both horizontal and vertical rules removed; clean `24px` strip of open cloth separates Foundations from Tableau). On desktop and iPad landscape, the 8 Foundations sit centered evenly between Stock and The Weave, and The Weave cascades full-size cards top-to-bottom in its own `20px`-separated right-hand lane with zero board jump and zero overlap. On narrow iPhone portrait, The Weave uses a compact left-fan beside Stock.
   - Blank spent Stock slot (no redundant `EMPTY` text); engraved antique oval remaining-card count on Stock back (`96`, `88`, etc.).
   - Tactile card motion + acoustic wood-panelled drawing-room foley (`AVAudioEngine` convolution reverb, wool-baize settle, stereo left-to-right deal sweep, felt-damped D-major harp chimes).
-- **Five Original Rooms + Night Cards:**
+- **Five Original Rooms + Night Cards + Real Gramophone & Ambience:**
   - *The Card Room* (free default), *The Conservatory*, *Edwardian Kitchen*, *The Library*, *1898 Night Express*.
   - **Night Cards** live in their own dedicated `Cards` tab inside the calfskin menu folio and are locked to Full Edition / Club.
-  - Independent `Room Ambience` and `1890s Music` selectors (with `Play All` playlist), defaulting per room but freely mixable.
+  - Independent `Room Ambience` (lazy-loaded 48 kHz stereo PCM WAV seamless gapless loops, 1.5s fade on switch, never fade on repeat, automatic `-6 dB` ducking when Gramophone plays) and `Gramophone` (streamed AAC tracks: Satie *Gymnopédie No. 1* free + three Chopin Nocturnes + Rachmaninoff *Piano Concerto No. 2, I* courtesy of Musopen, with `Play All` wrap-around and recording credits displayed on track rows and in `About`).
 
 ---
 

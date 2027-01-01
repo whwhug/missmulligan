@@ -2197,9 +2197,12 @@
       .table-header-row { max-width: var(--board-w); }
       .top-zone {
         max-width: var(--board-w);
-        grid-template-columns: var(--stock-w) calc(var(--tab-w) - var(--stock-w)) calc(var(--lane-gap) + var(--weave-w));
+        grid-template-columns: var(--stock-w) 1fr var(--weave-w);
         grid-gap: 0;
         gap: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 24px;
       }
       .foundations-section { justify-self: center; }
       .weave-section {
@@ -2227,15 +2230,13 @@
         justify-content: start;
         position: relative;
       }
-      .tableau::after {
-        content: "";
-        position: absolute;
-        top: calc(0px - var(--stock-h) - 34px);
-        left: calc(var(--tab-w) + var(--lane-gap) / 2);
-        width: 1px;
-        height: 450px;
-        background: linear-gradient(180deg, rgba(226, 204, 156, 0.22) 0%, rgba(226, 204, 156, 0.12) 72%, rgba(226, 204, 156, 0) 100%);
-        pointer-events: none;
+    }
+
+    @media (max-width: 860px) {
+      .top-zone {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 18px;
       }
     }
 
@@ -4988,6 +4989,19 @@
         <li><strong>The Weave:</strong> Once all 12 Stock deals are spent, the top-right Weave box opens. Park one card or one ordered stack there to uncover cards beneath, move the stack back onto a legal column, or play its front card directly onto a Foundation.</li>
       </ul>
 
+      <div class="about-divider"></div>
+      <h3 class="about-subhead">Sound Credits</h3>
+      <ul class="about-rules-list" style="font-size:12.5px; opacity:0.86;">
+        <li><strong>Erik Satie</strong> · Gymnopédie No. 1 · Teknopazzo (CC0 1.0)</li>
+        <li><strong>Frédéric Chopin</strong> · Nocturne in B major, Op. 62 No. 1 · Olga Gurevich (CC0 1.0)</li>
+        <li><strong>Frédéric Chopin</strong> · Nocturne in C minor, Op. posth. · Diana Hughes (CC0 1.0)</li>
+        <li><strong>Frédéric Chopin</strong> · Nocturne in C minor, Op. 48 No. 1 · Luke Faulkner (CC0 1.0)</li>
+        <li><strong>Sergei Rachmaninoff</strong> · Piano Concerto No. 2, Op. 18, I. Moderato · Courtesy of Musopen (musopen.org)</li>
+      </ul>
+      <p class="sheet-prose" style="font-size:12px; opacity:0.72; margin-top:6px;">
+        Recordings via Wikimedia Commons, converted and level adjusted. Room ambience generated with OpenAI Sound and edited for Miss Milligan.
+      </p>
+
       <div class="sheet-actions">
         <button class="sheet-btn-primary" onclick="closeStoryModal()">Close</button>
       </div>
@@ -5160,7 +5174,7 @@
             <div class="tier-lines">
               <div class="tier-line">All 200 deals</div>
               <div class="tier-line">All five rooms &amp; Night Cards</div>
-              <div class="tier-line">1890s music &amp; 10 Rewinds</div>
+              <div class="tier-line">Gramophone &amp; 10 Rewinds</div>
             </div>
           </div>
           <button id="btn-upgrade-full" class="sheet-btn-quiet tier-col-btn" onclick="simulateSelectTier('full')">Own Miss Milligan</button>
@@ -5291,7 +5305,7 @@
           </div>
           <div>
             <div class="audio-sec-head">
-              <span class="audio-sec-title">1890s Music</span>
+              <span class="audio-sec-title">Gramophone</span>
             </div>
             <div class="audio-list" id="music-track-list"></div>
           </div>
@@ -5470,6 +5484,8 @@
           p.cardStyle = 'silk';
           p.cardStyleSilkDefaultV1 = true;
         }
+        const validMusic = ['off', 'playlist', 'satie_gymnopedie', 'chopin_62_1', 'chopin_posth', 'chopin_48_1', 'rach_2_1'];
+        if (!validMusic.includes(p.musicTrack)) p.musicTrack = 'off';
         if (!p.tier) p.tier = p.fullUnlocked ? 'full' : 'free';
         p.fullUnlocked = (p.tier !== 'free');
         if (p.tier === 'full') p.ownedFull = true;
@@ -7481,7 +7497,7 @@
       else if (vw <= 720) { padX = 10; colGap = 6; }
       else if (vw <= 900) { padX = 14; colGap = 8; }
 
-      const laneGap = isDesktopLane ? (vw >= 1060 ? 28 : 18) : 0;
+      const laneGap = isDesktopLane ? (vw >= 1060 ? 20 : 14) : 0;
       const availW = Math.min(isDesktopLane ? 1120 : 1040, vw) - padX * 2;
       const cardW = isDesktopLane
         ? Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap - laneGap) / 9)))
@@ -7727,7 +7743,7 @@
     }
 
     /* =========================================================================
-       UNIFIED ROOMS (BESPOKE TABLE GRAPHICS + AMBIENCE) & 1890s MUSIC
+       UNIFIED ROOMS, GAPLESS WAV AMBIENCE (-6 dB DUCKING) & STREAMING GRAMOPHONE
     ========================================================================= */
     const ROOM_OPTIONS = [
       { id: 'card_room',    name: 'The Card Room',     sub: 'Green wool baize & walnut',   img: 'rooms/card_room.jpg',    free: true },
@@ -7738,31 +7754,39 @@
     ];
 
     const AMBIENCE_OPTIONS = [
-      { id: 'off',          name: 'Ambience Off',       sub: 'Play in silence or music only', free: true },
-      { id: 'card_room',    name: 'Card Room Clock',    sub: 'Quiet parlour pendulum',        free: true },
-      { id: 'kitchen',      name: 'Edwardian Kitchen',  sub: 'Distant kettle & china',        free: false },
-      { id: 'conservatory', name: 'Conservatory Rain',  sub: 'Evening rain on glass',         free: false },
-      { id: 'library',      name: 'Library Fireside',   sub: 'Crackling log fire',            free: false },
-      { id: 'express',      name: '1898 Night Express', sub: 'Rhythmic night rails',          free: false }
+      { id: 'off',          name: 'Ambience Off',       sub: 'Play in silence or music only', file: '',                                      free: true },
+      { id: 'card_room',    name: 'Card Room Clock',    sub: 'Quiet parlour pendulum',        file: 'audio/Ambience/Card-Room-Clock.wav',    free: true },
+      { id: 'kitchen',      name: 'Edwardian Kitchen',  sub: 'Distant kettle & china',        file: 'audio/Ambience/Edwardian-Kitchen.wav',  free: false },
+      { id: 'conservatory', name: 'Conservatory Rain',  sub: 'Evening rain on glass',         file: 'audio/Ambience/Conservatory-Rain.wav',  free: false },
+      { id: 'library',      name: 'Library Fireside',   sub: 'Crackling log fire',            file: 'audio/Ambience/Library-Fireside.wav',   free: false },
+      { id: 'express',      name: '1898 Night Express', sub: 'Rhythmic night rails',          file: 'audio/Ambience/1898-Night-Express.wav', free: false }
     ];
 
-    const MUSIC_PLAYLIST_ORDER = ['elgar_salut', 'debussy_clair', 'elgar_nimrod', 'rach_adagio'];
+    const MUSIC_PLAYLIST_ORDER = ['satie_gymnopedie', 'chopin_62_1', 'chopin_posth', 'chopin_48_1', 'rach_2_1'];
 
     const MUSIC_TRACKS = [
-      { id: 'off',           name: 'Music Off',         sub: '',                        free: true },
-      { id: 'playlist',      name: 'Play All',          sub: 'Continuous 1890s playlist',free: false },
-      { id: 'elgar_salut',   name: "Salut d'Amour",     sub: 'Elgar (1888)',            free: true },
-      { id: 'debussy_clair', name: 'Clair de lune',     sub: 'Debussy (1890)',          free: false },
-      { id: 'elgar_nimrod',  name: 'Enigma: Nimrod',    sub: 'Elgar (1899)',            free: false },
-      { id: 'rach_adagio',   name: 'Concerto No. 2',    sub: 'Rachmaninoff (1901)',     free: false }
+      { id: 'off',              name: 'Music Off',                 sub: '',                                     file: '',                                              free: true },
+      { id: 'playlist',         name: 'Play All',                  sub: 'Continuous gramophone playlist',       file: '',                                              free: false },
+      { id: 'satie_gymnopedie', name: 'Gymnopédie No. 1',          sub: 'Erik Satie · Teknopazzo',              file: 'audio/Music/Satie-Gymnopedie-1.m4a',            free: true },
+      { id: 'chopin_62_1',      name: 'Nocturne, Op. 62 No. 1',    sub: 'Frédéric Chopin · Olga Gurevich',      file: 'audio/Music/Chopin-Nocturne-62-1.m4a',          free: false },
+      { id: 'chopin_posth',     name: 'Nocturne, Op. posth.',      sub: 'Frédéric Chopin · Diana Hughes',       file: 'audio/Music/Chopin-Nocturne-Posthumous.m4a',    free: false },
+      { id: 'chopin_48_1',      name: 'Nocturne, Op. 48 No. 1',    sub: 'Frédéric Chopin · Luke Faulkner',      file: 'audio/Music/Chopin-Nocturne-48-1.m4a',          free: false },
+      { id: 'rach_2_1',         name: 'Piano Concerto No. 2, I',   sub: 'Sergei Rachmaninoff · Musopen',        file: 'audio/Music/Rachmaninoff-Concerto-2-I.m4a',     free: false }
     ];
 
+    const AUDIO_FADE_SEC = 1.5;
+    const AMBIENCE_DUCK_FACTOR = 0.5012; // -6 dB when Gramophone plays
+
     const audioEngine = {
-      roomGain: null,
-      roomSource: null,
-      roomExtrasTimer: null,
-      musicTimer: null,
-      musicStep: 0
+      ambBuffers: {},
+      ambSource: null,
+      ambGain: null,
+      ambActiveId: 'off',
+      ambLoadToken: 0,
+      musicEl: null,
+      musicFadeRaf: null,
+      musicActiveMode: 'off',
+      playlistIdx: 0
     };
 
     function getRawAudioCtx() {
@@ -7774,166 +7798,218 @@
       return audioCtx;
     }
 
-    function createNoiseBuffer(ctx, kind) {
-      const len = ctx.sampleRate * 4;
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const out = buf.getChannelData(0);
-      let lastOut = 0, b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < len; i++) {
-        const white = Math.random() * 2 - 1;
-        if (kind === 'brown') {
-          out[i] = (lastOut + (0.02 * white)) / 1.02;
-          lastOut = out[i];
-          out[i] *= 2.8;
-        } else {
-          b0 = 0.997 * b0 + white * 0.029;
-          b1 = 0.985 * b1 + white * 0.032;
-          b2 = 0.950 * b2 + white * 0.048;
-          out[i] = (b0 + b1 + b2 + white * 0.015) * 1.4;
-        }
+    function isMusicPlayingNow() {
+      return !!(audioEngine.musicActiveMode && audioEngine.musicActiveMode !== 'off');
+    }
+
+    function getTargetAmbienceGain() {
+      const base = 0.85;
+      return isMusicPlayingNow() ? base * AMBIENCE_DUCK_FACTOR : base;
+    }
+
+    function syncAmbienceDucking() {
+      if (!audioEngine.ambGain || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const g = audioEngine.ambGain.gain;
+      const target = getTargetAmbienceGain();
+      try {
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(g.value, now);
+        g.linearRampToValueAtTime(target, now + AUDIO_FADE_SEC);
+      } catch (e) {}
+    }
+
+    function fadeOutCurrentAmbience(fadeSec) {
+      const oldSrc = audioEngine.ambSource;
+      const oldGain = audioEngine.ambGain;
+      audioEngine.ambSource = null;
+      audioEngine.ambGain = null;
+      if (!oldSrc || !oldGain) return;
+      const ctx = audioCtx;
+      if (!ctx || fadeSec <= 0) {
+        try { oldSrc.stop(); } catch (e) {}
+        return;
       }
-      return buf;
+      const now = ctx.currentTime;
+      try {
+        oldGain.gain.cancelScheduledValues(now);
+        oldGain.gain.setValueAtTime(oldGain.gain.value, now);
+        oldGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+        setTimeout(() => { try { oldSrc.stop(); } catch (e) {} }, Math.round((fadeSec + 0.08) * 1000));
+      } catch (e) {
+        try { oldSrc.stop(); } catch (e2) {}
+      }
     }
 
     function stopRoomAudio() {
-      if (audioEngine.roomExtrasTimer) { clearInterval(audioEngine.roomExtrasTimer); audioEngine.roomExtrasTimer = null; }
-      if (audioEngine.roomSource) { try { audioEngine.roomSource.stop(); } catch (e) {} audioEngine.roomSource = null; }
-      audioEngine.roomGain = null;
+      audioEngine.ambLoadToken++;
+      audioEngine.ambActiveId = 'off';
+      fadeOutCurrentAmbience(AUDIO_FADE_SEC);
+      updateAudioIndicators();
     }
 
     function startRoomAudio(ambId) {
-      stopRoomAudio();
-      if (!ambId || ambId === 'off') { updateAudioIndicators(); return; }
+      const item = AMBIENCE_OPTIONS.find(a => a.id === ambId);
+      if (!item || ambId === 'off' || !item.file) {
+        stopRoomAudio();
+        return;
+      }
+      if (audioEngine.ambActiveId === ambId && audioEngine.ambSource) {
+        syncAmbienceDucking();
+        updateAudioIndicators();
+        return;
+      }
       const ctx = getRawAudioCtx();
       if (!ctx) return;
 
-      const vol = 0.55;
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(vol * 0.24, ctx.currentTime);
-      master.connect(ctx.destination);
-      audioEngine.roomGain = master;
+      const token = ++audioEngine.ambLoadToken;
+      audioEngine.ambActiveId = ambId;
+      updateAudioIndicators();
 
-      const src = ctx.createBufferSource();
-      src.buffer = createNoiseBuffer(ctx, ambId === 'conservatory' ? 'pink' : 'brown');
-      src.loop = true;
+      const playDecoded = (buf) => {
+        if (token !== audioEngine.ambLoadToken) return;
+        fadeOutCurrentAmbience(AUDIO_FADE_SEC);
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.loopStart = 0;
+        src.loopEnd = buf.duration;
 
-      const filter = ctx.createBiquadFilter();
-      if (ambId === 'card_room') { filter.type = 'lowpass'; filter.frequency.value = 260; }
-      else if (ambId === 'kitchen') { filter.type = 'bandpass'; filter.frequency.value = 420; filter.Q.value = 0.6; }
-      else if (ambId === 'conservatory') { filter.type = 'bandpass'; filter.frequency.value = 1150; filter.Q.value = 0.55; }
-      else if (ambId === 'library') { filter.type = 'lowpass'; filter.frequency.value = 340; }
-      else if (ambId === 'express') { filter.type = 'lowpass'; filter.frequency.value = 210; }
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(getTargetAmbienceGain(), now + AUDIO_FADE_SEC);
 
-      src.connect(filter);
-      filter.connect(master);
-      src.start();
-      audioEngine.roomSource = src;
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
 
-      if (ambId === 'card_room' || ambId === 'library') {
-        let tickParity = 0;
-        audioEngine.roomExtrasTimer = setInterval(() => {
-          if (!audioEngine.roomGain) return;
-          const now = ctx.currentTime;
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = 'triangle';
-          o.frequency.setValueAtTime(tickParity % 2 === 0 ? 780 : 640, now);
-          g.gain.setValueAtTime(vol * 0.018, now);
-          g.gain.exponentialRampToValueAtTime(0.0005, now + 0.035);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(now); o.stop(now + 0.04);
-          tickParity++;
-        }, 1000);
-      } else if (ambId === 'kitchen') {
-        audioEngine.roomExtrasTimer = setInterval(() => {
-          if (!audioEngine.roomGain || Math.random() > 0.45) return;
-          const now = ctx.currentTime;
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = 'sine';
-          o.frequency.setValueAtTime(1650 + Math.random() * 500, now);
-          g.gain.setValueAtTime(vol * 0.012, now);
-          g.gain.exponentialRampToValueAtTime(0.0004, now + 0.14);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(now); o.stop(now + 0.16);
-        }, 2400);
-      } else if (ambId === 'express') {
-        let beat = 0;
-        audioEngine.roomExtrasTimer = setInterval(() => {
-          if (!audioEngine.roomGain) return;
-          const pattern = [1, 0.7, 0, 1, 0.7, 0, 0, 0];
-          const hit = pattern[beat % pattern.length];
-          beat++;
-          if (!hit) return;
-          const now = ctx.currentTime;
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = 'sine';
-          o.frequency.setValueAtTime(76, now);
-          o.frequency.exponentialRampToValueAtTime(42, now + 0.08);
-          g.gain.setValueAtTime(vol * 0.045 * hit, now);
-          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(now); o.stop(now + 0.1);
-        }, 240);
+        audioEngine.ambSource = src;
+        audioEngine.ambGain = gain;
+      };
+
+      if (audioEngine.ambBuffers[ambId]) {
+        playDecoded(audioEngine.ambBuffers[ambId]);
+        return;
       }
+
+      fetch(item.file)
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.arrayBuffer();
+        })
+        .then(arr => ctx.decodeAudioData(arr))
+        .then(buf => {
+          audioEngine.ambBuffers[ambId] = buf;
+          playDecoded(buf);
+        })
+        .catch(() => {
+          if (token === audioEngine.ambLoadToken) {
+            showToast(`Could not load ${item.name}.`);
+          }
+        });
+    }
+
+    function rampHtmlAudioVolume(el, fromVol, toVol, durationMs, onDone) {
+      if (audioEngine.musicFadeRaf) { cancelAnimationFrame(audioEngine.musicFadeRaf); audioEngine.musicFadeRaf = null; }
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / Math.max(1, durationMs));
+        try { el.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * t)); } catch (e) {}
+        if (t < 1) {
+          audioEngine.musicFadeRaf = requestAnimationFrame(tick);
+        } else {
+          audioEngine.musicFadeRaf = null;
+          if (onDone) onDone();
+        }
+      };
+      audioEngine.musicFadeRaf = requestAnimationFrame(tick);
+    }
+
+    function stopMusicAudio(immediate) {
+      audioEngine.musicActiveMode = 'off';
+      const oldEl = audioEngine.musicEl;
+      audioEngine.musicEl = null;
+      if (audioEngine.musicFadeRaf) { cancelAnimationFrame(audioEngine.musicFadeRaf); audioEngine.musicFadeRaf = null; }
+      if (oldEl) {
+        oldEl.onended = null;
+        if (immediate) {
+          try { oldEl.pause(); oldEl.src = ''; } catch (e) {}
+        } else {
+          const curVol = typeof oldEl.volume === 'number' ? oldEl.volume : 0.7;
+          rampHtmlAudioVolume(oldEl, curVol, 0, AUDIO_FADE_SEC * 1000, () => {
+            try { oldEl.pause(); oldEl.src = ''; } catch (e) {}
+          });
+        }
+      }
+      const subEl = document.getElementById('playlist-now-sub');
+      if (subEl) subEl.textContent = 'Continuous gramophone playlist';
+      syncAmbienceDucking();
       updateAudioIndicators();
     }
 
-    const MUSIC_MOTIFS = {
-      elgar_salut: [329.63, 246.94, 329.63, 392.00, 369.99, 329.63, 293.66, 329.63],
-      debussy_clair: [349.23, 277.18, 220.00, 311.13, 277.18, 233.08, 277.18, 207.65],
-      elgar_nimrod: [233.08, 261.63, 293.66, 311.13, 392.00, 349.23, 293.66, 233.08],
-      rach_adagio: [277.18, 329.63, 369.99, 440.00, 415.30, 369.99, 329.63, 277.18]
-    };
+    function playSingleMusicFile(trackId, isPlaylistMode) {
+      const track = MUSIC_TRACKS.find(t => t.id === trackId);
+      if (!track || !track.file) return;
 
-    function stopMusicAudio() {
-      if (audioEngine.musicTimer) { clearInterval(audioEngine.musicTimer); audioEngine.musicTimer = null; }
+      const prevEl = audioEngine.musicEl;
+      if (prevEl) {
+        prevEl.onended = null;
+        const prevVol = typeof prevEl.volume === 'number' ? prevEl.volume : 0.7;
+        const fadingOut = prevEl;
+        const start = performance.now();
+        const stepOut = (now) => {
+          const p = Math.min(1, (now - start) / (AUDIO_FADE_SEC * 1000));
+          try { fadingOut.volume = Math.max(0, prevVol * (1 - p)); } catch (e) {}
+          if (p < 1) requestAnimationFrame(stepOut);
+          else { try { fadingOut.pause(); fadingOut.src = ''; } catch (e) {} }
+        };
+        requestAnimationFrame(stepOut);
+      }
+
+      const el = new Audio(track.file);
+      el.preload = 'auto';
+      el.loop = !isPlaylistMode;
+      el.volume = 0;
+      audioEngine.musicEl = el;
+
+      if (isPlaylistMode) {
+        const subEl = document.getElementById('playlist-now-sub');
+        if (subEl) subEl.textContent = `Playing: ${track.name}`;
+        el.onended = () => {
+          if (audioEngine.musicActiveMode !== 'playlist') return;
+          audioEngine.playlistIdx = (audioEngine.playlistIdx + 1) % MUSIC_PLAYLIST_ORDER.length;
+          playSingleMusicFile(MUSIC_PLAYLIST_ORDER[audioEngine.playlistIdx], true);
+        };
+      }
+
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (audioEngine.musicEl === el) {
+            rampHtmlAudioVolume(el, 0, 0.82, AUDIO_FADE_SEC * 1000);
+          }
+        }).catch(() => {});
+      } else {
+        rampHtmlAudioVolume(el, 0, 0.82, AUDIO_FADE_SEC * 1000);
+      }
     }
 
     function startMusicAudio(trackId) {
-      stopMusicAudio();
-      if (!trackId || trackId === 'off') { updateAudioIndicators(); return; }
-      const ctx = getRawAudioCtx();
-      if (!ctx) return;
-
-      audioEngine.musicStep = 0;
-      audioEngine.playlistIdx = 0;
-
-      const playNote = () => {
-        const vol = (progress.musicVol / 100) * 0.055;
-        if (vol <= 0.001) return;
-        const activeId = (trackId === 'playlist')
-          ? MUSIC_PLAYLIST_ORDER[Math.floor(audioEngine.musicStep / 8) % MUSIC_PLAYLIST_ORDER.length]
-          : trackId;
-        const notes = MUSIC_MOTIFS[activeId] || MUSIC_MOTIFS.elgar_salut;
-        const now = ctx.currentTime;
-        const freq = notes[audioEngine.musicStep % notes.length];
-        audioEngine.musicStep++;
-
-        const osc = ctx.createOscillator();
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-        osc.type = (activeId === 'elgar_nimrod') ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        filter.type = 'lowpass';
-        filter.frequency.value = 620;
-        gain.gain.setValueAtTime(0.0005, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.0005, now + 2.3);
-        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 2.35);
-
-        if (trackId === 'playlist' && audioEngine.musicStep % 8 === 1) {
-          const curTrack = MUSIC_TRACKS.find(t => t.id === activeId);
-          const subEl = document.getElementById('playlist-now-sub');
-          if (subEl && curTrack) subEl.textContent = `Playing: ${curTrack.name}`;
-        }
-      };
-
-      playNote();
-      audioEngine.musicTimer = setInterval(playNote, 1850);
+      if (!trackId || trackId === 'off') {
+        stopMusicAudio(false);
+        return;
+      }
+      audioEngine.musicActiveMode = trackId;
+      syncAmbienceDucking();
       updateAudioIndicators();
+
+      if (trackId === 'playlist') {
+        audioEngine.playlistIdx = 0;
+        playSingleMusicFile(MUSIC_PLAYLIST_ORDER[0], true);
+      } else {
+        playSingleMusicFile(trackId, false);
+      }
     }
 
     function applyRoomVisual(roomId) {

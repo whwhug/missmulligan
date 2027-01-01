@@ -1,0 +1,71 @@
+{
+  "music": [
+    {
+      "title": "Gymnopédie No. 1",
+      "composer": "Erik Satie",
+      "recordingCredit": "Teknopazzo",
+      "file": "Music/Satie-Gymnopedie-1.m4a"
+    },
+    {
+      "title": "Nocturne in B major, Op. 62 No. 1",
+      "composer": "Frédéric Chopin",
+      "recordingCredit": "Olga Gurevich",
+      "file": "Music/Chopin-Nocturne-62-1.m4a"
+    },
+    {
+      "title": "Nocturne in C minor, Op. posth.",
+      "composer": "Frédéric Chopin",
+      "recordingCredit": "Diana Hughes",
+      "file": "Music/Chopin-Nocturne-Posthumous.m4a"
+    },
+    {
+      "title": "Nocturne in C minor, Op. 48 No. 1",
+      "composer": "Frédéric Chopin",
+      "recordingCredit": "Luke Faulkner",
+      "file": "Music/Chopin-Nocturne-48-1.m4a"
+    },
+    {
+      "title": "Piano Concerto No. 2, Op. 18 — I. Moderato",
+      "composer": "Sergei Rachmaninoff",
+      "recordingCredit": "Musopen",
+      "file": "Music/Rachmaninoff-Concerto-2-I.m4a"
+    }
+  ],
+  "ambience": [
+    {
+      "title": "1898 Night Express",
+      "file": "Ambience/1898-Night-Express.wav",
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 4191360,
+      "seconds": 87.32
+    },
+    {
+      "title": "Card Room Clock",
+      "file": "Ambience/Card-Room-Clock.wav",
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 4226400,
+      "seconds": 88.05
+    },
+    {
+      "title": "Conservatory Rain",
+      "file": "Ambience/Conservatory-Rain.wav",
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 4224000,
+      "seconds": 88.0
+    },
+    {
+      "title": "Edwardian Kitchen",
+      "file": "Ambience/Edwardian-Kitchen.wav",
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 4224000,
+      "seconds": 88.0
+    },
+    {
+      "title": "Library Fireside",
+      "file": "Ambience/Library-Fireside.wav",
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 4224000,
+      "seconds": 88.0
+    }
+  ]
+}
