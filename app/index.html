@@ -4175,6 +4175,98 @@
       filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.56));
     }
 
+    .victory-standing-promo {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px auto 4px;
+      padding: 10px 16px;
+      max-width: 340px;
+      border: 1px solid rgba(206, 178, 122, 0.42);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(24, 54, 38, 0.42) 0%, rgba(14, 34, 24, 0.56) 100%);
+      text-align: left;
+    }
+
+    .victory-standing-promo.visible { display: flex; }
+
+    .victory-standing-med {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .victory-standing-med svg { width: 100%; height: 100%; display: block; }
+
+    .victory-standing-kicker {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d9be83;
+    }
+
+    .victory-standing-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      color: #faf2e2;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .victory-share-preview {
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      max-width: 340px;
+      border: 1px solid rgba(196, 168, 108, 0.24);
+      border-radius: 3px;
+      background: rgba(14, 11, 8, 0.45);
+      font-family: var(--font-book);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(240, 229, 206, 0.84);
+      text-align: left;
+      white-space: pre-line;
+      display: none;
+    }
+
+    .victory-share-preview.visible { display: block; }
+
+    .review-stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .review-star-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: rgba(216, 184, 120, 0.3);
+      cursor: pointer;
+      padding: 2px;
+      line-height: 1;
+      transition: transform 130ms, color 130ms;
+    }
+
+    .review-star-btn.lit,
+    .review-star-btn:hover {
+      color: #e3c173;
+      transform: scale(1.08);
+    }
+
+    .reminder-state-tag {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(218, 196, 148, 0.65);
+    }
+
+    .reminder-state-tag.on { color: #b7ddb8; }
+
     /* RESIGN & UPGRADE SHEETS */
     .resign-best-note {
       background: rgba(58, 41, 21, 0.55);
@@ -5056,6 +5148,14 @@
             </span>
           </button>
 
+          <button type="button" class="folio-ledger-row" id="btn-reminder-row" onclick="toggleMorningReminder()">
+            <span class="folio-ledger-title" id="reminder-row-title">Sunday Reminder</span>
+            <span class="folio-ledger-right">
+              <span class="folio-ledger-whisper" id="reminder-row-whisper">A quiet note when Sunday's hand arrives</span>
+              <span class="reminder-state-tag" id="reminder-row-state">Off</span>
+            </span>
+          </button>
+
           <button type="button" class="folio-ledger-row" onclick="closeLedgerDrawer(); openStoryModal();">
             <span class="folio-ledger-title">Rules &amp; About</span>
             <span class="folio-ledger-right">
@@ -5133,6 +5233,11 @@
       <span class="audio-sec-hint">Live mid-game</span>
     </div>
     <div id="founder-cardstyle-list"></div>
+    <div class="audio-divider" style="margin:9px 0 8px;"></div>
+    <button type="button" class="hero-logo-opt" onclick="closeFounderPopover(); previewGrowthVictoryFlow();">
+      <span>Preview Victory &amp; Growth Flow<small>Tea Guest promotion · Share card · iOS Review</small></span>
+      <span>&rarr;</span>
+    </button>
   </div>
 
   <!-- SOLVE CREDITS TOP-UP MOCKUP SHEET -->
@@ -5160,6 +5265,14 @@
         <span class="victory-purist-badge">Purist Win · Zero Undos or Hints</span>
       </div>
 
+      <div id="victory-standing-promo" class="victory-standing-promo">
+        <div id="victory-standing-med" class="victory-standing-med" aria-hidden="true"></div>
+        <div>
+          <div class="victory-standing-kicker">New Guest Book Standing</div>
+          <div id="victory-standing-name" class="victory-standing-name">Tea Guest</div>
+        </div>
+      </div>
+
       <div class="victory-stats-grid">
         <div class="victory-stat">
           <div class="victory-stat-val" id="vic-moves">0</div>
@@ -5175,11 +5288,33 @@
         </div>
       </div>
 
+      <div id="victory-share-preview" class="victory-share-preview"></div>
+
       <div class="sheet-actions" style="justify-content:center;">
         <button class="sheet-btn-primary" id="btn-next-win" onclick="playNextAfterWin()">Next Deal</button>
         <button class="sheet-btn-quiet" onclick="openDealBookFromVictory()">Deal Book</button>
         <button class="sheet-btn-quiet" onclick="copyShareResult()">Share Result</button>
         <button class="sheet-btn-quiet" onclick="goHomeFromVictory()">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENTLE POST-WIN APP STORE REVIEW SHEET (SIMULATED SKStoreReviewController, SHOWN ONCE) -->
+  <div id="review-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReviewModal()">
+    <div class="paper-sheet victory-sheet" style="max-width: 410px;">
+      <div class="sheet-emblem" aria-hidden="true">♠</div>
+      <h2 class="sheet-title serif" style="font-size: 26px;">Enjoying Miss Milligan?</h2>
+      <p class="sheet-sub" style="margin-bottom:6px;">Tap a star to rate it on the App Store. A quiet review helps other Patience players discover the game.</p>
+      <div class="review-stars-row" id="review-stars-row">
+        <button type="button" class="review-star-btn" data-star="1" onclick="selectReviewStar(1)">★</button>
+        <button type="button" class="review-star-btn" data-star="2" onclick="selectReviewStar(2)">★</button>
+        <button type="button" class="review-star-btn" data-star="3" onclick="selectReviewStar(3)">★</button>
+        <button type="button" class="review-star-btn" data-star="4" onclick="selectReviewStar(4)">★</button>
+        <button type="button" class="review-star-btn" data-star="5" onclick="selectReviewStar(5)">★</button>
+      </div>
+      <div class="sheet-actions" style="justify-content:center;">
+        <button class="sheet-btn-quiet" onclick="closeReviewModal()">Not Now</button>
+        <button class="sheet-btn-primary" id="btn-review-submit" onclick="submitReviewPrompt()">Submit Rating</button>
       </div>
     </div>
   </div>
@@ -5258,7 +5393,9 @@
         logoStyle: 'opt1',
         musicTrack: 'off',
         roomVol: 55,
-        musicVol: 45
+        musicVol: 45,
+        morningReminder: false,
+        reviewPrompted: false
       };
     }
 
@@ -6536,12 +6673,27 @@
       const newStanding = getGuestBookStanding(Object.keys(progress.wonDeals || {}).length);
       const promoted = (game.mode === 'campaign' && newStanding.id !== prevStanding.id);
       document.getElementById('victory-sub').textContent = game.mode === 'campaign'
-        ? (promoted ? `Deal ${game.dealIdx} Conquered · New Standing: ${newStanding.title}` : `Deal ${game.dealIdx} Conquered`)
+        ? `Deal ${game.dealIdx} Conquered`
         : (game.mode === 'daily' ? `Daily Hand (${game.dailyPretty || getTodayPrettyLabel()}) Conquered` : 'Weave Practice Conquered');
       document.getElementById('vic-moves').textContent = String(game.moves);
       document.getElementById('vic-time').textContent = formatTime(game.seconds);
       document.getElementById('vic-weave').textContent = String(game.weaveUses);
       document.getElementById('victory-purist-wrap').style.display = purist ? 'block' : 'none';
+
+      const promoEl = document.getElementById('victory-standing-promo');
+      if (promoEl) {
+        promoEl.classList.toggle('visible', promoted);
+        if (promoted) {
+          document.getElementById('victory-standing-med').innerHTML = getGuestMedallionSvg(newStanding.id);
+          document.getElementById('victory-standing-name').textContent = newStanding.title;
+        }
+      }
+      const sharePrev = document.getElementById('victory-share-preview');
+      if (sharePrev) {
+        sharePrev.classList.remove('visible');
+        sharePrev.textContent = '';
+      }
+      window._pendingReviewAfterWin = (game.mode === 'campaign' && !progress.reviewPrompted && Object.keys(progress.wonDeals || {}).length >= 2);
 
       const nextBtn = document.getElementById('btn-next-win');
       if (game.mode === 'campaign') {
@@ -8844,6 +8996,7 @@
         }
       }
       saveProgress();
+      syncReminderRowUI();
       renderRoomAndSoundMenus();
       syncFounderPopover();
       if (typeof updateStatsUI === 'function' && game && game.started) updateStatsUI();
@@ -8857,29 +9010,156 @@
     function openStoryModal() { document.getElementById('story-modal').classList.remove('hidden'); }
     function closeStoryModal() { document.getElementById('story-modal').classList.add('hidden'); }
 
+    let _selectedReviewStar = 5;
+    let _postReviewCallback = null;
+
+    function syncReminderRowUI() {
+      const titleEl = document.getElementById('reminder-row-title');
+      const whisperEl = document.getElementById('reminder-row-whisper');
+      const stateEl = document.getElementById('reminder-row-state');
+      if (!titleEl || !stateEl) return;
+      const club = isClubMember();
+      titleEl.textContent = club ? 'Morning Reminder' : 'Sunday Reminder';
+      if (whisperEl) {
+        whisperEl.textContent = club
+          ? "A quiet note when today's hand arrives"
+          : "A quiet note when Sunday's hand arrives";
+      }
+      const on = !!progress.morningReminder;
+      stateEl.textContent = on ? (club ? 'On · 8:00am' : 'On · Sun 8:30am') : 'Off';
+      stateEl.classList.toggle('on', on);
+    }
+
+    function toggleMorningReminder() {
+      progress.morningReminder = !progress.morningReminder;
+      saveProgress();
+      syncReminderRowUI();
+      if (progress.morningReminder) {
+        showToast(isClubMember()
+          ? "Daily reminder on (8:00am in the iOS app)."
+          : "Sunday Milligan reminder on (8:30am Sundays in the iOS app).");
+      } else {
+        showToast('Morning reminder turned off.');
+      }
+    }
+
+    function maybeTriggerGentleReview(afterFn) {
+      if (window._pendingReviewAfterWin && !progress.reviewPrompted) {
+        window._pendingReviewAfterWin = false;
+        progress.reviewPrompted = true;
+        saveProgress();
+        _postReviewCallback = afterFn;
+        _selectedReviewStar = 5;
+        selectReviewStar(5);
+        document.getElementById('review-modal').classList.remove('hidden');
+        return true;
+      }
+      return false;
+    }
+
+    function selectReviewStar(n) {
+      _selectedReviewStar = n;
+      document.querySelectorAll('#review-stars-row .review-star-btn').forEach(btn => {
+        btn.classList.toggle('lit', Number(btn.getAttribute('data-star')) <= n);
+      });
+    }
+
+    function closeReviewModal() {
+      document.getElementById('review-modal').classList.add('hidden');
+      const cb = _postReviewCallback;
+      _postReviewCallback = null;
+      if (cb) cb();
+    }
+
+    function submitReviewPrompt() {
+      closeReviewModal();
+      showToast(`Thank you for your ${_selectedReviewStar}-star rating.`);
+    }
+
     function playNextAfterWin() {
       document.getElementById('victory-modal').classList.add('hidden');
+      if (maybeTriggerGentleReview(() => handleNewDeal())) return;
       handleNewDeal();
     }
 
     function openDealBookFromVictory() {
       document.getElementById('victory-modal').classList.add('hidden');
+      if (maybeTriggerGentleReview(() => openDealBook())) return;
       openDealBook();
     }
 
     function goHomeFromVictory() {
       document.getElementById('victory-modal').classList.add('hidden');
+      if (maybeTriggerGentleReview(() => goHome())) return;
       goHome();
     }
 
-    function copyShareResult() {
-      const lbl = game.mode === 'campaign'
-        ? `Deal ${game.dealIdx}`
-        : (game.mode === 'daily' ? `Daily (${getTodayPrettyLabel()})` : 'Weave Practice');
-      const txt = `Miss Milligan (${lbl}): ${game.moves} moves, ${formatTime(game.seconds)}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard.'));
+    function buildShareResultText() {
+      const wonCount = Object.keys(progress.wonDeals || {}).length;
+      const standing = getGuestBookStanding(wonCount);
+      const purist = (game.undosUsed === 0 && (game.hintsUsed || 0) === 0 && !guidedSolve.usedOnCurrent);
+      let hdr = `Miss Milligan · Deal ${game.dealIdx || 1}`;
+      if (game.mode === 'daily') {
+        const sunLbl = (isSundayToday() && !isClubMember()) ? 'Sunday Milligan' : 'Daily Milligan';
+        hdr = `Miss Milligan · ${sunLbl} (${game.dailyPretty || getTodayPrettyLabel()})`;
+      } else if (game.mode === 'weave') {
+        hdr = 'Miss Milligan · Weave Practice';
       }
+      return `${hdr}\nSolved in ${formatTime(game.seconds || 0)} · ${game.moves || 0} moves${purist ? ' ★' : ''}\nStanding: ${standing.title}\nmissmilligan.com`;
+    }
+
+    function copyShareResult() {
+      const txt = buildShareResultText();
+      const prevEl = document.getElementById('victory-share-preview');
+      if (prevEl) {
+        prevEl.textContent = txt;
+        prevEl.classList.add('visible');
+      }
+      if (navigator.share) {
+        navigator.share({ title: 'Miss Milligan', text: txt }).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Spoiler-free result copied to share.')).catch(() => showToast('Result ready to share.'));
+      } else {
+        showToast('Result ready to share.');
+      }
+    }
+
+    function previewGrowthVictoryFlow() {
+      // Founder Preview: show Deal 3 graduation -> Tea Guest medallion + spoiler-free Share card + queued iOS Review sheet
+      game.mode = 'campaign';
+      game.dealIdx = 3;
+      game.moves = 164;
+      game.seconds = 862;
+      game.weaveUses = 2;
+      game.undosUsed = 0;
+      game.hintsUsed = 0;
+      guidedSolve.usedOnCurrent = false;
+      document.getElementById('victory-sub').textContent = 'Deal 3 Conquered';
+      document.getElementById('vic-moves').textContent = '164';
+      document.getElementById('vic-time').textContent = '14:22';
+      document.getElementById('vic-weave').textContent = '2';
+      document.getElementById('victory-purist-wrap').style.display = 'block';
+      const promoEl = document.getElementById('victory-standing-promo');
+      if (promoEl) {
+        promoEl.classList.add('visible');
+        document.getElementById('victory-standing-med').innerHTML = getGuestMedallionSvg('tea');
+        document.getElementById('victory-standing-name').textContent = 'Tea Guest';
+      }
+      const sharePrev = document.getElementById('victory-share-preview');
+      if (sharePrev) {
+        sharePrev.textContent = 'Miss Milligan · Deal 3\nSolved in 14:22 · 164 moves ★\nStanding: Tea Guest\nmissmilligan.com';
+        sharePrev.classList.add('visible');
+      }
+      const nextBtn = document.getElementById('btn-next-win');
+      if (nextBtn) {
+        nextBtn.textContent = progress.fullUnlocked ? 'Next Deal' : 'Unlock Deals 4 to 200';
+        nextBtn.style.display = 'inline-block';
+      }
+      window._pendingReviewAfterWin = true;
+      progress.reviewPrompted = false;
+      document.getElementById('victory-modal').classList.remove('hidden');
     }
 
     /* =========================================================================
@@ -9034,6 +9314,7 @@
     applyCardStyle(progress.cardStyle || 'classic', false);
     applyLogoStyle(progress.logoStyle || 'opt1', false);
     updateHomeUI();
+    syncReminderRowUI();
     renderRoomAndSoundMenus();
   </script>
 </body>
