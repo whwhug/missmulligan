@@ -1804,6 +1804,33 @@
       transform: rotate(180deg);
       justify-content: flex-start;
       opacity: 0.48;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .card-top-row {
+      position: relative;
+      z-index: 3;
+      align-items: center;
+    }
+
+    .card-center-pip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .svg-pip {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.1em;
+      flex-shrink: 0;
     }
 
     .card-center-pip.court {
@@ -1814,6 +1841,196 @@
       padding: 4px 0;
       background: rgba(154, 122, 68, 0.04);
       letter-spacing: 0.03em;
+    }
+
+    /* PLAYABLE FEMININE 1890 CARD FACE STYLES (LEGIBILITY-FIRST ON STACKED COLUMNS & NIGHT CARDS) */
+    body[data-card-style="liberty"] .card,
+    body[data-card-style="porcelain"] .card,
+    body[data-card-style="silk"] .card,
+    body[data-card-style="engraved"] .card {
+      color: #1d1a20;
+      border-color: rgba(138, 120, 88, 0.42);
+    }
+
+    body[data-card-style="liberty"] .card.red,
+    body[data-card-style="porcelain"] .card.red,
+    body[data-card-style="silk"] .card.red,
+    body[data-card-style="engraved"] .card.red {
+      color: #9b1f31;
+    }
+
+    body[data-card-style="liberty"] .card {
+      background: linear-gradient(162deg, #fdfaf1 0%, #f3ead8 100%);
+      border-radius: 7px;
+    }
+    body[data-card-style="liberty"] .card.buried {
+      background: linear-gradient(162deg, #f2ecde 0%, #e6dcc8 100%);
+    }
+    body[data-card-style="liberty"] .card::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(138, 148, 120, 0.26);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    body[data-card-style="porcelain"] .card {
+      background: linear-gradient(160deg, #fffdf8 0%, #f6efe4 100%);
+      border-color: rgba(182, 146, 120, 0.46);
+      border-radius: 8px;
+      color: #1e1925;
+    }
+    body[data-card-style="porcelain"] .card.red { color: #a32539; }
+    body[data-card-style="porcelain"] .card.buried {
+      background: linear-gradient(160deg, #f4ede3 0%, #e9dfd1 100%);
+    }
+    body[data-card-style="porcelain"] .card::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(196, 152, 128, 0.30);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    body[data-card-style="silk"] .card {
+      background: linear-gradient(164deg, #fbf7ec 0%, #f1e8d6 100%);
+      border-radius: 8px;
+      color: #211a17;
+    }
+    body[data-card-style="silk"] .card.buried {
+      background: linear-gradient(164deg, #f0e8d7 0%, #e4d9c4 100%);
+    }
+
+    body[data-card-style="engraved"] .card {
+      background: linear-gradient(162deg, #fcf8ee 0%, #f2e8d4 100%);
+      border-radius: 7px;
+    }
+    body[data-card-style="engraved"] .card.buried {
+      background: linear-gradient(162deg, #f1ead9 0%, #e5dbc6 100%);
+    }
+    body[data-card-style="engraved"] .card.is-court::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(164, 134, 84, 0.30);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Legible medium-weight refined serif corner indices (never too spindly when stacked!) */
+    body[data-card-style="liberty"] .card-rank,
+    body[data-card-style="engraved"] .card-rank {
+      font-family: var(--font-book);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    body[data-card-style="porcelain"] .card-rank {
+      font-family: "Didot", "Bodoni 72", var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    body[data-card-style="silk"] .card-rank {
+      font-family: "Cochin", var(--font-book);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Reset rigid rectangle box on the 4 feminine styles; render bespoke graceful medallions instead */
+    body[data-card-style="liberty"] .card-center-pip.court,
+    body[data-card-style="porcelain"] .card-center-pip.court,
+    body[data-card-style="silk"] .card-center-pip.court,
+    body[data-card-style="engraved"] .card-center-pip.court {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    .fc-orn {
+      position: absolute;
+      width: 92%;
+      height: 100%;
+      max-height: 92px;
+      pointer-events: none;
+    }
+
+    .fc-court-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      gap: 2px;
+    }
+
+    .fc-court-ltr {
+      font-family: var(--font-book);
+      font-size: calc(var(--court-sz) * 1.12);
+      font-weight: 400;
+    }
+
+    body[data-card-style="porcelain"] .fc-court-ltr {
+      font-family: "Didot", "Bodoni 72", var(--font-display);
+      font-style: italic;
+    }
+
+    body[data-card-style="silk"] .fc-court-ltr {
+      font-family: var(--font-book);
+      font-style: italic;
+      font-size: calc(var(--court-sz) * 1.24);
+    }
+
+    .fc-court-pip {
+      font-size: calc(var(--suit-sz) * 1.05);
+      opacity: 0.88;
+      display: inline-flex;
+    }
+
+    .fc-wash {
+      position: absolute;
+      inset: 6% 12%;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(196, 148, 132, 0.14) 0%, rgba(196, 148, 132, 0.02) 100%);
+      pointer-events: none;
+    }
+
+    .fc-engr {
+      width: 72%;
+      height: 88%;
+      max-height: 76px;
+      opacity: 0.88;
+    }
+
+    /* Night Cards compatibility across ALL 5 card face styles */
+    body[data-cards="night"][data-card-style] .card {
+      background: linear-gradient(165deg, #272b29 0%, #1c1f1d 100%);
+      color: #efe7d4;
+      border-color: rgba(224, 204, 160, 0.28);
+    }
+    body[data-cards="night"][data-card-style] .card.buried {
+      background: linear-gradient(165deg, #1c1f1d 0%, #141715 100%);
+      border-color: rgba(224, 204, 160, 0.15);
+    }
+    body[data-cards="night"][data-card-style] .card.red {
+      color: #ea726c;
+    }
+    body[data-cards="night"][data-card-style] .card::after {
+      border-color: rgba(218, 194, 142, 0.18);
+    }
+    body[data-cards="night"] .fc-wash {
+      background: radial-gradient(ellipse at center, rgba(218, 184, 138, 0.09) 0%, rgba(218, 184, 138, 0.01) 100%);
+    }
+    body[data-cards="night"][data-card-style="liberty"] .card-center-pip.court,
+    body[data-cards="night"][data-card-style="porcelain"] .card-center-pip.court,
+    body[data-cards="night"][data-card-style="silk"] .card-center-pip.court,
+    body[data-cards="night"][data-card-style="engraved"] .card-center-pip.court {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
     }
 
     body[data-cards="night"] .card-center-pip.court {
@@ -2821,8 +3038,10 @@
       position: fixed;
       top: 52px;
       right: 12px;
-      width: 286px;
+      width: 292px;
       max-width: 92vw;
+      max-height: calc(100vh - 70px);
+      overflow-y: auto;
       background: rgba(20, 15, 11, 0.97);
       border: 1px solid rgba(216, 184, 120, 0.44);
       border-radius: 7px;
@@ -4247,6 +4466,12 @@
       <span class="audio-sec-title">Brand Logotype</span>
     </div>
     <div id="founder-logo-list"></div>
+    <div class="audio-divider" style="margin:9px 0 8px;"></div>
+    <div class="audio-sec-head" style="margin-bottom:5px;">
+      <span class="audio-sec-title">Card Face Design</span>
+      <span class="audio-sec-hint">Live mid-game</span>
+    </div>
+    <div id="founder-cardstyle-list"></div>
   </div>
 
   <!-- SOLVE CREDITS TOP-UP MOCKUP SHEET -->
@@ -4351,6 +4576,7 @@
         activeAmbience: 'off',
         ambienceCustom: false,
         cardTheme: 'classic',
+        cardStyle: 'classic',
         objectOverride: 'auto',
         logoStyle: 'opt1',
         musicTrack: 'off',
@@ -5870,21 +6096,64 @@
     /* =========================================================================
        RENDERING
     ========================================================================= */
+    function getSuitPipSvg(suit) {
+      if (suit === '♥') return '<svg class="svg-pip" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2C11.4 20.5 3.4 14.3 3.4 8.7 3.4 5.5 5.8 3.2 8.6 3.2c1.7 0 2.9.9 3.4 2.2.5-1.3 1.7-2.2 3.4-2.2 2.8 0 5.2 2.3 5.2 5.5 0 5.6-8 11.8-8.6 12.5z"/></svg>';
+      if (suit === '♦') return '<svg class="svg-pip" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2C14.2 6.8 16.5 9.6 20.4 12c-3.9 2.4-6.2 5.2-8.4 9.8-2.2-4.6-4.5-7.4-8.4-9.8 3.9-2.4 6.2-5.2 8.4-9.8z"/></svg>';
+      if (suit === '♠') return '<svg class="svg-pip" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4C9.5 6.4 3.8 10.1 3.8 14.1c0 2.6 1.9 4.4 4.2 4.4 1.5 0 2.7-.7 3.3-1.8-.1 1.8-.8 3.5-2.3 4.6h6c-1.5-1.1-2.2-2.8-2.3-4.6.6 1.1 1.8 1.8 3.3 1.8 2.3 0 4.2-1.8 4.2-4.4 0-4-5.7-7.7-8.2-11.7z"/></svg>';
+      return '<svg class="svg-pip" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-2.2 0-3.9 1.7-3.9 3.9 0 1.2.5 2.2 1.3 2.9-.5-.2-1-.3-1.6-.3-2.2 0-3.9 1.7-3.9 3.9s1.7 3.9 3.9 3.9c1.5 0 2.8-.8 3.4-2-.1 1.9-.8 3.8-2.2 5h6c-1.4-1.2-2.1-3.1-2.2-5 .6 1.2 1.9 2 3.4 2 2.2 0 3.9-1.7 3.9-3.9s-1.7-3.9-3.9-3.9c-.6 0-1.1.1-1.6.3.8-.7 1.3-1.7 1.3-2.9 0-2.2-1.7-3.9-3.9-3.9z"/></svg>';
+    }
+
+    const FC_LAUREL_SVG = '<svg class="fc-orn" viewBox="0 0 90 124" fill="none" stroke="currentColor" stroke-width="0.9"><ellipse cx="45" cy="62" rx="35" ry="48" stroke-opacity="0.46"/><ellipse cx="45" cy="62" rx="31" ry="44" stroke-opacity="0.24" stroke-dasharray="2 2"/><path d="M34 15c5-3 17-3 22 0M34 109c5 3 17 3 22 0" stroke-opacity="0.62"/><circle cx="45" cy="10.5" r="1.6" fill="currentColor" fill-opacity="0.55" stroke="none"/><circle cx="45" cy="113.5" r="1.6" fill="currentColor" fill-opacity="0.55" stroke="none"/></svg>';
+    const FC_CAMEO_SVG = '<svg class="fc-orn" viewBox="0 0 90 124" fill="none" stroke="currentColor" stroke-width="0.85"><path d="M45 10 L79 62 L45 114 L11 62 Z" stroke-opacity="0.34"/><rect x="13" y="17" width="64" height="90" rx="30" stroke-opacity="0.44"/><path d="M45 14v5M45 105v5M16 62h5M69 62h5" stroke-opacity="0.55"/></svg>';
+    const FC_SILK_SVG = '<svg class="fc-orn" viewBox="0 0 90 124" fill="none" stroke="currentColor" stroke-width="0.9"><path d="M20 26 C31 20, 59 20, 70 26" stroke-opacity="0.52"/><path d="M20 98 C31 104, 59 104, 70 98" stroke-opacity="0.52"/><path d="M35 20 Q45 13 55 20" stroke-opacity="0.62"/><path d="M35 104 Q45 111 55 104" stroke-opacity="0.62"/><circle cx="45" cy="22" r="1.5" fill="currentColor" fill-opacity="0.52" stroke="none"/><circle cx="45" cy="102" r="1.5" fill="currentColor" fill-opacity="0.52" stroke="none"/></svg>';
+
+    function getEngravedCourtSvg(rLabel) {
+      if (rLabel === 'Q') return '<svg class="fc-engr" viewBox="0 0 70 86" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M21 23 L24 13 L30 19 L35 10 L40 19 L46 13 L49 23 Z"/><line x1="20" y1="26" x2="50" y2="26"/><circle cx="24" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="35" cy="8.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="46" cy="11.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="35" cy="48" r="11" stroke-opacity="0.72"/><path d="M35 41c4 0 6 3 6 7s-3 6-6 6-6-3-6-6 2-5 5-5 4 2 4 4-1.5 3-3 3" stroke-opacity="0.88"/><path d="M26 42c-3-4 1-10 6-9M44 42c3-4-1-10-6-9M25 54c-4 3 0 9 5 8M45 54c4 3 0 9-5 8" stroke-opacity="0.52"/><path d="M35 59v18M35 67c-7-1-11-5-12-9 5 0 9 2 12 6M35 71c7-1 11-5 12-9-5 0-9 2-12 6"/></svg>';
+      if (rLabel === 'K') return '<svg class="fc-engr" viewBox="0 0 70 86" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34 L22 18 L29 26 L35 14 L41 26 L48 18 L52 34 Z"/><path d="M22 18 C27 11, 43 11, 48 18" stroke-opacity="0.55"/><line x1="35" y1="8" x2="35" y2="14"/><line x1="32.5" y1="10.5" x2="37.5" y2="10.5"/><rect x="18" y="34" width="34" height="5" rx="1.5"/><path d="M22 72 C24 56, 30 48, 35 45 C40 48, 46 56, 48 72" stroke-opacity="0.65"/><path d="M20 62 C26 60, 28 56, 30 52 M50 62 C44 60, 42 56, 40 52" stroke-opacity="0.48"/><path d="M23 70 C29 68, 32 64, 35 60 C38 64, 41 68, 47 70" stroke-opacity="0.65"/></svg>';
+      return '<svg class="fc-engr" viewBox="0 0 70 86" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M35 14 C39 24, 40 36, 35 50 C30 36, 31 24, 35 14 Z"/><path d="M35 46 C26 42, 18 33, 21 24 C23 20, 28 22, 29 28 C30 33, 32 40, 35 46"/><path d="M35 46 C44 42, 52 33, 49 24 C47 20, 42 22, 41 28 C40 33, 38 40, 35 46"/><rect x="24" y="48" width="22" height="4" rx="1.5"/><path d="M35 52 C35 62, 31 68, 26 71 M35 52 C35 62, 39 68, 44 71 M35 52 v22"/></svg>';
+    }
+
     function createCardElement(card, opts = {}) {
       const el = document.createElement('div');
       const isCourt = card.rank >= 11;
       const rLabel = RANK_LABELS[card.rank];
+      const styleId = (progress && progress.cardStyle) || 'classic';
       el.className = 'card'
         + (card.red ? ' red' : '')
+        + (isCourt ? ' is-court' : '')
         + (opts.movable ? ' movable' : (opts.buried ? ' buried' : ''))
         + (opts.selected ? ' selected' : '')
         + (opts.hint ? ' hint-glow' : '')
         + (opts.draggingSource ? ' dragging-source' : '')
         + (opts.dropTarget ? ' drop-target-card' : '');
+
+      if (styleId === 'classic') {
+        el.innerHTML = `
+          <div class="card-top-row"><span class="card-rank">${rLabel}</span><span class="card-suit-sm">${card.suit}</span></div>
+          <div class="card-center-pip ${isCourt ? 'court' : ''}">${isCourt ? rLabel + card.suit : card.suit}</div>
+          <div class="card-bot-row">${rLabel}${card.suit}</div>
+        `;
+        return el;
+      }
+
+      const pipSvg = getSuitPipSvg(card.suit);
+      let centerHtml = pipSvg;
+      if (isCourt) {
+        if (styleId === 'liberty') {
+          centerHtml = `${FC_LAUREL_SVG}<div class="fc-court-stack"><span class="fc-court-ltr">${rLabel}</span><span class="fc-court-pip">${pipSvg}</span></div>`;
+        } else if (styleId === 'porcelain') {
+          centerHtml = `<div class="fc-wash"></div>${FC_CAMEO_SVG}<div class="fc-court-stack"><span class="fc-court-ltr">${rLabel}</span><span class="fc-court-pip">${pipSvg}</span></div>`;
+        } else if (styleId === 'silk') {
+          centerHtml = `${FC_SILK_SVG}<div class="fc-court-stack"><span class="fc-court-ltr">${rLabel}</span><span class="fc-court-pip">${pipSvg}</span></div>`;
+        } else {
+          centerHtml = getEngravedCourtSvg(rLabel);
+        }
+      }
+
       el.innerHTML = `
-        <div class="card-top-row"><span class="card-rank">${rLabel}</span><span class="card-suit-sm">${card.suit}</span></div>
-        <div class="card-center-pip ${isCourt ? 'court' : ''}">${isCourt ? rLabel + card.suit : card.suit}</div>
-        <div class="card-bot-row">${rLabel}${card.suit}</div>
+        <div class="card-top-row"><span class="card-rank">${rLabel}</span><span class="card-suit-sm">${pipSvg}</span></div>
+        <div class="card-center-pip ${isCourt ? 'court' : ''}">${centerHtml}</div>
+        <div class="card-bot-row"><span>${rLabel}</span>${pipSvg}</div>
       `;
       return el;
     }
@@ -7191,6 +7460,28 @@
       if (announce) showToast(`Logo: ${cfg.name}`);
     }
 
+    const CARD_STYLE_STUDIES = [
+      { id: 'classic',   name: 'Classic Heritage (Current)', sub: 'Bold Georgia serif & court cartouche' },
+      { id: 'liberty',   name: '1. Liberty Botanical',       sub: 'Refined serif, sage rule & oval medallion' },
+      { id: 'porcelain', name: '2. Kew Porcelain',           sub: 'Alabaster stock, Didot & rose-gilt cameo' },
+      { id: 'silk',      name: '3. Smythson Silk',           sub: 'Airy silk-ivory & calligraphic italic courts' },
+      { id: 'engraved',  name: '4. Botanical Court Art',     sub: 'Clean numbers + rose, crown & fleur-de-lis' }
+    ];
+
+    function applyCardStyle(styleId, announce) {
+      const cfg = CARD_STYLE_STUDIES.find(c => c.id === styleId) || CARD_STYLE_STUDIES[0];
+      progress.cardStyle = cfg.id;
+      document.body.setAttribute('data-card-style', cfg.id);
+      saveProgress();
+      if (typeof renderAll === 'function' && game && game.started) renderAll();
+      syncFounderPopover();
+      if (announce) showToast(`Cards: ${cfg.name}`);
+    }
+
+    function selectCardStyle(styleId) {
+      applyCardStyle(styleId, true);
+    }
+
     function syncFounderPopover() {
       const cur = progress.logoStyle || 'opt1';
       const fList = document.getElementById('founder-logo-list');
@@ -7199,6 +7490,16 @@
           <button type="button" class="hero-logo-opt ${l.id === cur ? 'active' : ''}" onclick="selectLogoStyle('${l.id}')">
             <span>${l.name}<small>${l.sub}</small></span>
             <span>${l.id === cur ? '✓' : ''}</span>
+          </button>
+        `).join('');
+      }
+      const curStyle = progress.cardStyle || 'classic';
+      const cList = document.getElementById('founder-cardstyle-list');
+      if (cList) {
+        cList.innerHTML = CARD_STYLE_STUDIES.map(c => `
+          <button type="button" class="hero-logo-opt ${c.id === curStyle ? 'active' : ''}" onclick="selectCardStyle('${c.id}')">
+            <span>${c.name}<small>${c.sub}</small></span>
+            <span>${c.id === curStyle ? '✓' : ''}</span>
           </button>
         `).join('');
       }
@@ -7243,6 +7544,7 @@
     syncCardMetrics();
     applyRoomVisual(progress.activeRoom || 'card_room');
     applyCardTheme(progress.cardTheme || 'classic');
+    applyCardStyle(progress.cardStyle || 'classic', false);
     applyLogoStyle(progress.logoStyle || 'opt1', false);
     updateHomeUI();
     renderRoomAndSoundMenus();
