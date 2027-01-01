@@ -14,7 +14,7 @@ This document is the single source of truth for turning the `/app/` web prototyp
   - Tabletop menus & sheets: **EB Garamond / Cormorant Garamond** (with Baskerville fallback).
 - **Playing Table & Ergonomics:**
   - Crisp `96px` desktop/iPad card scale with compressed vertical column overlap and unclipped `Q` tails up to 19+ cards deep.
-  - **Horizontal Weave** (cascades right on landscape/desktop, left on portrait) so the reserve never jumps or creates dead space beneath Foundations.
+  - **Dedicated Top-Right Vertical Weave Lane (Option A):** On desktop and iPad landscape, The Weave sits in its own dedicated vertical reserve lane to the right of Column 8 (separated by a faint vertical hairline), cascading full-size cards cleanly top-to-bottom with zero vertical board jump and zero overlap on Column 8. On narrow iPhone portrait, it gracefully uses a compact left-fan into the open gap beside Stock.
   - Blank spent Stock slot (no redundant `EMPTY` text); engraved antique oval remaining-card count on Stock back (`96`, `88`, etc.).
   - Tactile card motion + acoustic wood-panelled drawing-room foley (`AVAudioEngine` convolution reverb, wool-baize settle, stereo left-to-right deal sweep, felt-damped D-major harp chimes).
 - **Five Original Rooms + Night Cards:**

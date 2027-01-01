@@ -2156,7 +2156,7 @@
       display: none !important;
     }
 
-    /* HORIZONTAL WEAVE: ZERO VERTICAL JUMP & ZERO GAP UNDER FOUNDATIONS */
+    /* OPTION A: DEDICATED TOP-RIGHT VERTICAL WEAVE LANE (ZERO JUMP, ZERO OVERLAP) */
     .weave-box {
       overflow: visible;
       height: var(--stock-h);
@@ -2190,6 +2190,53 @@
       height: var(--stock-h);
       width: var(--stock-w);
       box-shadow: -3px 0 8px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.52);
+    }
+
+    @media (min-width: 861px) {
+      .board-wrap { max-width: 1140px; }
+      .table-header-row { max-width: var(--board-w); }
+      .top-zone {
+        max-width: var(--board-w);
+        grid-template-columns: var(--stock-w) calc(var(--tab-w) - var(--stock-w)) calc(var(--lane-gap) + var(--weave-w));
+        grid-gap: 0;
+        gap: 0;
+      }
+      .foundations-section { justify-self: center; }
+      .weave-section {
+        justify-self: end;
+        width: var(--weave-w);
+        position: relative;
+        z-index: 25;
+      }
+      .weave-box {
+        width: var(--weave-w);
+        height: var(--stock-h);
+        min-height: var(--stock-h);
+      }
+      .weave-stack {
+        width: var(--weave-w);
+        height: var(--stock-h);
+      }
+      .weave-stack .card {
+        width: var(--card-w);
+        height: var(--card-h);
+        box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.46);
+      }
+      .tableau {
+        max-width: var(--board-w);
+        justify-content: start;
+        position: relative;
+      }
+      .tableau::after {
+        content: "";
+        position: absolute;
+        top: calc(0px - var(--stock-h) - 34px);
+        left: calc(var(--tab-w) + var(--lane-gap) / 2);
+        width: 1px;
+        height: 450px;
+        background: linear-gradient(180deg, rgba(226, 204, 156, 0.22) 0%, rgba(226, 204, 156, 0.12) 72%, rgba(226, 204, 156, 0) 100%);
+        pointer-events: none;
+      }
     }
 
     .weave-stack .card.w-horiz-buried {
@@ -7427,25 +7474,31 @@
     function syncCardMetrics() {
       const vw = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 1024);
       const CARD_RATIO = 1.40;
+      const isDesktopLane = vw > 860;
       let padX = 18;
       let colGap = 12;
       if (vw <= 560) { padX = 6; colGap = 3; }
       else if (vw <= 720) { padX = 10; colGap = 6; }
       else if (vw <= 900) { padX = 14; colGap = 8; }
 
-      const availW = Math.min(1040, vw) - padX * 2;
-      const cardW = Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap) / 8)));
+      const laneGap = isDesktopLane ? (vw >= 1060 ? 28 : 18) : 0;
+      const availW = Math.min(isDesktopLane ? 1120 : 1040, vw) - padX * 2;
+      const cardW = isDesktopLane
+        ? Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap - laneGap) / 9)))
+        : Math.max(36, Math.min(96, Math.floor((availW - 7 * colGap) / 8)));
       const cardH = Math.round(cardW * CARD_RATIO);
-      const boardW = cardW * 8 + colGap * 7;
+      const tabW = cardW * 8 + colGap * 7;
+      const boardW = isDesktopLane ? (tabW + laneGap + cardW) : tabW;
 
-      let stockW, stockH, weaveMinW, foundW, foundH;
-      if (vw > 860) {
+      let stockW, stockH, weaveMinW, weaveW, foundW, foundH;
+      if (isDesktopLane) {
         stockW = Math.min(76, Math.round(cardW * 0.80));
         stockH = Math.round(stockW * CARD_RATIO);
-        weaveMinW = stockW + 14;
+        weaveW = cardW;
+        weaveMinW = cardW;
         const foundGaps = 4 * 4 + 3 * 10;
-        const sideGaps = 44;
-        foundW = Math.max(54, Math.min(72, Math.floor((boardW - stockW - weaveMinW - foundGaps - sideGaps) / 8)));
+        const sideGaps = 24;
+        foundW = Math.max(52, Math.min(72, Math.floor((tabW - stockW - foundGaps - sideGaps) / 8)));
         foundH = Math.round(foundW * CARD_RATIO);
       } else {
         const pairInner = vw <= 560 ? 2 : 4;
@@ -7455,6 +7508,7 @@
         foundH = Math.round(foundW * CARD_RATIO);
         stockW = Math.max(54, Math.min(82, cardW));
         stockH = Math.round(stockW * CARD_RATIO);
+        weaveW = stockW;
         weaveMinW = stockW + 14;
       }
 
@@ -7472,6 +7526,9 @@
 
       const root = document.documentElement;
       root.style.setProperty('--board-w', boardW + 'px');
+      root.style.setProperty('--tab-w', tabW + 'px');
+      root.style.setProperty('--lane-gap', laneGap + 'px');
+      root.style.setProperty('--weave-w', weaveW + 'px');
       root.style.setProperty('--card-w', cardW + 'px');
       root.style.setProperty('--card-h', cardH + 'px');
       root.style.setProperty('--col-gap', colGap + 'px');
@@ -7582,20 +7639,26 @@
         stackWrap.className = 'weave-stack';
         const vw = window.innerWidth || 1024;
         const count = game.weave.length;
-        const fanLeft = vw <= 860;
-        const maxOverhang = fanLeft ? Math.max(60, Math.round(vw * 0.42)) : Math.max(44, Math.floor((vw - (cardMetrics.cardW * 8 + 84)) / 2) - 24);
-        const idealStep = count > 6 ? 15 : (count > 4 ? 19 : 22);
-        const hStep = count > 1 ? Math.max(12, Math.min(idealStep, Math.floor(maxOverhang / (count - 1)))) : 0;
-        stackWrap.style.width = cardMetrics.stockW + 'px';
-        stackWrap.style.height = cardMetrics.stockH + 'px';
+        const isDesktopLane = vw > 860;
         const isSel = selected && selected.source === 'weave';
         const isDrg = dragState && dragState.dragging && dragState.source === 'weave';
         const isHnt = hintHighlight && hintHighlight.type === 'weave';
+        const vStep = count > 9 ? 20 : (count > 6 ? 24 : 28);
+        const maxOverhang = Math.max(60, Math.round(vw * 0.42));
+        const idealHStep = count > 6 ? 15 : (count > 4 ? 19 : 22);
+        const hStep = count > 1 ? Math.max(12, Math.min(idealHStep, Math.floor(maxOverhang / (count - 1)))) : 0;
+        stackWrap.style.width = (isDesktopLane ? cardMetrics.cardW : cardMetrics.stockW) + 'px';
+        stackWrap.style.height = cardMetrics.stockH + 'px';
         game.weave.forEach((card, i) => {
           const cEl = createCardElement(card, { movable: true, selected: isSel, draggingSource: isDrg, hint: isHnt });
-          if (i < count - 1) cEl.classList.add('w-horiz-buried');
-          cEl.style.top = '0px';
-          cEl.style.left = (fanLeft ? -((count - 1 - i) * hStep) : (i * hStep)) + 'px';
+          if (isDesktopLane) {
+            cEl.style.left = '0px';
+            cEl.style.top = (i * vStep) + 'px';
+          } else {
+            if (i < count - 1) cEl.classList.add('w-horiz-buried');
+            cEl.style.top = '0px';
+            cEl.style.left = (-((count - 1 - i) * hStep)) + 'px';
+          }
           cEl.style.zIndex = i + 1;
           bindCardInput(cEl, 'weave', -1, 0, true);
           cEl.addEventListener('click', (e) => e.stopPropagation());
