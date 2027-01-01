@@ -2156,32 +2156,6 @@
       display: none !important;
     }
 
-    /* COMPRESSED, SLEEK TABLEAU & UNCLIPPED TOP-ROW INDICES */
-    .card {
-      padding: 3px var(--card-pad) var(--card-pad);
-    }
-
-    .card.tight-stack {
-      padding-top: 2px;
-    }
-
-    .card.tight-stack .card-rank {
-      font-size: calc(var(--rank-sz) - 1.5px);
-    }
-
-    .card.tight-stack .card-suit-sm {
-      font-size: calc(var(--suit-sz) - 1.5px);
-    }
-
-    .card-rank {
-      line-height: 1.05;
-    }
-
-    .top-zone {
-      padding-bottom: 11px;
-      margin-bottom: 11px;
-    }
-
     /* HORIZONTAL WEAVE: ZERO VERTICAL JUMP & ZERO GAP UNDER FOUNDATIONS */
     .weave-box {
       overflow: visible;
@@ -7431,14 +7405,14 @@
       }
 
       const cardPad = cardW <= 54 ? 3 : (cardW <= 76 ? 4 : 6);
-      const rankSz = Math.max(11, Math.round(cardW * 0.18));
-      const suitSz = Math.max(10, Math.round(cardW * 0.165));
+      const rankSz = Math.max(11, Math.round(cardW * 0.205));
+      const suitSz = Math.max(10, Math.round(cardW * 0.185));
       const pipSz = Math.max(16, Math.round(cardW * 0.39));
       const courtSz = Math.max(12, Math.round(cardW * 0.29));
       const botSz = Math.max(9, Math.round(cardW * 0.125));
 
-      const fRankSz = Math.max(10, Math.round(foundW * 0.21));
-      const fSuitSz = Math.max(9, Math.round(foundW * 0.19));
+      const fRankSz = Math.max(10, Math.round(foundW * 0.215));
+      const fSuitSz = Math.max(9, Math.round(foundW * 0.195));
       const fPipSz = Math.max(15, Math.round(foundW * 0.39));
       const fCourtSz = Math.max(11, Math.round(foundW * 0.29));
 
@@ -7613,15 +7587,10 @@
           let movableStart = col.length - 1;
           while (movableStart > 0 && isValidSequence(col.slice(movableStart - 1))) movableStart--;
           const isCompact = cardMetrics.cardW <= 54;
-          const vh = Math.max(560, window.innerHeight || 820);
-          const availColSpan = Math.max(210, vh - 310 - cardMetrics.cardH);
-          const maxStep = isCompact ? Math.max(19, Math.round(cardMetrics.cardH * 0.31)) : Math.max(28, Math.round(cardMetrics.cardH * 0.24));
-          const minStep = isCompact ? 15 : 19;
-          const buriedMax = isCompact ? maxStep : Math.max(26, maxStep - 2);
-          const n = Math.max(1, col.length - 1);
-          const step = Math.max(minStep, Math.min(maxStep, Math.floor(availColSpan / n)));
-          const buriedStep = Math.max(minStep, Math.min(buriedMax, step - 2));
-          const isTightStack = !isCompact && buriedStep <= 21;
+          const maxStep = isCompact ? Math.max(19, Math.round(cardMetrics.cardH * 0.31)) : Math.max(20, Math.round(cardMetrics.cardH * 0.24));
+          const minStep = isCompact ? 16 : Math.max(15, Math.round(cardMetrics.cardH * 0.17));
+          const targetSpan = Math.round(cardMetrics.cardH * (isCompact ? 3.8 : 2.8));
+          const step = Math.max(minStep, Math.min(maxStep, Math.floor(targetSpan / Math.max(1, col.length))));
           let y = 0;
           col.forEach((card, idx) => {
             const isMovable = idx >= movableStart;
@@ -7633,15 +7602,14 @@
               hint: hintHighlight && hintHighlight.type === 'tableau' && hintHighlight.col === c && idx >= hintHighlight.index,
               dropTarget: idx === col.length - 1 && (canDropHere || (hintHighlight && hintHighlight.targetType === 'tableau' && hintHighlight.targetCol === c)),
             });
-            if (isTightStack && idx < col.length - 1) cEl.classList.add('tight-stack');
             cEl.style.top = y + 'px';
             cEl.style.zIndex = idx + 1;
             if (isMovable) bindCardInput(cEl, 'tableau', c, idx, false);
             else cEl.addEventListener('click', () => { if (selected) executeMoveToColumn(selected, c); });
             colWrap.appendChild(cEl);
-            y += isMovable ? step : buriedStep;
+            y += isMovable ? step : Math.max(minStep, step - 2);
           });
-          colWrap.style.minHeight = (y + cardMetrics.cardH + 10) + 'px';
+          colWrap.style.minHeight = (y + cardMetrics.cardH + 18) + 'px';
         }
         tableauEl.appendChild(colWrap);
       }
