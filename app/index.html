@@ -2156,6 +2156,14 @@
       display: none !important;
     }
 
+    .hdr-btn.depleted {
+      opacity: 0.64;
+    }
+
+    .hdr-btn.depleted:hover {
+      opacity: 0.94;
+    }
+
     /* OPTION A: DEDICATED TOP-RIGHT VERTICAL WEAVE LANE (ZERO JUMP, ZERO OVERLAP) */
     .weave-box {
       overflow: visible;
@@ -7022,7 +7030,11 @@
       const used = game.hintsUsed || 0;
       const unlimited = isClubMember();
       if (!unlimited && used >= MAX_HINTS_PER_DEAL) {
-        showToast('All 3 hints used on this deal.');
+        openUpgradeModal(
+          'hints_depleted',
+          '',
+          'You have used all 3 hints on this deal. Unlimited hints are included in The Milligan Club.'
+        );
         return;
       }
       const res = findSmartHint();
@@ -7580,10 +7592,12 @@
         if (isClubMember()) {
           hintBtn.textContent = 'Hint';
           hintBtn.disabled = false;
+          hintBtn.classList.remove('depleted');
         } else {
           const left = Math.max(0, MAX_HINTS_PER_DEAL - (game.hintsUsed || 0));
           hintBtn.textContent = `Hint · ${left}`;
-          hintBtn.disabled = (left === 0);
+          hintBtn.disabled = false;
+          hintBtn.classList.toggle('depleted', left === 0);
         }
       }
     }
