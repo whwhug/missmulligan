@@ -6990,12 +6990,7 @@
         };
       }
 
-      // 5. Deal from Stock
-      if (game.stock.length > 0) {
-        return { highlight: null, text: 'Tap the Stock pile to deal 8 new cards.' };
-      }
-
-      // 6. Smart Weave suggestion: pick a run whose removal immediately exposes a Foundation or empty col
+      // 5. Smart Weave suggestion: only when pointing to a specific card whose removal frees a Foundation or King slot
       if (isWeaveUnlocked() && game.weave.length === 0) {
         let bestWeave = null, bestWScore = -1;
         for (let c = 0; c < 8; c++) {
@@ -7016,7 +7011,6 @@
             text: `Park ${RANK_LABELS[bestWeave.lead.rank]}${bestWeave.lead.suit} in The Weave to free the card beneath.`
           };
         }
-        return { highlight: null, text: 'Park a card or sequence in The Weave to uncover cards beneath.' };
       }
 
       return null;
@@ -7032,8 +7026,8 @@
         return;
       }
       const res = findSmartHint();
-      if (!res) {
-        showToast('No productive moves left here. Open Menu to Check Hand or Rewind.');
+      if (!res || !res.highlight) {
+        showToast('No hints available.');
         return;
       }
       game.hintsUsed = used + 1;
@@ -7755,11 +7749,11 @@
 
     const AMBIENCE_OPTIONS = [
       { id: 'off',          name: 'Ambience Off',       sub: 'Play in silence or music only', file: '',                                      free: true },
-      { id: 'card_room',    name: 'Card Room Clock',    sub: 'Quiet parlour pendulum',        file: 'audio/Ambience/Card-Room-Clock.wav',    free: true },
-      { id: 'kitchen',      name: 'Edwardian Kitchen',  sub: 'Distant kettle & china',        file: 'audio/Ambience/Edwardian-Kitchen.wav',  free: false },
-      { id: 'conservatory', name: 'Conservatory Rain',  sub: 'Evening rain on glass',         file: 'audio/Ambience/Conservatory-Rain.wav',  free: false },
-      { id: 'library',      name: 'Library Fireside',   sub: 'Crackling log fire',            file: 'audio/Ambience/Library-Fireside.wav',   free: false },
-      { id: 'express',      name: '1898 Night Express', sub: 'Rhythmic night rails',          file: 'audio/Ambience/1898-Night-Express.wav', free: false }
+      { id: 'card_room',    name: 'Card Room Clock',    sub: 'Quiet parlour pendulum',        file: 'audio/Ambience/Card-Room-Clock.m4a',    free: true },
+      { id: 'kitchen',      name: 'Edwardian Kitchen',  sub: 'Distant kettle & china',        file: 'audio/Ambience/Edwardian-Kitchen.m4a',  free: false },
+      { id: 'conservatory', name: 'Conservatory Rain',  sub: 'Evening rain on glass',         file: 'audio/Ambience/Conservatory-Rain.m4a',  free: false },
+      { id: 'library',      name: 'Library Fireside',   sub: 'Crackling log fire',            file: 'audio/Ambience/Library-Fireside.m4a',   free: false },
+      { id: 'express',      name: '1898 Night Express', sub: 'Rhythmic night rails',          file: 'audio/Ambience/1898-Night-Express.m4a', free: false }
     ];
 
     const MUSIC_PLAYLIST_ORDER = ['satie_gymnopedie', 'chopin_62_1', 'chopin_posth', 'chopin_48_1', 'rach_2_1'];
@@ -7774,140 +7768,118 @@
       { id: 'rach_2_1',         name: 'Piano Concerto No. 2, I',   sub: 'Sergei Rachmaninoff · Musopen',        file: 'audio/Music/Rachmaninoff-Concerto-2-I.m4a',     free: false }
     ];
 
-    const AUDIO_FADE_SEC = 1.5;
+    const AUDIO_START_FADE_MS = 420;
+    const AUDIO_SWITCH_FADE_MS = 1200;
     const AMBIENCE_DUCK_FACTOR = 0.5012; // -6 dB when Gramophone plays
 
     const audioEngine = {
-      ambBuffers: {},
-      ambSource: null,
-      ambGain: null,
+      ambEl: null,
+      ambFadeRaf: null,
       ambActiveId: 'off',
-      ambLoadToken: 0,
       musicEl: null,
       musicFadeRaf: null,
       musicActiveMode: 'off',
       playlistIdx: 0
     };
 
-    function getRawAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-
     function isMusicPlayingNow() {
       return !!(audioEngine.musicActiveMode && audioEngine.musicActiveMode !== 'off');
     }
 
-    function getTargetAmbienceGain() {
+    function getTargetAmbienceVol() {
       const base = 0.85;
       return isMusicPlayingNow() ? base * AMBIENCE_DUCK_FACTOR : base;
     }
 
+    function rampAmbienceVolume(el, fromVol, toVol, durationMs, onDone) {
+      if (audioEngine.ambFadeRaf) { cancelAnimationFrame(audioEngine.ambFadeRaf); audioEngine.ambFadeRaf = null; }
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / Math.max(1, durationMs));
+        try { el.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * t)); } catch (e) {}
+        if (t < 1) {
+          audioEngine.ambFadeRaf = requestAnimationFrame(tick);
+        } else {
+          audioEngine.ambFadeRaf = null;
+          if (onDone) onDone();
+        }
+      };
+      audioEngine.ambFadeRaf = requestAnimationFrame(tick);
+    }
+
     function syncAmbienceDucking() {
-      if (!audioEngine.ambGain || !audioCtx) return;
-      const now = audioCtx.currentTime;
-      const g = audioEngine.ambGain.gain;
-      const target = getTargetAmbienceGain();
-      try {
-        g.cancelScheduledValues(now);
-        g.setValueAtTime(g.value, now);
-        g.linearRampToValueAtTime(target, now + AUDIO_FADE_SEC);
-      } catch (e) {}
+      const el = audioEngine.ambEl;
+      if (!el) return;
+      const cur = typeof el.volume === 'number' ? el.volume : getTargetAmbienceVol();
+      rampAmbienceVolume(el, cur, getTargetAmbienceVol(), AUDIO_SWITCH_FADE_MS);
     }
 
-    function fadeOutCurrentAmbience(fadeSec) {
-      const oldSrc = audioEngine.ambSource;
-      const oldGain = audioEngine.ambGain;
-      audioEngine.ambSource = null;
-      audioEngine.ambGain = null;
-      if (!oldSrc || !oldGain) return;
-      const ctx = audioCtx;
-      if (!ctx || fadeSec <= 0) {
-        try { oldSrc.stop(); } catch (e) {}
-        return;
-      }
-      const now = ctx.currentTime;
-      try {
-        oldGain.gain.cancelScheduledValues(now);
-        oldGain.gain.setValueAtTime(oldGain.gain.value, now);
-        oldGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
-        setTimeout(() => { try { oldSrc.stop(); } catch (e) {} }, Math.round((fadeSec + 0.08) * 1000));
-      } catch (e) {
-        try { oldSrc.stop(); } catch (e2) {}
-      }
-    }
-
-    function stopRoomAudio() {
-      audioEngine.ambLoadToken++;
+    function stopRoomAudio(immediate) {
       audioEngine.ambActiveId = 'off';
-      fadeOutCurrentAmbience(AUDIO_FADE_SEC);
+      const oldEl = audioEngine.ambEl;
+      audioEngine.ambEl = null;
+      if (audioEngine.ambFadeRaf) { cancelAnimationFrame(audioEngine.ambFadeRaf); audioEngine.ambFadeRaf = null; }
+      if (oldEl) {
+        if (immediate) {
+          try { oldEl.pause(); oldEl.src = ''; } catch (e) {}
+        } else {
+          const curVol = typeof oldEl.volume === 'number' ? oldEl.volume : 0.7;
+          rampAmbienceVolume(oldEl, curVol, 0, AUDIO_START_FADE_MS, () => {
+            try { oldEl.pause(); oldEl.src = ''; } catch (e) {}
+          });
+        }
+      }
       updateAudioIndicators();
     }
 
     function startRoomAudio(ambId) {
       const item = AMBIENCE_OPTIONS.find(a => a.id === ambId);
       if (!item || ambId === 'off' || !item.file) {
-        stopRoomAudio();
+        stopRoomAudio(false);
         return;
       }
-      if (audioEngine.ambActiveId === ambId && audioEngine.ambSource) {
+      if (audioEngine.ambActiveId === ambId && audioEngine.ambEl) {
         syncAmbienceDucking();
         updateAudioIndicators();
         return;
       }
-      const ctx = getRawAudioCtx();
-      if (!ctx) return;
 
-      const token = ++audioEngine.ambLoadToken;
+      const hadPrev = !!audioEngine.ambEl;
+      const prevEl = audioEngine.ambEl;
+      if (prevEl) {
+        const prevVol = typeof prevEl.volume === 'number' ? prevEl.volume : 0.7;
+        const fadingOut = prevEl;
+        const start = performance.now();
+        const stepOut = (now) => {
+          const p = Math.min(1, (now - start) / AUDIO_SWITCH_FADE_MS);
+          try { fadingOut.volume = Math.max(0, prevVol * (1 - p)); } catch (e) {}
+          if (p < 1) requestAnimationFrame(stepOut);
+          else { try { fadingOut.pause(); fadingOut.src = ''; } catch (e) {} }
+        };
+        requestAnimationFrame(stepOut);
+      }
+
       audioEngine.ambActiveId = ambId;
       updateAudioIndicators();
 
-      const playDecoded = (buf) => {
-        if (token !== audioEngine.ambLoadToken) return;
-        fadeOutCurrentAmbience(AUDIO_FADE_SEC);
-        const now = ctx.currentTime;
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.loop = true;
-        src.loopStart = 0;
-        src.loopEnd = buf.duration;
+      // Stream lightweight AAC immediately (starts in ~150ms without waiting for full file download)
+      const el = new Audio(item.file);
+      el.preload = 'auto';
+      el.loop = true;
+      el.volume = 0;
+      audioEngine.ambEl = el;
 
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(getTargetAmbienceGain(), now + AUDIO_FADE_SEC);
-
-        src.connect(gain);
-        gain.connect(ctx.destination);
-        src.start(now);
-
-        audioEngine.ambSource = src;
-        audioEngine.ambGain = gain;
-      };
-
-      if (audioEngine.ambBuffers[ambId]) {
-        playDecoded(audioEngine.ambBuffers[ambId]);
-        return;
-      }
-
-      fetch(item.file)
-        .then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.arrayBuffer();
-        })
-        .then(arr => ctx.decodeAudioData(arr))
-        .then(buf => {
-          audioEngine.ambBuffers[ambId] = buf;
-          playDecoded(buf);
-        })
-        .catch(() => {
-          if (token === audioEngine.ambLoadToken) {
-            showToast(`Could not load ${item.name}.`);
+      const fadeInMs = hadPrev ? AUDIO_SWITCH_FADE_MS : AUDIO_START_FADE_MS;
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (audioEngine.ambEl === el) {
+            rampAmbienceVolume(el, 0, getTargetAmbienceVol(), fadeInMs);
           }
-        });
+        }).catch(() => {});
+      } else {
+        rampAmbienceVolume(el, 0, getTargetAmbienceVol(), fadeInMs);
+      }
     }
 
     function rampHtmlAudioVolume(el, fromVol, toVol, durationMs, onDone) {
@@ -7937,7 +7909,7 @@
           try { oldEl.pause(); oldEl.src = ''; } catch (e) {}
         } else {
           const curVol = typeof oldEl.volume === 'number' ? oldEl.volume : 0.7;
-          rampHtmlAudioVolume(oldEl, curVol, 0, AUDIO_FADE_SEC * 1000, () => {
+          rampHtmlAudioVolume(oldEl, curVol, 0, AUDIO_START_FADE_MS, () => {
             try { oldEl.pause(); oldEl.src = ''; } catch (e) {}
           });
         }
@@ -7952,6 +7924,7 @@
       const track = MUSIC_TRACKS.find(t => t.id === trackId);
       if (!track || !track.file) return;
 
+      const hadPrev = !!audioEngine.musicEl;
       const prevEl = audioEngine.musicEl;
       if (prevEl) {
         prevEl.onended = null;
@@ -7959,7 +7932,7 @@
         const fadingOut = prevEl;
         const start = performance.now();
         const stepOut = (now) => {
-          const p = Math.min(1, (now - start) / (AUDIO_FADE_SEC * 1000));
+          const p = Math.min(1, (now - start) / AUDIO_SWITCH_FADE_MS);
           try { fadingOut.volume = Math.max(0, prevVol * (1 - p)); } catch (e) {}
           if (p < 1) requestAnimationFrame(stepOut);
           else { try { fadingOut.pause(); fadingOut.src = ''; } catch (e) {} }
@@ -7983,15 +7956,16 @@
         };
       }
 
+      const fadeInMs = hadPrev ? AUDIO_SWITCH_FADE_MS : AUDIO_START_FADE_MS;
       const p = el.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
           if (audioEngine.musicEl === el) {
-            rampHtmlAudioVolume(el, 0, 0.82, AUDIO_FADE_SEC * 1000);
+            rampHtmlAudioVolume(el, 0, 0.82, fadeInMs);
           }
         }).catch(() => {});
       } else {
-        rampHtmlAudioVolume(el, 0, 0.82, AUDIO_FADE_SEC * 1000);
+        rampHtmlAudioVolume(el, 0, 0.82, fadeInMs);
       }
     }
 
